@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natal em Família</title>
+<title>Festas em Família</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -56,13 +56,22 @@ textarea{min-height:110px;resize:vertical}
 .login .btn{background:var(--snow);color:var(--pine);font-size:1.05rem;padding:12px 22px}
 .warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--snow);color:var(--ink);padding:10px 18px;border-radius:10px;box-shadow:0 6px 24px #0006;z-index:9}
+.evsw{display:flex;gap:8px;margin-bottom:12px}
+.evsw button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;cursor:pointer}
+.evsw button[aria-pressed=true]{background:var(--gold);color:var(--pine)}
+body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
+.chat{height:min(55vh,440px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;background:#eceff0;align-self:flex-start;word-break:break-word;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--berry);color:#fff}
+.msg small{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px}
+.msg .x{background:none;border:0;color:inherit;cursor:pointer;font-size:1rem;line-height:1;padding:0 2px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>🎄 Natal em Família</h1>
+    <h1>🎄 Festas em Família</h1>
     <div class="who" id="who" hidden>
       <img id="avatar" alt="">
       <span id="uname"></span><span class="badge" id="adminBadge" hidden>Admin</span>
@@ -79,11 +88,16 @@ textarea{min-height:110px;resize:vertical}
   </section>
 
   <main id="app" hidden>
+    <div class="evsw" id="evsw">
+      <button data-ev="natal" aria-pressed="true">🎄 Natal</button>
+      <button data-ev="ano" aria-pressed="false">🎆 Ano Novo</button>
+    </div>
     <nav class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="convite" aria-selected="true">Convite</button>
       <button role="tab" data-tab="presenca" aria-selected="false">Presença</button>
-      <button role="tab" data-tab="prendas" aria-selected="false">Prendas</button>
+      <button role="tab" data-tab="prendas" aria-selected="false" id="tabPrendas">Prendas</button>
       <button role="tab" data-tab="pratos" aria-selected="false">Pratos</button>
+      <button role="tab" data-tab="chat" aria-selected="false">Chat</button>
       <button role="tab" data-tab="admin" aria-selected="false" id="tabAdmin" hidden>Administração</button>
     </nav>
 
@@ -128,9 +142,21 @@ textarea{min-height:110px;resize:vertical}
       <ul class="list" id="dList" style="margin-top:12px"></ul>
     </section>
 
+    <section class="card" data-sec="chat" hidden>
+      <h2>Chat da família</h2>
+      <p class="hint">Conversa aberta a todos os que entrarem no site.</p>
+      <div class="chat" id="chatBox" aria-live="polite"></div>
+      <div class="row">
+        <input id="cText" maxlength="500" placeholder="Escreve uma mensagem…" autocomplete="off">
+        <button class="btn" id="btnChat" style="flex:0 0 auto">Enviar</button>
+      </div>
+    </section>
+
     <section class="card" data-sec="admin" hidden>
       <h2>Administração</h2>
-      <h3>Dados do evento</h3>
+      <h3>Datas e dados dos eventos</h3>
+      <label for="aEv">Evento a editar</label>
+      <select id="aEv"><option value="natal">🎄 Natal</option><option value="ano">🎆 Ano Novo</option></select>
       <label for="aTitle">Título</label><input id="aTitle" maxlength="80">
       <div class="row">
         <div><label for="aDate">Data e hora</label><input id="aDate" type="datetime-local"></div>
@@ -152,9 +178,8 @@ textarea{min-height:110px;resize:vertical}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,addDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,addDoc,onSnapshot,serverTimestamp,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// 1) COLA AQUI A CONFIGURAÇÃO DA TUA APP WEB (Firebase Console → Definições do projeto)
 const firebaseConfig = {
   apiKey: "AIzaSyB5u5rwmE2-r8ScCWPCEalHZ_4bylYeheE",
   authDomain: "natal-familia-2026.firebaseapp.com",
@@ -168,13 +193,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,3000); };
 const STATUS = {sim:"Vem", nao:"Não vem", talvez:"Talvez"};
+const EVENTS = {natal:"Natal em Família", ano:"Passagem de Ano"};
 
-if (firebaseConfig.apiKey.startsWith("COLE")) { $("cfgWarn").hidden = false; }
+if (firebaseConfig.apiKey.startsWith("COLE")) $("cfgWarn").hidden = false;
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let user = null, isAdmin = false, unsubs = [], filled = {};
+let user = null, isAdmin = false, unsubs = [], filled = {}, cur = "natal";
+let events = {}, data = {};
 
 // ---------- Login ----------
 $("btnIn").onclick = async () => {
@@ -185,64 +212,103 @@ $("btnOut").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, async u => {
   unsubs.forEach(f => f()); unsubs = []; filled = {};
+  events = {natal:null, ano:null}; data = {rsvps:null, wishes:null, dishes:null, msgs:null};
   user = u; isAdmin = false;
   $("login").hidden = !!u; $("app").hidden = !u; $("who").hidden = !u;
   if (!u) return;
   $("avatar").src = u.photoURL || ""; $("uname").textContent = u.displayName || u.email;
   try { isAdmin = (await getDoc(doc(db, "admins", u.email.toLowerCase()))).exists(); } catch { isAdmin = false; }
   $("adminBadge").hidden = !isAdmin; $("tabAdmin").hidden = !isAdmin;
-  listen();
+  setEvent(cur); listen();
 });
 
-// ---------- Separadores ----------
-$("tabs").onclick = e => {
-  const b = e.target.closest("button[data-tab]"); if (!b) return;
-  document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-  document.querySelectorAll("[data-sec]").forEach(s => s.hidden = s.dataset.sec !== b.dataset.tab);
-};
+// ---------- Separadores e escolha de evento ----------
+function openTab(n) {
+  document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === n));
+  document.querySelectorAll("[data-sec]").forEach(s => s.hidden = s.dataset.sec !== n);
+  if (n === "chat") { const b = $("chatBox"); b.scrollTop = b.scrollHeight; }
+}
+$("tabs").onclick = e => { const b = e.target.closest("button[data-tab]"); if (b) openTab(b.dataset.tab); };
+
+function setEvent(e) {
+  cur = e; document.body.dataset.ev = e;
+  document.querySelectorAll("#evsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ev === e));
+  $("tabPrendas").hidden = e !== "natal";
+  if (e !== "natal" && document.querySelector("#tabs [aria-selected=true]").dataset.tab === "prendas") openTab("convite");
+  filled.r = false; $("aEv").value = e; filled["ev_" + e] = false;
+  showEvent(); fillAdmin(e); renderRsvps(); renderDishes();
+}
+$("evsw").onclick = e => { const b = e.target.closest("button[data-ev]"); if (b) setEvent(b.dataset.ev); };
+$("aEv").onchange = () => { const k = $("aEv").value; filled["ev_" + k] = false; fillAdmin(k); };
 
 // ---------- Dados em tempo real ----------
+const snap = s => s.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
 function listen() {
   const watch = (ref, fn) => unsubs.push(onSnapshot(ref, fn, e => console.error(e)));
-  watch(doc(db, "config", "event"), s => showEvent(s.exists() ? s.data() : {}));
-  watch(collection(db, "rsvps"), s => showRsvps(s.docs.map(d => ({id:d.id, ...d.data()}))));
-  watch(collection(db, "wishes"), s => showWishes(s.docs.map(d => ({id:d.id, ...d.data()}))));
-  watch(collection(db, "dishes"), s => showDishes(s.docs.map(d => ({id:d.id, ...d.data()}))));
+  for (const k of Object.keys(EVENTS)) watch(doc(db, "config", k), s => {
+    events[k] = s.exists() ? s.data() : {};
+    if (k === cur) showEvent();
+    fillAdmin(k);
+  });
+  watch(collection(db, "rsvps"), s => { data.rsvps = snap(s); renderRsvps(); });
+  watch(collection(db, "wishes"), s => { data.wishes = snap(s); renderWishes(); });
+  watch(collection(db, "dishes"), s => { data.dishes = snap(s); renderDishes(); });
+  watch(query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(100)), s => { data.msgs = snap(s).reverse(); renderChat(); });
   if (isAdmin) watch(collection(db, "admins"), s => showAdmins(s.docs.map(d => d.id)));
 }
 
-function showEvent(ev) {
-  $("evTitle").textContent = ev.title || "Natal em Família";
+function showEvent() {
+  const ev = events[cur] || {};
+  $("evTitle").textContent = ev.title || EVENTS[cur];
   $("evDate").textContent = ev.date ? new Date(ev.date).toLocaleString("pt-PT", {dateStyle:"full", timeStyle:"short"}) : "Data a definir";
   $("evPlace").textContent = ev.place ? "📍 " + ev.place : "";
   $("evMsg").textContent = ev.message || "";
-  if (isAdmin && !filled.ev) {
-    filled.ev = true;
-    $("aTitle").value = ev.title || ""; $("aDate").value = ev.date || "";
-    $("aPlace").value = ev.place || ""; $("aMsg").value = ev.message || "";
-  }
+}
+
+function fillAdmin(k) {
+  const ev = events[k];
+  if (!isAdmin || !ev || $("aEv").value !== k || filled["ev_" + k]) return;
+  filled["ev_" + k] = true;
+  $("aTitle").value = ev.title || ""; $("aDate").value = ev.date || "";
+  $("aPlace").value = ev.place || ""; $("aMsg").value = ev.message || "";
 }
 
 const delBtn = (col, id) => isAdmin ? `<button class="btn del" data-del="${col}" data-id="${esc(id)}">Remover</button>` : "";
 
-function showRsvps(list) {
-  const me = list.find(r => r.id === user.uid);
-  if (me && !filled.r) { filled.r = true; $("rStatus").value = me.status; $("rGuests").value = me.guests; $("rNotes").value = me.notes || ""; }
-  const sim = list.filter(r => r.status === "sim");
-  const pessoas = sim.reduce((n, r) => n + (r.guests || 1), 0);
+function renderRsvps() {
+  if (!data.rsvps) return;
+  const list = data.rsvps.filter(r => r.event === cur);
+  const me = list.find(r => r.uid === user.uid);
+  if (!filled.r) { filled.r = true; $("rStatus").value = me?.status || "sim"; $("rGuests").value = me?.guests || 1; $("rNotes").value = me?.notes || ""; }
+  const pessoas = list.filter(r => r.status === "sim").reduce((n, r) => n + (r.guests || 1), 0);
   $("rStats").innerHTML = `<div><b>${pessoas}</b>pessoas confirmadas</div><div><b>${list.filter(r=>r.status==="talvez").length}</b>talvez</div><div><b>${list.filter(r=>r.status==="nao").length}</b>não vêm</div>`;
   $("rList").innerHTML = list.length ? list.map(r => `<li><span>${esc(r.name)} ${r.status==="sim"?`(${r.guests})`:""}${r.notes?`<small>${esc(r.notes)}</small>`:""}</span><span><span class="pill ${r.status}">${STATUS[r.status]}</span> ${delBtn("rsvps", r.id)}</span></li>`).join("") : "<li>Ainda ninguém respondeu.</li>";
 }
 
-function showWishes(list) {
-  const me = list.find(w => w.id === user.uid);
+function renderWishes() {
+  if (!data.wishes) return;
+  const me = data.wishes.find(w => w.id === user.uid);
   if (me && !filled.w) { filled.w = true; $("wText").value = (me.items || []).join("\n"); }
-  $("wList").innerHTML = list.length ? list.map(w => `<li><span><b>${esc(w.name)}</b><small>${(w.items||[]).map(esc).join(" · ")}</small></span>${delBtn("wishes", w.id)}</li>`).join("") : "<li>Ainda ninguém escreveu a sua lista.</li>";
+  $("wList").innerHTML = data.wishes.length ? data.wishes.map(w => `<li><span><b>${esc(w.name)}</b><small>${(w.items||[]).map(esc).join(" · ")}</small></span>${delBtn("wishes", w.id)}</li>`).join("") : "<li>Ainda ninguém escreveu a sua lista.</li>";
 }
 
-function showDishes(list) {
-  list.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+function renderDishes() {
+  if (!data.dishes) return;
+  const list = data.dishes.filter(d => d.event === cur).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
   $("dList").innerHTML = list.length ? list.map(d => `<li><span>${esc(d.text)}<small>${esc(d.name)}</small></span>${(d.uid===user.uid||isAdmin)?`<button class="btn del" data-del="dishes" data-id="${esc(d.id)}">Remover</button>`:""}</li>`).join("") : "<li>Ainda não há pratos registados.</li>";
+}
+
+function renderChat() {
+  if (!data.msgs) return;
+  const box = $("chatBox"), first = !box.dataset.ready;
+  const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  box.innerHTML = data.msgs.length ? data.msgs.map(m => {
+    const mine = m.uid === user.uid;
+    const t = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("pt-PT", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "";
+    const x = (mine || isAdmin) ? ` <button class="x" data-del="messages" data-id="${esc(m.id)}" aria-label="Apagar mensagem">×</button>` : "";
+    return `<div class="msg${mine?" me":""}"><small>${esc(m.name)} · ${t}${x}</small>${esc(m.text)}</div>`;
+  }).join("") : '<p class="hint">Ainda não há mensagens. Diz olá! 👋</p>';
+  if (near || first) { box.scrollTop = box.scrollHeight; box.dataset.ready = "1"; }
 }
 
 function showAdmins(emails) {
@@ -251,23 +317,32 @@ function showAdmins(emails) {
 
 // ---------- Ações ----------
 const run = async (fn, ok) => { try { await fn(); toast(ok); } catch (e) { console.error(e); toast("Sem permissão ou erro de ligação."); } };
+const myName = () => user.displayName || user.email;
 
-$("btnRsvp").onclick = () => run(() => setDoc(doc(db, "rsvps", user.uid), {
-  name: user.displayName || user.email, email: user.email, status: $("rStatus").value,
+$("btnRsvp").onclick = () => run(() => setDoc(doc(db, "rsvps", cur + "_" + user.uid), {
+  uid: user.uid, event: cur, name: myName(), email: user.email, status: $("rStatus").value,
   guests: Math.max(1, Math.min(20, +$("rGuests").value || 1)), notes: $("rNotes").value.trim(), updatedAt: serverTimestamp()
-}), "Resposta guardada 🎄");
+}), "Resposta guardada 🎉");
 
 $("btnWish").onclick = () => run(() => setDoc(doc(db, "wishes", user.uid), {
-  name: user.displayName || user.email,
-  items: $("wText").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 30), updatedAt: serverTimestamp()
+  name: myName(), items: $("wText").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 30), updatedAt: serverTimestamp()
 }), "Lista guardada 🎁");
 
 $("btnDish").onclick = () => {
   const text = $("dText").value.trim(); if (!text) return;
-  run(async () => { await addDoc(collection(db, "dishes"), {uid: user.uid, name: user.displayName || user.email, text, createdAt: serverTimestamp()}); $("dText").value = ""; }, "Prato adicionado 🍽️");
+  run(async () => { await addDoc(collection(db, "dishes"), {uid: user.uid, event: cur, name: myName(), text, createdAt: serverTimestamp()}); $("dText").value = ""; }, "Prato adicionado 🍽️");
 };
 
-$("btnEvent").onclick = () => run(() => setDoc(doc(db, "config", "event"), {
+const send = async () => {
+  const text = $("cText").value.trim(); if (!text) return;
+  $("cText").value = "";
+  try { await addDoc(collection(db, "messages"), {uid: user.uid, name: myName(), text, createdAt: serverTimestamp()}); }
+  catch (e) { console.error(e); $("cText").value = text; toast("Não foi possível enviar."); }
+};
+$("btnChat").onclick = send;
+$("cText").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } };
+
+$("btnEvent").onclick = () => run(() => setDoc(doc(db, "config", $("aEv").value), {
   title: $("aTitle").value.trim(), date: $("aDate").value, place: $("aPlace").value.trim(), message: $("aMsg").value.trim()
 }), "Evento guardado");
 
@@ -278,7 +353,7 @@ $("btnAddAdmin").onclick = () => {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
-  if (confirm("Remover este item?")) run(() => deleteDoc(doc(db, b.dataset.del, b.dataset.id)), "Removido");
+  if (b.dataset.del === "messages" || confirm("Remover este item?")) run(() => deleteDoc(doc(db, b.dataset.del, b.dataset.id)), "Removido");
 });
 </script>
 </body>
