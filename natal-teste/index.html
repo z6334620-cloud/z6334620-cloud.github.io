@@ -2,16 +2,16 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Festas em Família</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Em Família</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#14352a">
+<meta name="theme-color" content="#1d3557">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--pine:#14352a;--pine2:#1d4a3a;--berry:#a8263c;--gold:#e3b95c;--snow:#f6f7f3;--ink:#1b2a24;--mute:#5d6e66;--line:#d9dfd9}
+:root{--pine:#1d3557;--pine2:#2c4a75;--berry:#c8452d;--gold:#f4c95d;--snow:#f6f7f3;--ink:#1b2430;--mute:#5d6872;--line:#d9dee5}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--pine);min-height:100vh;line-height:1.5}
@@ -20,7 +20,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--snow);flex-wrap:wrap}
 header.top h1{font-size:clamp(1.6rem,5vw,2.4rem)}
-.garland{height:14px;margin:14px 0 22px;background:radial-gradient(circle at 8px 7px,var(--gold) 4px,transparent 5px) 0 0/32px 14px,radial-gradient(circle at 24px 7px,var(--berry) 4px,transparent 5px) 0 0/32px 14px;animation:glow 2.4s ease-in-out infinite alternate}
+.garland{height:14px;margin:14px 0 22px;background:radial-gradient(circle at 8px 7px,var(--g1,var(--gold)) 4px,transparent 5px) 0 0/32px 14px,radial-gradient(circle at 24px 7px,var(--g2,var(--berry)) 4px,transparent 5px) 0 0/32px 14px;animation:glow 2.4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.garland{animation:none}}
 .who{display:flex;align-items:center;gap:10px;font-size:.9rem}
@@ -59,10 +59,101 @@ textarea{min-height:110px;resize:vertical}
 .login .btn{background:var(--snow);color:var(--pine);font-size:1.05rem;padding:12px 22px}
 .warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--snow);color:var(--ink);padding:10px 18px;border-radius:10px;box-shadow:0 6px 24px #0006;z-index:9}
+body.guest #tabs button:not([data-tab=chat]):not([data-tab=eu]),body.guest #evsw,body.guest #btnNewGroup,body.guest #btnNewChat{display:none}
+.post{background:#fff;border:1px solid var(--line);border-left:5px solid var(--berry);border-radius:12px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px #0001}
+.post.w{border-left-color:var(--pine2)}.post h3{margin:0 0 4px}.post small{color:var(--mute)}
+.src{display:inline-block;background:#eef1ee;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;color:var(--ink);margin-right:6px}
+.sech{font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin:22px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.dimg{display:block;max-width:140px;border-radius:8px;margin-top:4px}
+.pimg{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin:8px 0}.nw a{color:var(--ink)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.gcard small{display:block;color:var(--mute);margin:2px 0 8px;font-size:.8rem}
+.gg{display:grid;gap:3px;max-width:min(100%,520px);margin:8px auto}
+.gb{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;padding:0;font-size:1.3rem;color:var(--ink)}
+.gg .gb{aspect-ratio:1}.gb.sm{font-size:.65rem}.gb:disabled{opacity:.55;cursor:default}
+.gb.wide{aspect-ratio:auto;padding:10px 14px;font-size:1rem}.gb.sm2{aspect-ratio:auto;padding:6px 9px;font-size:.95rem}.gb.full{width:100%;text-align:left}.gb.blank{visibility:hidden}
+.gc{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;font-size:.62rem;background:#eef1ee;border-radius:4px;text-align:center;line-height:1.1}
+.gc.t{font-size:1.2rem;font-weight:700}.gc.open{background:#dde3dd;font-weight:700;font-size:.9rem}
+.gg.rv .gb{background:#2e7d4f;color:#fff}
+.gb.sel{outline:3px solid var(--gold)}
+.gg.ck{gap:0;max-width:420px}.gg.ck .gb{background:#8b5a2b;border-radius:0;font-size:1.1rem}.gg.ck .gb:disabled{opacity:1}.gg.ck .gc.light{background:#f1e4c8;border-radius:0}
+.gg.db{gap:0;max-width:340px}.gg.db .gb,.gg.db .gc{aspect-ratio:auto}.gg.db .dt{background:var(--ink);border-radius:50%}
+.gg.db .eg{background:#d9dfd9;border:0;border-radius:4px;padding:0}.gg.db .eg:disabled{opacity:1}.gg.db .eg.on0{background:#e63946}.gg.db .eg.on1{background:#4361ee}
+.gg.db .bx{display:flex;align-items:center;justify-content:center;font-size:1.3rem;min-height:44px}
+.nr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.gs{font-weight:700;text-align:center;margin:8px 0}
+html{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+body{overscroll-behavior-y:none}.wrap{padding-top:calc(20px + env(safe-area-inset-top))}
+nav.tabs button .ti{margin-right:5px}
+@media (max-width:720px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--pine);border-top:1px solid #ffffff2e;flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:none}
+  nav.tabs button{flex:1 0 auto;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 6px;background:transparent;font-size:.66rem;position:relative;border-radius:10px}
+  nav.tabs button .ti{font-size:1.3rem;margin:0}
+  nav.tabs button .dot{position:absolute;top:1px;right:8px;margin:0}
+  .wrap{padding-bottom:100px}.toast{bottom:92px}.chat{height:min(58dvh,520px)}
+}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
+.lbbar{display:flex;gap:8px;justify-content:flex-end;padding:10px;padding-top:calc(10px + env(safe-area-inset-top))}
+.lbbox{flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+#lbImg{margin:auto;max-width:100%;max-height:100%;object-fit:contain}#lbImg.full{max-width:none;max-height:none}
+.zm{cursor:zoom-in}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bn{flex:0 0 92px;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{flex:1;background:#e6ebe6;border-radius:99px;height:14px;overflow:hidden}.bt i{display:block;height:100%;background:var(--berry);border-radius:99px}
+.gb.hxc{width:28px;height:28px;aspect-ratio:auto;font-size:.8rem;border-radius:50%;flex:0 0 28px}.hx{display:flex;flex-direction:column;align-items:flex-start;margin:0 auto;width:fit-content;max-width:100%;overflow-x:auto}
+.gg.sd{gap:0;max-width:380px}.gg.sd .gb{border-radius:0;font-size:1rem}.gg.sd .gb.br{border-right:2px solid #333}.gg.sd .gb.bb{border-bottom:2px solid #333}.gb.fx{background:#e6ebe6;font-weight:700}.gb.us{color:#1d4ed8}
+.gg.tm{max-width:300px}
+.nset summary{cursor:pointer;margin:6px 0}
+.wrap{position:relative;z-index:1}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#deco span{position:absolute;top:-8vh;left:var(--x);font-size:var(--s);opacity:.8;color:#fff;animation:dfall var(--d) linear var(--w) infinite;will-change:transform}
+@keyframes dfall{0%{transform:translate3d(0,-8vh,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#deco{display:none}}
+.lf{font-size:1.5rem;margin:0 0 6px;min-height:1.5rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0}
+.cal .wd{font-size:.7rem;text-align:center;color:var(--mute);font-weight:700}
+.cd{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px;display:flex;flex-direction:column;align-items:center;font-size:.8rem;cursor:pointer;color:var(--ink);min-width:0;overflow:hidden}
+.cd.cf{background:color-mix(in srgb,var(--fc,#999) 22%,#fff)}.cd.td{outline:2px solid var(--berry)}.cd.cs{box-shadow:inset 0 0 0 3px var(--gold)}.cd.out{visibility:hidden}
+.cd .cdots{font-size:.62rem;line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap}
+.sched .pbox{margin:6px 0}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.th{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tb{font-size:.75rem;background:#eef1ee;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.chip{display:inline-block;background:#eef1ee;border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0;font-size:.82rem}
+.tbanner{background:#fff3cd;color:#664d03;border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bracket{display:flex;gap:10px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.round{min-width:150px;flex:1}
+.match{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0;background:#fafbfa}
+.match .p{display:flex;justify-content:space-between;font-size:.88rem}.match .w{font-weight:700;color:var(--berry)}
+.tact{display:flex;gap:6px;flex-wrap:wrap}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--pine2);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 40px;vertical-align:middle}
+.av.s{width:20px;height:20px;flex-basis:20px;font-size:.65rem}.av.l{width:72px;height:72px;flex-basis:72px;font-size:1.6rem}
+.citem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 4px;cursor:pointer;color:var(--ink)}
+.citem .cm{flex:1;min-width:0;display:flex;flex-direction:column}.citem small{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citem .ct{font-size:.72rem;color:var(--mute);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.chhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.chti{flex:1;min-width:0;display:flex;flex-direction:column}.chti small{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}.gi{position:relative}
+.gth{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+.gi .x{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.mplay{width:100%;border:0;border-radius:12px;margin:10px 0}
+.ordl li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rooms{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.rooms button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+.rooms button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.dot{background:var(--berry);color:#fff;border-radius:99px;font-size:.7rem;padding:1px 6px;margin-left:5px;font-weight:700}
+.send{display:flex;gap:8px;align-items:center}
+.send #cText{flex:1;min-width:0}
+.send .attach{background:var(--pine2);color:#fff;padding:9px 12px;flex:0 0 auto;cursor:pointer}
+.card .btn.ghost{color:var(--pine);border-color:var(--pine)}
+.prev{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prev img{height:56px;border-radius:8px}
+.msg img{display:block;max-width:100%;max-height:260px;border-radius:8px;margin-top:6px}
+canvas#game{display:block;margin:10px auto;width:100%;max-width:320px;aspect-ratio:320/460;background:#0f2a45;border-radius:12px;touch-action:none;cursor:crosshair}
 .evsw{display:flex;gap:8px;margin-bottom:12px}
 .evsw button{flex:1;padding:10px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;cursor:pointer}
 .evsw button[aria-pressed=true]{background:var(--gold);color:var(--pine)}
-body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
+body{--pine2:color-mix(in srgb,var(--pine) 80%,#fff)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0}.chk input{width:auto}
+.msg video{display:block;max-width:100%;max-height:300px;border-radius:8px;margin-top:6px}
 .chat{height:min(55vh,440px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
 .msg{max-width:82%;padding:8px 12px;border-radius:14px;background:#eceff0;align-self:flex-start;word-break:break-word;white-space:pre-wrap}
 .msg.me{align-self:flex-end;background:var(--berry);color:#fff}
@@ -72,9 +163,10 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
 </style>
 </head>
 <body>
+<div id="deco" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
-    <h1>🎄 Festas em Família</h1>
+    <h1 id="siteTitle">👪 Em Família</h1>
     <div class="who" id="who" hidden>
       <img id="avatar" alt="">
       <span id="uname"></span><span class="badge" id="adminBadge" hidden>Admin</span>
@@ -84,9 +176,11 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
   <div class="garland" aria-hidden="true"></div>
   <div class="warn" id="cfgWarn" hidden>Falta preencher o <code>firebaseConfig</code> no início do script deste ficheiro.</div>
 
-  <section class="login" id="login">
+  <p class="login" id="boot" style="padding:80px 10px">A carregar…</p>
+  <section class="login" id="login" hidden>
+    <p class="lf" id="loginFest"></p>
     <h2>Vamos juntar a família</h2>
-    <p>Entra com a tua conta Google para confirmar presença, deixar a lista de prendas e combinar o que cada um leva.</p>
+    <p>Entra com a tua conta Google para conversar, jogar, ouvir música, ver fotos e organizar as festas da família.</p>
     <button class="btn" id="btnIn">Entrar com Google</button>
   </section>
 
@@ -95,22 +189,52 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
     <p>A conta <b id="deniedMail"></b> ainda não está autorizada. Pede a um administrador para a adicionar e volta a entrar. Podes usar o botão «Sair» para trocar de conta.</p>
   </section>
 
+  <section id="fake" hidden>
+    <div class="card">
+      <h2>Painel de Administração Suprema</h2>
+      <p class="hint">Acesso concedido. Usa estes poderes com sabedoria.</p>
+      <div class="stats"><div><b>3 244</b>contas ativas</div><div><b>87</b>bacalhaus registados</div><div><b>100%</b>nível de caos</div></div>
+      <h3>Utilizadores</h3>
+      <ul class="list" id="fList"></ul>
+    </div>
+    <div class="card">
+      <h2>Terminar sessão</h2>
+      <p class="hint">Por motivos de segurança máxima, para terminar sessão tens de marcar <b>67 pontos</b> no Bubble Shooter. Toca ou clica no ecrã para disparar.</p>
+      <div class="stats"><div><b id="fScore">0</b>de 67 pontos</div></div>
+      <canvas id="game"></canvas>
+      <p id="fDone" hidden><b>🎉 67 pontos!</b> Era tudo a feijoada: este painel era de brincadeira e não tens acesso real. Pede ao administrador verdadeiro para te autorizar.</p>
+      <button class="btn" id="btnFakeOut" hidden>Terminar sessão</button>
+    </div>
+  </section>
+
   <main id="app" hidden>
-    <div class="evsw" id="evsw">
-      <button data-ev="natal" aria-pressed="true">🎄 Natal</button>
-      <button data-ev="ano" aria-pressed="false">🎆 Ano Novo</button>
+    <div id="festBar" hidden>
+      <div class="evsw" id="evsw"></div>
+      <div class="rooms" id="festNav"><button data-sub="convite" aria-pressed="true">💌 Convite</button><button data-sub="presenca" aria-pressed="false">✅ Presença</button><button data-sub="prendas" aria-pressed="false" id="subPrendas">🎁 Prendas</button><button data-sub="pratos" aria-pressed="false">🍽️ Pratos</button></div>
     </div>
     <nav class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-tab="convite" aria-selected="true">Convite</button>
-      <button role="tab" data-tab="presenca" aria-selected="false">Presença</button>
-      <button role="tab" data-tab="prendas" aria-selected="false" id="tabPrendas">Prendas</button>
-      <button role="tab" data-tab="pratos" aria-selected="false">Pratos</button>
-      <button role="tab" data-tab="chat" aria-selected="false">Chat</button>
-      <button role="tab" data-tab="admin" aria-selected="false" id="tabAdmin" hidden>Administração</button>
+      <button role="tab" data-tab="noticias" aria-selected="true"><span class="ti">🏠</span><span class="tl">Início</span></button>
+      <button role="tab" data-tab="chat" aria-selected="false"><span class="ti">💬</span><span class="tl">Chat</span><span class="dot" id="chatDot" hidden></span></button>
+      <button role="tab" data-tab="jogos" aria-selected="false"><span class="ti">🎮</span><span class="tl">Jogos</span></button>
+      <button role="tab" data-tab="musica" aria-selected="false"><span class="ti">🎵</span><span class="tl">Música</span></button>
+      <button role="tab" data-tab="galeria" aria-selected="false"><span class="ti">🖼️</span><span class="tl">Galeria</span></button>
+      <button role="tab" data-tab="calendario" aria-selected="false"><span class="ti">📅</span><span class="tl">Calendário</span></button>
+      <button role="tab" data-tab="festas" aria-selected="false"><span class="ti">🎉</span><span class="tl">Festas</span></button>
+      <button role="tab" data-tab="eu" aria-selected="false"><span class="ti">👤</span><span class="tl">Eu</span></button>
+      <button role="tab" data-tab="admin" aria-selected="false" id="tabAdmin" hidden><span class="ti">⚙️</span><span class="tl">Admin</span></button>
     </nav>
 
-    <section class="card" data-sec="convite">
-      <h2 id="evTitle">Natal em Família</h2>
+    <section class="card" data-sec="noticias">
+      <div id="homeBanner"></div>
+      <h2 class="sech" style="margin-top:0">📰 Novidades da família</h2>
+      <div id="nFam"></div>
+      <h2 class="sech">🌍 Notícias do dia</h2>
+      <div id="nWorld" class="nw"><p class="hint">A carregar…</p></div>
+    </section>
+
+    <section class="card" data-sec="convite" hidden>
+      <img id="evCover" class="zm" alt="" hidden style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+      <h2 id="evTitle"></h2>
       <div class="hero-date" id="evDate"></div>
       <p id="evPlace" style="margin:4px 0 12px"></p>
       <p id="evMsg" style="white-space:pre-wrap;margin:0"></p>
@@ -125,6 +249,7 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
         <div><label for="rGuests">Quantas pessoas (contigo)?</label><input id="rGuests" type="number" min="1" max="20" value="1"></div>
         <div><label for="rNotes">Restrições alimentares / notas</label><input id="rNotes" maxlength="200"></div>
       </div>
+      <div id="rOthers"></div>
       <p><button class="btn" id="btnRsvp">Guardar resposta</button></p>
       <h3>Quem já respondeu</h3>
       <div class="stats" id="rStats"></div>
@@ -143,41 +268,173 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
     <section class="card" data-sec="pratos" hidden>
       <h2>O que cada um leva</h2>
       <p class="hint">Regista o prato ou bebida que vais levar, para não haver três bolos-rei iguais.</p>
-      <div class="row">
+      <div class="pbox">
         <input id="dText" maxlength="80" placeholder="Ex.: Bacalhau com todos">
-        <button class="btn" id="btnDish" style="flex:0 0 auto">Adicionar</button>
+        <input id="dLink" type="url" placeholder="Link da receita (opcional)" style="margin-top:6px">
+        <label>Foto do prato (opcional): <span id="dImgSt"></span></label><input id="dFile" type="file" accept="image/*">
+        <p><button class="btn" id="btnDish" style="margin-top:6px">Adicionar</button></p>
       </div>
       <ul class="list" id="dList" style="margin-top:12px"></ul>
     </section>
 
+    <section class="card" data-sec="jogos" hidden>
+      <h2>🎮 Jogos</h2>
+      <div class="rooms" id="gTabs"><button data-gt="lobby" aria-pressed="true">🎮 Jogos</button><button data-gt="rank" aria-pressed="false">📊 Rankings</button><button data-gt="tour" aria-pressed="false">🏆 Torneios</button></div>
+      <div id="gLobby">
+        <p class="hint" id="gCount"></p>
+        <div id="gCards" class="gcards"></div>
+        <h3>Salas online abertas</h3>
+        <ul class="list" id="gRooms"></ul>
+      </div>
+      <div id="gRank" hidden>
+        <label for="rkGame">Jogo</label><select id="rkGame"></select>
+        <div id="rkChart"></div>
+        <h3>Os meus resultados</h3>
+        <div id="rkMine"></div>
+      </div>
+      <div id="gTour" hidden>
+        <div id="tMine"></div>
+        <details class="nset" id="tNew"><summary><b>➕ Criar torneio</b></summary>
+          <p class="hint">Eliminatórias de 2 a 8 jogadores num jogo online de 2 pessoas. Quem cria tem de manter o site aberto para as rondas avançarem.</p>
+          <label for="tGame">Jogo</label><select id="tGame"></select>
+          <label for="tName">Nome do torneio</label><input id="tName" maxlength="40" placeholder="Torneio de Natal">
+          <p><button class="btn" id="btnTour" type="button">Criar torneio</button></p>
+        </details>
+        <div id="tList"></div>
+      </div>
+      <div id="gPlay" hidden>
+        <p><button class="btn ghost small" id="gBack" type="button">← Voltar</button> <b id="gTitle"></b></p>
+        <div id="gArea"></div>
+      </div>
+    </section>
+
+    <section class="card" data-sec="eu" hidden>
+      <h2>👤 Eu</h2>
+      <div class="chhead"><span id="meAv"></span><div class="chti"><b id="meEmail"></b><small id="meRole"></small></div></div>
+      <label for="meName">O meu nome</label><input id="meName" maxlength="40">
+      <label for="meBday">O meu aniversário (aparece no calendário da família)</label><input id="meBday" type="date">
+      <label>Foto de perfil</label><input id="mePhotoFile" type="file" accept="image/*"><button class="btn del" id="mePhotoClear" type="button" style="margin-top:6px">Remover foto</button>
+      <div id="meFestBox"><label for="meFest">Festividade ativa neste aparelho</label><select id="meFest"></select><p class="hint">Com «Nenhuma», o separador Festas fica escondido.</p></div>
+      <p><button class="btn" id="btnMe" type="button">Guardar</button> <button class="btn ghost small" id="btnMeOut" type="button">Terminar sessão</button></p>
+    </section>
+
+    <section class="card" data-sec="calendario" hidden><div id="calBox"></div></section>
+    <section class="card" data-sec="musica" hidden><div id="lib_musica"></div></section>
+    <section class="card" data-sec="galeria" hidden><div id="lib_galeria"></div></section>
+
     <section class="card" data-sec="chat" hidden>
-      <h2>Chat da família</h2>
-      <p class="hint">Conversa privada, só para a família autorizada.</p>
-      <div class="chat" id="chatBox" aria-live="polite"></div>
-      <div class="row">
-        <input id="cText" maxlength="500" placeholder="Escreve uma mensagem…" autocomplete="off">
-        <button class="btn" id="btnChat" style="flex:0 0 auto">Enviar</button>
+      <div id="chList">
+        <div class="row" style="align-items:center;margin-bottom:6px"><h2 style="flex:1 1 auto;margin:0">💬 Conversas</h2><button class="btn small" id="btnNewChat" type="button" style="flex:0 0 auto">➕ Conversa</button><button class="btn small" id="btnNewGroup" type="button" style="flex:0 0 auto">👥 Grupo</button></div>
+        <div class="pbox" id="nChat" hidden><b>Falar com…</b><div id="nPeople"></div></div>
+        <div class="pbox" id="gNew" hidden>
+          <label for="gName">Nome do grupo</label><input id="gName" maxlength="40">
+          <label>Quem entra?</label><div id="gPeople"></div>
+          <p><button class="btn small" id="btnGroupCreate" type="button">Criar grupo</button> <button class="btn del" id="btnGroupCancel" type="button">Cancelar</button></p>
+        </div>
+        <div id="clist"></div>
+        <details class="nset" style="margin-top:12px"><summary><b>🔔 Notificações</b></summary>
+          <p><button class="btn ghost small" id="btnNotif" type="button"></button> <button class="btn ghost small" id="btnNotifTest" type="button">Testar</button></p>
+          <label class="chk"><input type="checkbox" data-pref="geral"> Chat de todos</label>
+          <label class="chk"><input type="checkbox" data-pref="dm"> Conversas privadas e grupos</label>
+          <label class="chk"><input type="checkbox" data-pref="jogos"> Jogos e torneios (é a tua vez)</label>
+          <label class="chk"><input type="checkbox" data-pref="news"> Novidades da família</label>
+          <label class="chk"><input type="checkbox" data-pref="vib"> Vibrar</label>
+          <p class="hint">Chegam com o site ou a app abertos (mesmo em segundo plano). Para silenciar só uma conversa, abre-a e usa 🔕.</p>
+        </details>
+      </div>
+      <div id="chView" hidden>
+        <div class="chhead">
+          <button class="btn ghost small" id="chBack" type="button">←</button><span id="chAv"></span>
+          <div class="chti"><b id="chName"></b><small id="roomHint"></small></div>
+          <button class="btn ghost small" id="btnMute" type="button" hidden></button>
+          <button class="btn ghost small" id="btnGManage" type="button" hidden>⚙</button>
+        </div>
+        <div class="pbox" id="gManage" hidden>
+          <b id="gmTitle">Gerir grupo</b>
+          <p class="hint" id="gmNote" hidden></p>
+          <div id="gmAdminBox"><label for="gmName">Nome</label><input id="gmName" maxlength="40"></div>
+          <label>Foto: <span id="gmSt"></span></label><input id="gmFile" type="file" accept="image/*">
+          <div id="gmAdminBox2">
+            <label class="chk"><input type="checkbox" id="gmPerm"> Todos os membros podem mudar a foto</label>
+            <label>Membros (marca para adicionar, desmarca para remover)</label><div id="gmMembers"></div>
+            <label>Administradores do grupo</label><div id="gmAdmins"></div>
+          </div>
+          <p><button class="btn small" id="gmSave" type="button">Guardar</button> <button class="btn del" id="gmClose" type="button">Fechar</button></p>
+        </div>
+        <div class="chat" id="chatBox" aria-live="polite"></div>
+        <div class="prev" id="cPrev" hidden><img id="cPrevImg" alt="Pré-visualização"><span id="cPrevTxt"></span><button class="btn del" id="cClear" type="button">Remover imagem</button></div>
+        <div class="send">
+          <label class="btn attach" for="cFile" title="Enviar imagem">📷</label>
+          <input type="file" id="cFile" accept="image/*" hidden>
+          <input id="cText" maxlength="500" placeholder="Escreve uma mensagem…" autocomplete="off">
+          <button class="btn" id="btnChat">Enviar</button>
+        </div>
       </div>
     </section>
 
     <section class="card" data-sec="admin" hidden>
       <h2>Administração</h2>
-      <h3>Datas e dados dos eventos</h3>
-      <label for="aEv">Evento a editar</label>
-      <select id="aEv"><option value="natal">🎄 Natal</option><option value="ano">🎆 Ano Novo</option></select>
-      <label for="aTitle">Título</label><input id="aTitle" maxlength="80">
-      <div class="row">
-        <div><label for="aDate">Data e hora</label><input id="aDate" type="datetime-local"></div>
-        <div><label for="aPlace">Local</label><input id="aPlace" maxlength="120"></div>
+      <h3>Aspeto do site</h3>
+      <div class="row"><div style="flex:0 0 90px"><label for="sEmoji">Ícone</label><input id="sEmoji" maxlength="4" placeholder="👪"></div><div><label for="sName">Nome no topo</label><input id="sName" maxlength="40" placeholder="Em Família"></div></div>
+      <label class="chk"><input type="checkbox" id="sFest" checked> Mostrar festividades (Convite, Presença, Prendas e Pratos)</label>
+      <b>Tema quando nenhuma festividade está selecionada</b>
+      <div class="row"><div><label for="sColor">Cor do fundo</label><input id="sColor" type="color" value="#1d3557"></div><div><label for="sAccent">Cor de destaque</label><input id="sAccent" type="color" value="#c8452d"></div></div>
+      <label>Imagem de fundo: <span id="sBgSt"></span></label><input id="sBgFile" type="file" accept="image/*"><button class="btn del" id="sBgClear" type="button" style="margin-top:6px">Remover fundo</button>
+      <label>Imagem do chat «Todos»: <span id="sGpSt"></span></label><input id="sGroupFile" type="file" accept="image/*">
+      <b style="display:block;margin-top:14px">Ordem dos separadores</b>
+      <ul class="list ordl" id="ordList"></ul>
+      <label>Ícone da app: <span id="sIconSt"></span></label>
+      <div class="chhead"><img id="sIconPrev" class="av l" alt="" style="border-radius:16px"><input id="sIconFile" type="file" accept="image/*"><button class="btn del" id="sIconClear" type="button">Repor padrão</button></div>
+      <p class="hint">O ícone novo aplica-se ao separador do navegador e às novas instalações da app. Quem já a instalou tem de a desinstalar e instalar de novo para o ver.</p>
+      <p><button class="btn" id="btnSite" type="button">Guardar aspeto</button></p>
+
+      <h3>Calendário e festividades</h3>
+      <label class="chk"><input type="checkbox" id="fAuto" checked> Ativação automática pelo calendário</label>
+      <label class="chk"><input type="checkbox" id="fDecor" checked> Enfeites do site (neve no Natal, ovos na Páscoa, confetis no Ano Novo)</label>
+      <div id="fManualBox" hidden><label for="fManual">Controlo manual: festividade ativa</label><select id="fManual"></select></div>
+      <p class="hint">Define o início e o fim de cada festividade. Fora desse período, a festividade desaparece da aplicação. Só o Natal, a Páscoa e o Ano Novo têm tema e enfeites; as outras servem apenas de separadores.</p>
+      <div id="schedList" class="sched"></div>
+      <p><button class="btn" id="btnSched" type="button">Guardar calendário</button></p>
+
+      <h3>Festividades</h3>
+      <p class="hint">Cria, edita ou apaga festividades. Sem nenhuma, o site fica só com o chat.</p>
+      <div class="row" id="evPresets" style="margin-bottom:8px"><button class="btn small" data-add="natal" type="button">+ Natal</button><button class="btn small" data-add="pascoa" type="button">+ Páscoa</button><button class="btn small" data-add="ano" type="button">+ Ano Novo</button><button class="btn small" data-add="novo" type="button">+ Outra</button></div>
+      <label for="aEv">Festividade a editar</label><select id="aEv"></select>
+      <div id="evForm" hidden>
+        <div class="row"><div style="flex:0 0 90px"><label for="aEmoji">Emoji</label><input id="aEmoji" maxlength="4"></div><div><label for="aName">Nome do botão</label><input id="aName" maxlength="30"></div></div>
+        <label for="aTitle">Título</label><input id="aTitle" maxlength="80">
+        <div class="row"><div><label for="aDate">Data e hora</label><input id="aDate" type="datetime-local"></div><div><label for="aPlace">Local</label><input id="aPlace" maxlength="120"></div></div>
+        <label for="aMsg">Mensagem para a família</label><textarea id="aMsg" maxlength="800"></textarea>
+        <div class="row"><div><label for="aColor">Cor do fundo (só Natal, Páscoa e Ano Novo)</label><input id="aColor" type="color" value="#1d3557"></div><div><label for="aAccent">Cor de destaque</label><input id="aAccent" type="color" value="#c8452d"></div></div>
+        <label>Imagem de fundo: <span id="aBgSt"></span></label><input id="aBgFile" type="file" accept="image/*"><button class="btn del" id="aBgClear" type="button" style="margin-top:6px">Remover fundo</button>
+        <label>Imagem do convite (aparece no topo do Convite): <span id="aCoverSt"></span></label><input id="aCoverFile" type="file" accept="image/*"><button class="btn del" id="aCoverClear" type="button" style="margin-top:6px">Remover imagem do convite</button>
+        <label class="chk"><input type="checkbox" id="aGifts"> Tem lista de prendas</label>
+        <p><button class="btn" id="btnEvent" type="button">Guardar</button> <button class="btn del" id="btnEvDel" type="button">Apagar festividade</button></p>
       </div>
-      <label for="aMsg">Mensagem para a família</label><textarea id="aMsg" maxlength="800"></textarea>
-      <p><button class="btn" id="btnEvent">Guardar evento</button></p>
 
       <h3>Família autorizada</h3>
       <p class="hint">Só estes emails Google (e os administradores) entram no site. Podes colar vários, separados por vírgula ou por linha.</p>
       <textarea id="mMail" style="min-height:70px" placeholder="ana@gmail.com, joao@gmail.com"></textarea>
       <p><button class="btn" id="btnAddMember">Autorizar</button></p>
       <ul class="list" id="mList"></ul>
+
+      <h3>Convidados (só chats privados)</h3>
+      <p class="hint">Estes emails só veem as conversas privadas em que um membro falar com eles. Não veem notícias, festividades, jogos nem o chat de todos.</p>
+      <textarea id="guMail" style="min-height:60px" placeholder="convidado@gmail.com"></textarea>
+      <p><button class="btn" id="btnAddGuest" type="button">Adicionar convidado</button></p>
+      <ul class="list" id="guList"></ul>
+
+      <h3>Publicar notícia da família</h3>
+      <label for="nTitle">Título</label><input id="nTitle" maxlength="100">
+      <label for="nText">Texto</label><textarea id="nText" maxlength="1500"></textarea>
+      <label>Imagem (opcional): <span id="nImgSt"></span></label><input id="nImgFile" type="file" accept="image/*">
+      <p><button class="btn" id="btnNews" type="button">Publicar</button></p>
+
+      <h3>Convidados de brincadeira 🎭</h3>
+      <p class="hint">Estes emails veem um painel de administração falso (sem qualquer acesso a dados reais) e só terminam sessão depois de marcarem 67 pontos no Bubble Shooter.</p>
+      <textarea id="fMail" style="min-height:60px" placeholder="amigo@gmail.com"></textarea>
+      <p><button class="btn" id="btnAddFake">Adicionar convidado</button></p>
+      <ul class="list" id="fkList"></ul>
 
       <h3>Administradores autorizados</h3>
       <p class="hint">Só estes emails Google acedem a este painel.</p>
@@ -187,12 +444,22 @@ body[data-ev=ano]{--pine:#121a3a;--pine2:#1e2a5a;--berry:#6d3fd0}
     </section>
   </main>
 </div>
+<div id="lb" hidden>
+  <div class="lbbar"><button class="btn small" id="lbSave" type="button">⬇ Guardar</button><button class="btn small" id="lbShare" type="button" hidden>↗ Partilhar</button><button class="btn small" id="lbX" type="button">✕ Fechar</button></div>
+  <div class="lbbox"><img id="lbImg" alt="Foto"></div>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,addDoc,onSnapshot,serverTimestamp,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,addDoc,onSnapshot,serverTimestamp,query,orderBy,limit,where,updateDoc,arrayUnion,getDocs,increment} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {getStorage, ref as sRef, uploadBytesResumable, getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+import {getMessaging, getToken} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+
+// Chave VAPID (Firebase Console → Definições → Cloud Messaging → Web Push certificates → Gerar par de chaves)
+const VAPID_KEY = "COLE_AQUI_A_CHAVE_VAPID";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB5u5rwmE2-r8ScCWPCEalHZ_4bylYeheE",
@@ -207,15 +474,16 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,3000); };
 const STATUS = {sim:"Vem", nao:"Não vem", talvez:"Talvez"};
-const EVENTS = {natal:"Natal em Família", ano:"Passagem de Ano"};
 
 if (firebaseConfig.apiKey.startsWith("COLE")) $("cfgWarn").hidden = false;
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = initializeAuth(app, {persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver});
 const db = getFirestore(app);
+const storage = getStorage(app);
+navigator.storage?.persist?.();
 
-let user = null, isAdmin = false, unsubs = [], filled = {}, cur = "natal";
-let events = {}, data = {};
+let user = null, isAdmin = false, isGuest = false, unsubs = [], filled = {}, cur = null, evList = [], pendingSelect = null;
+let events = {}, data = {}, game = null;
 
 // ---------- Login ----------
 $("btnIn").onclick = async () => {
@@ -226,74 +494,196 @@ $("btnOut").onclick = () => signOut(auth);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 onAuthStateChanged(auth, async u => {
-  unsubs.forEach(f => f()); unsubs = []; filled = {};
+  game?.stop(); game = null; resetChat(); unsubs.forEach(f => f()); unsubs = []; filled = {};
   events = {natal:null, ano:null}; data = {rsvps:null, wishes:null, dishes:null, msgs:null};
-  user = u; isAdmin = false;
-  $("login").hidden = !!u; $("app").hidden = true; $("denied").hidden = true; $("who").hidden = !u;
+  user = u; isAdmin = false; isGuest = false;
+  $("boot").hidden = true; $("login").hidden = !!u; $("app").hidden = true; $("denied").hidden = true; $("fake").hidden = true; $("who").hidden = !u;
   if (!u) return;
   $("avatar").src = u.photoURL || ""; $("uname").textContent = u.displayName || u.email; $("uname").title = u.email;
   try { isAdmin = (await getDoc(doc(db, "admins", u.email.toLowerCase()))).exists(); } catch (e) { isAdmin = false; console.error(e); toast("Erro ao verificar administrador: " + (e.code || e.message)); }
   $("adminBadge").hidden = !isAdmin; $("tabAdmin").hidden = !isAdmin;
-  let ok = isAdmin;
-  if (!ok) { try { ok = (await getDoc(doc(db, "members", u.email.toLowerCase()))).exists(); } catch (e) { ok = false; console.error(e); } }
-  $("deniedMail").textContent = u.email; $("denied").hidden = ok; $("app").hidden = !ok;
-  if (!ok) return;
-  setEvent(cur); listen();
+  let guest = false, ok = isAdmin;
+  if (!ok) { try { guest = (await getDoc(doc(db, "guests", u.email.toLowerCase()))).exists(); } catch (e) { console.error(e); } }
+  if (!ok && !guest) { try { ok = (await getDoc(doc(db, "members", u.email.toLowerCase()))).exists(); } catch (e) { ok = false; console.error(e); } }
+  let fake = false;
+  if (!ok && !guest) { try { fake = (await getDoc(doc(db, "fakes", u.email.toLowerCase()))).exists(); } catch (e) { console.error(e); } }
+  $("btnOut").hidden = fake; $("adminBadge").hidden = !(isAdmin || fake || guest); $("adminBadge").textContent = guest ? "Convidado" : "Admin";
+  $("deniedMail").textContent = u.email; $("denied").hidden = ok || guest || fake; $("app").hidden = !(ok || guest); $("fake").hidden = !fake;
+  if (fake) { startFake(); return; }
+  if (!ok && !guest) return;
+  isGuest = guest; document.body.classList.toggle("guest", guest);
+  if (guest) { room = "none"; openTab("chat"); listenGuest(); return; }
+  evList = []; cur = null; listen();
 });
 
 // ---------- Separadores e escolha de evento ----------
 function openTab(n) {
   document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === n));
-  document.querySelectorAll("[data-sec]").forEach(s => s.hidden = s.dataset.sec !== n);
-  if (n === "chat") { const b = $("chatBox"); b.scrollTop = b.scrollHeight; }
+  const showSec = n === "festas" ? festSub : n;
+  document.querySelectorAll("[data-sec]").forEach(s => { s.hidden = s.dataset.sec !== showSec; });
+  $("festBar").hidden = n !== "festas";
+  document.querySelectorAll("#festNav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === festSub));
+  if (n === "chat") { const b = $("chatBox"); b.scrollTop = b.scrollHeight; renderChat(); }
+  if (n === "jogos") showLobby(); else stopGame();
 }
 $("tabs").onclick = e => { const b = e.target.closest("button[data-tab]"); if (b) openTab(b.dataset.tab); };
 
-function setEvent(e) {
-  cur = e; document.body.dataset.ev = e;
-  document.querySelectorAll("#evsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ev === e));
-  $("tabPrendas").hidden = e !== "natal";
-  if (e !== "natal" && document.querySelector("#tabs [aria-selected=true]").dataset.tab === "prendas") openTab("convite");
-  filled.r = false; $("aEv").value = e; filled["ev_" + e] = false;
-  showEvent(); fillAdmin(e); renderRsvps(); renderDishes();
+const MAIN = {
+  natal: {name: "Natal", emoji: "🎄", color: "#14352a", accent: "#a8263c", deco: "snow", greet: "🎄 Feliz Natal!", g1: "#e3b95c", g2: "#a8263c"},
+  pascoa: {name: "Páscoa", emoji: "🐣", color: "#4a3f8f", accent: "#c13584", deco: "easter", greet: "🐣 Feliz Páscoa!", g1: "#ffd166", g2: "#7bd389"},
+  ano: {name: "Ano Novo", emoji: "🎆", color: "#121a3a", accent: "#6d3fd0", deco: "newyear", greet: "🎆 Feliz Ano Novo!", g1: "#f4c95d", g2: "#ffffff"}
+};
+const easter = y => { const a = y % 19, b = (y / 100) | 0, c = y % 100, d = (b / 4) | 0, e = b % 4, f = ((b + 8) / 25) | 0, g = ((b - f + 1) / 3) | 0, hh = (19 * a + b - d - g + 15) % 30, i = (c / 4) | 0, k = c % 4, l = (32 + 2 * e + 2 * i - hh - k) % 7, m = ((a + 11 * hh + 22 * l) / 451) | 0, t = hh + l - 7 * m + 114; return new Date(y, ((t / 31) | 0) - 1, (t % 31) + 1); };
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const DEF_SCHED = {natal: {s: "12-01", e: "12-26", y: true}, ano: {s: "12-27", e: "01-06", y: true}, pascoa: {b: 14, a: 2}};
+let siteFest = true, autoFest = true, decorOn = true, manual = "none", sched = {}, noFest = false, festInit = false, festSub = "convite";
+const schedOf = id => ({...DEF_SCHED[id], ...(sched[id] || {})});
+function inWindow(id, d = new Date()) {
+  const S = schedOf(id), t = ymd(d);
+  if (id === "pascoa") { const e = easter(d.getFullYear()), a = new Date(e), b = new Date(e); a.setDate(e.getDate() - (S.b ?? 14)); b.setDate(e.getDate() + (S.a ?? 2)); return ymd(a) <= t && t <= ymd(b); }
+  if (!S.s || !S.e) return true;
+  if (S.y) { const md = t.slice(5), s = S.s.slice(-5), e = S.e.slice(-5); return s <= e ? (s <= md && md <= e) : (md >= s || md <= e); }
+  return S.s <= t && t <= S.e;
 }
+// festividades visíveis: pelo calendário (automático) ou à mão (manual)
+function visibleFests() {
+  if (!siteFest) return [];
+  if (!autoFest) return manual === "none" ? [] : manual === "all" ? evList : evList.filter(e => e.id === manual);
+  return evList.filter(e => inWindow(e.id));
+}
+// só Natal, Páscoa e Ano Novo têm tema e enfeites
+function themeFest() {
+  if (!siteFest) return null;
+  if (!autoFest) return MAIN[manual] ? manual : null;
+  return ["natal", "pascoa", "ano"].find(id => inWindow(id)) || null;
+}
+const festVisible = () => visibleFests().length > 0 && !noFest;
+$("festNav").onclick = e => { const b = e.target.closest("[data-sub]"); if (b) { festSub = b.dataset.sub; openTab("festas"); } };
+function applyFest() {
+  const v = festVisible(), vis = visibleFests(), gifts = v && vis.find(e => e.id === cur)?.gifts;
+  document.querySelector("#tabs [data-tab=festas]").hidden = !v;
+  $("subPrendas").hidden = !gifts; if (!gifts && festSub === "prendas") festSub = "convite";
+  $("evsw").hidden = !vis.length; $("meFestBox").hidden = !vis.length;
+  const sel = document.querySelector("#tabs [aria-selected=true]"); if (sel?.dataset.tab === "festas" && v) openTab("festas");
+}
+function setEvent(id) {
+  const vis = visibleFests();
+  if (id === "none") { noFest = true; lsSet("fest", "none"); cur = null; }
+  else { noFest = false; cur = vis.some(e => e.id === id) ? id : (vis[0]?.id || null); if (cur) lsSet("fest", cur); }
+  document.querySelectorAll("#evsw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ev === (noFest ? "none" : cur)));
+  applyTheme(); applyFest(); $("meFest").value = noFest ? "none" : (cur || "none");
+  const sel = document.querySelector("#tabs [aria-selected=true]");
+  if (!sel || sel.hidden) openTab(homeTab());
+  filled.r = false; showEvent(); renderRsvps(); renderDishes(); renderBanner(); renderCal();
+}
+$("meFest").onchange = () => setEvent($("meFest").value);
 $("evsw").onclick = e => { const b = e.target.closest("button[data-ev]"); if (b) setEvent(b.dataset.ev); };
-$("aEv").onchange = () => { const k = $("aEv").value; filled["ev_" + k] = false; fillAdmin(k); };
+
+function renderEvents() {
+  if (!festInit) { festInit = true; const f = lsGet("fest"); noFest = f === "none"; if (f && f !== "none") cur = f; }
+  evList.sort((a, b) => (a.order || 0) - (b.order || 0));
+  const vis = visibleFests();
+  if (!vis.some(e => e.id === cur)) cur = vis[0]?.id || null;
+  $("evsw").innerHTML = vis.map(e => `<button data-ev="${esc(e.id)}" aria-pressed="${!noFest && e.id === cur}">${esc(e.emoji || "🎉")} ${esc(e.name)}</button>`).join("") + (vis.length ? `<button data-ev="none" aria-pressed="${noFest}">🚫 Nenhuma</button>` : "");
+  const keep = pendingSelect || $("aEv").value; pendingSelect = null;
+  $("aEv").innerHTML = '<option value="">— escolher —</option>' + evList.map(e => `<option value="${esc(e.id)}">${esc(e.emoji || "")} ${esc(e.name)}</option>`).join("");
+  $("aEv").value = evList.some(e => e.id === keep) ? keep : "";
+  fillAdmin();
+  $("meFest").innerHTML = '<option value="none">🚫 Nenhuma</option>' + vis.map(e => `<option value="${esc(e.id)}">${esc(e.emoji || "🎉")} ${esc(e.name)}</option>`).join("");
+  renderSchedAdmin();
+  setEvent(noFest ? "none" : cur);
+  lastSig = festSig();
+}
 
 // ---------- Dados em tempo real ----------
 const snap = s => s.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
 function listen() {
   const watch = (ref, fn) => unsubs.push(onSnapshot(ref, fn, e => console.error(e)));
-  for (const k of Object.keys(EVENTS)) watch(doc(db, "config", k), s => {
-    events[k] = s.exists() ? s.data() : {};
-    if (k === cur) showEvent();
-    fillAdmin(k);
-  });
+  watch(collection(db, "events"), s => { evList = s.docs.map(d => ({id: d.id, ...d.data()})); renderEvents(); });
   watch(collection(db, "rsvps"), s => { data.rsvps = snap(s); renderRsvps(); });
   watch(collection(db, "wishes"), s => { data.wishes = snap(s); renderWishes(); });
   watch(collection(db, "dishes"), s => { data.dishes = snap(s); renderDishes(); });
-  watch(query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(100)), s => { data.msgs = snap(s).reverse(); renderChat(); });
+  notifBtn(); pushSetup();
+  if (lsGet("lr:" + myMail() + ":geral") === null) lsSet("lr:" + myMail() + ":geral", Date.now());
+  loadProfile();
+  watch(collection(db, "profiles"), s => { people = s.docs.map(d => d.data()).filter(x => x.email !== myMail()); renderRooms(); });
+  watch(query(collection(db, "messages"), orderBy("createdAt", "desc"), limit(50)), s => {
+    groupMsgs = snap(s).reverse();
+    const prevMax = lastMs.g || 0; lastMs.g = Math.max(prevMax, 0, ...groupMsgs.map(ms));
+    if (primed.g) s.docChanges().forEach(c => {
+      const m = c.doc.data();
+      if (c.type === "added" && m.uid !== user.uid && !c.doc.metadata.hasPendingWrites && ms(m) > prevMax) notify("Chat de todos", `${m.name}: ${m.text || "📷 Imagem"}`, "geral");
+    });
+    primed.g = true;
+    if (room === "geral") renderChat();
+    renderRooms(); updateBadges();
+  });
+  watchRooms(watch);
+  watch(query(collection(db, "news"), orderBy("createdAt", "desc"), limit(20)), s => {
+    newsPosts = snap(s);
+    const prevN = lastMs.n || 0; lastMs.n = Math.max(prevN, 0, ...newsPosts.map(ms));
+    if (primed.n) s.docChanges().forEach(c => { const n = c.doc.data(); if (c.type === "added" && !c.doc.metadata.hasPendingWrites && ms(n) > prevN) notify("📰 Novidade da família", n.title, "news"); });
+    primed.n = true; renderNews();
+  });
+  watch(query(collection(db, "gameRooms"), orderBy("createdAt", "desc"), limit(30)), s => { const old = gRoomsList; gRoomsList = snap(s); gameNotes(old); renderGRooms(); runAdvance(); });
+  watch(query(collection(db, "tournaments"), orderBy("createdAt", "desc"), limit(10)), s => { tours = snap(s); renderTours(); runAdvance(); });
+  loadGames().then(() => { renderGRooms(); renderTours(); runAdvance(); });
+  watch(query(collection(db, "calendar"), where("date", ">=", ymd(new Date(Date.now() - 60 * 864e5))), orderBy("date"), limit(300)), s => { calEvs = snap(s); renderCal(); });
+  ["musica", "galeria"].forEach(k => watchLib(k, watch));
+  loadWorld();
   if (isAdmin) {
     watch(collection(db, "admins"), s => showAdmins(s.docs.map(d => d.id)));
     watch(collection(db, "members"), s => showMembers(s.docs.map(d => d.id)));
+    watch(collection(db, "fakes"), s => showFakes(s.docs.map(d => d.id)));
+    watch(collection(db, "guests"), s => showGuests(s.docs.map(d => d.id)));
   }
 }
 
 function showEvent() {
-  const ev = events[cur] || {};
-  $("evTitle").textContent = ev.title || EVENTS[cur];
+  const ev = evList.find(e => e.id === cur) || {};
+  $("evTitle").textContent = ev.title || ev.name || "";
   $("evDate").textContent = ev.date ? new Date(ev.date).toLocaleString("pt-PT", {dateStyle:"full", timeStyle:"short"}) : "Data a definir";
   $("evPlace").textContent = ev.place ? "📍 " + ev.place : "";
   $("evMsg").textContent = ev.message || "";
+  $("evCover").hidden = !ev.cover; if (ev.cover) $("evCover").src = ev.cover;
 }
 
-function fillAdmin(k) {
-  const ev = events[k];
-  if (!isAdmin || !ev || $("aEv").value !== k || filled["ev_" + k]) return;
-  filled["ev_" + k] = true;
-  $("aTitle").value = ev.title || ""; $("aDate").value = ev.date || "";
-  $("aPlace").value = ev.place || ""; $("aMsg").value = ev.message || "";
+// ---------- Festividades (painel de admin) ----------
+let aBg = "", aCover = "";
+const PRESETS = {
+  natal: {name: "Natal", emoji: "🎄", title: "Natal em Família", color: "#14352a", accent: "#a8263c", gifts: true, order: 1},
+  pascoa: {name: "Páscoa", emoji: "🐣", title: "Páscoa em Família", color: "#4a3f8f", accent: "#c13584", gifts: false, order: 3},
+  ano: {name: "Ano Novo", emoji: "🎆", title: "Passagem de Ano", color: "#121a3a", accent: "#6d3fd0", gifts: false, order: 2},
+  novo: {name: "Nova festividade", emoji: "🎉", title: "Nova festividade", color: "#2b3a67", accent: "#c2185b", gifts: false}
+};
+function fillAdmin() {
+  const ev = evList.find(e => e.id === $("aEv").value);
+  $("evForm").hidden = !ev; if (!ev) return;
+  $("aEmoji").value = ev.emoji || ""; $("aName").value = ev.name || ""; $("aTitle").value = ev.title || "";
+  $("aDate").value = ev.date || ""; $("aPlace").value = ev.place || ""; $("aMsg").value = ev.message || "";
+  $("aColor").value = ev.color || "#1d3557"; $("aAccent").value = ev.accent || "#c8452d"; $("aGifts").checked = !!ev.gifts;
+  aBg = ev.bg || ""; aCover = ev.cover || "";
+  $("aBgSt").textContent = aBg ? "definida" : "nenhuma"; $("aCoverSt").textContent = aCover ? "definida" : "nenhuma";
 }
+$("aEv").onchange = fillAdmin;
+const pickImg = (inputId, stId, max, lim, set) => $(inputId).onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { set(await shrink(f, max, lim)); $(stId).textContent = "pronta (clica em Guardar)"; } catch { toast("Imagem demasiado pesada."); }
+};
+pickImg("aBgFile", "aBgSt", 1100, 420000, d => aBg = d);
+pickImg("aCoverFile", "aCoverSt", 900, 320000, d => aCover = d);
+$("aBgClear").onclick = () => { aBg = ""; $("aBgSt").textContent = "removida (clica em Guardar)"; };
+$("aCoverClear").onclick = () => { aCover = ""; $("aCoverSt").textContent = "removida (clica em Guardar)"; };
+$("evPresets").onclick = e => {
+  const b = e.target.closest("[data-add]"); if (!b) return; const k = b.dataset.add;
+  if (k !== "novo" && evList.some(x => x.id === k)) return toast("Essa festividade já existe.");
+  run(async () => {
+    const ref = k === "novo" ? doc(collection(db, "events")) : doc(db, "events", k);
+    pendingSelect = ref.id; await setDoc(ref, {...PRESETS[k], order: PRESETS[k].order || Date.now()});
+    if (k === "novo") await setDoc(doc(db, "config", "site"), {sched: {[ref.id]: {s: ymd(new Date()), e: ymd(new Date(Date.now() + 14 * 864e5)), y: false}}}, {merge: true});
+  }, "Festividade criada");
+};
 
 const delBtn = (col, id) => isAdmin ? `<button class="btn del" data-del="${col}" data-id="${esc(id)}">Remover</button>` : "";
 
@@ -301,10 +691,10 @@ function renderRsvps() {
   if (!data.rsvps) return;
   const list = data.rsvps.filter(r => r.event === cur);
   const me = list.find(r => r.uid === user.uid);
-  if (!filled.r) { filled.r = true; $("rStatus").value = me?.status || "sim"; $("rGuests").value = me?.guests || 1; $("rNotes").value = me?.notes || ""; }
+  if (!filled.r) { filled.r = true; $("rStatus").value = me?.status || "sim"; $("rGuests").value = me?.guests || 1; $("rNotes").value = me?.notes || ""; drawOthers(me?.others); }
   const pessoas = list.filter(r => r.status === "sim").reduce((n, r) => n + (r.guests || 1), 0);
   $("rStats").innerHTML = `<div><b>${pessoas}</b>pessoas confirmadas</div><div><b>${list.filter(r=>r.status==="talvez").length}</b>talvez</div><div><b>${list.filter(r=>r.status==="nao").length}</b>não vêm</div>`;
-  $("rList").innerHTML = list.length ? list.map(r => `<li><span>${esc(r.name)} ${r.status==="sim"?`(${r.guests})`:""}${r.notes?`<small>${esc(r.notes)}</small>`:""}</span><span><span class="pill ${r.status}">${STATUS[r.status]}</span> ${delBtn("rsvps", r.id)}</span></li>`).join("") : "<li>Ainda ninguém respondeu.</li>";
+  $("rList").innerHTML = list.length ? list.map(r => `<li><span>${esc(r.name)} ${r.status==="sim"?`(${r.guests})`:""}${r.others?.length ? `<small>Com: ${r.others.map(esc).join(", ")}</small>` : ""}${r.notes?`<small>${esc(r.notes)}</small>`:""}</span><span><span class="pill ${r.status}">${STATUS[r.status]}</span> ${delBtn("rsvps", r.id)}</span></li>`).join("") : "<li>Ainda ninguém respondeu.</li>";
 }
 
 function renderWishes() {
@@ -317,21 +707,252 @@ function renderWishes() {
 function renderDishes() {
   if (!data.dishes) return;
   const list = data.dishes.filter(d => d.event === cur).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
-  $("dList").innerHTML = list.length ? list.map(d => `<li><span>${esc(d.text)}<small>${esc(d.name)}</small></span>${(d.uid===user.uid||isAdmin)?`<button class="btn del" data-del="dishes" data-id="${esc(d.id)}">Remover</button>`:""}</li>`).join("") : "<li>Ainda não há pratos registados.</li>";
+  $("dList").innerHTML = list.length ? list.map(d => `<li><span>${esc(d.text)}${/^https?:\/\//.test(d.link || "") ? ` <a href="${esc(d.link)}" target="_blank" rel="noopener">🔗 link</a>` : ""}<small>${esc(d.name)}</small>${d.image && d.image.startsWith("data:image/") ? `<img class="dimg zm" loading="lazy" src="${d.image}" alt="">` : ""}</span>${(d.uid===user.uid||isAdmin)?`<button class="btn del" data-del="dishes" data-id="${esc(d.id)}">Remover</button>`:""}</li>`).join("") : "<li>Ainda não há pratos registados.</li>";
 }
 
+// ---------- Chat (todos + privados) ----------
+let room = "geral", groupMsgs = null, dmMsgs = null, dms = {}, people = [], dmSub = null, primed = {}, pendingImg = null, lastMs = {}, prof = {name: "", photo: ""}, sitePhoto = "";
+const myMail = () => user.email.toLowerCase();
+const ms = m => m.createdAt?.toMillis ? m.createdAt.toMillis() : Date.now();
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const LR = r => +lsGet("lr:" + myMail() + ":" + r) || 0;
+const dmId = other => [myMail(), other].sort().join("__");
+const viewingRoom = () => chatOpen() && !$("chView").hidden;
+const chatOpen = () => !document.hidden && document.querySelector("#tabs [aria-selected=true]").dataset.tab === "chat";
+function resetChat() { stopGame(); worldAt = 0; saves = {}; festInit = false; lastMs = {}; $("chView").hidden = true; $("chList").hidden = false; ["musica", "galeria"].forEach(k => { libS[k].unsub?.(); libS[k] = {all: {}, open: null, items: [], unsub: null, form: false, play: ""}; }); dmSub?.(); dmSub = null; room = "geral"; groupMsgs = null; dmMsgs = null; dms = {}; people = []; primed = {}; }
+
+const unreadGroup = () => (groupMsgs || []).filter(m => m.uid !== user.uid && ms(m) > LR("geral")).length;
+const unreadDm = id => { const d = dms[id]; return d && d.lastFrom !== myMail() && ms({createdAt: d.last}) > LR(id) ? 1 : 0; };
+function updateBadges() {
+  const n = unreadGroup() + Object.keys(dms).reduce((a, k) => a + unreadDm(k), 0);
+  $("chatDot").hidden = !n; $("chatDot").textContent = n;
+  try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) { /* sem suporte */ }
+  document.title = (n ? `(${n}) ` : "") + siteName;
+}
+
+const prefs = () => { let p = {}; try { p = JSON.parse(lsGet("prefs:" + myMail()) || "{}"); } catch (e) { p = {}; } return {geral: true, dm: true, jogos: true, news: true, vib: true, ...p, mute: p.mute || []}; };
+const setPref = (k, v) => { const p = prefs(); p[k] = v; lsSet("prefs:" + myMail(), JSON.stringify(p)); pushSetup(); };
+const syncPrefs = () => { const p = prefs(); document.querySelectorAll("[data-pref]").forEach(cb => { cb.checked = p[cb.dataset.pref] !== false; cb.onchange = () => setPref(cb.dataset.pref, cb.checked); }); };
+function showNote(title, body, tag) {
+  toast((title + ": " + body).slice(0, 90));
+  if (prefs().vib !== false) navigator.vibrate?.(70);
+  if ("Notification" in window && Notification.permission === "granted") {
+    const opts = {body, icon: "icon-192.png", badge: "icon-192.png", tag};
+    (navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(no, 1500))]).then(r => r.showNotification(title, opts)) : Promise.reject())
+      .catch(() => { try { new Notification(title, opts); } catch (e) { /* sem suporte */ } });
+  }
+}
+function notify(title, body, tag) {
+  const P = prefs(), cat = tag === "geral" ? "geral" : tag === "news" ? "news" : tag.startsWith("game_") ? "jogos" : "dm";
+  if (P[cat] === false || P.mute.includes(tag)) return;
+  if (!document.hidden && ((viewingRoom() && room === tag) || (tag.startsWith("game_") && gCur?.id === tag.slice(5)))) return;
+  showNote(title, body, tag);
+}
+$("btnNotifTest").onclick = () => { const pm = "Notification" in window ? Notification.permission : "não suportado"; if (pm !== "granted") toast("Notificações: " + pm + ". Ativa-as e permite no navegador."); showNote("Teste 🎉", "As notificações estão a funcionar.", "teste"); };
+$("btnMute").onclick = () => { const p = prefs(); p.mute = p.mute.includes(room) ? p.mute.filter(x => x !== room) : [...p.mute, room]; lsSet("prefs:" + myMail(), JSON.stringify(p)); pushSetup(); renderHeader(); toast(p.mute.includes(room) ? "Conversa silenciada." : "Avisos ativados."); };
+// avisos de jogos: é a tua vez / tens um jogo de torneio
+function gameNotes(old) {
+  const prevR = lastMs.r || 0; lastMs.r = Math.max(prevR, 0, ...gRoomsList.map(ms));
+  if (!primed.r) { primed.r = true; return; }
+  gRoomsList.forEach(r => {
+    if (!r.uids?.includes(user.uid) || !r.state) return;
+    const idx = r.players.findIndex(p => p.uid === user.uid), st = JSON.parse(r.state), prev = old.find(x => x.id === r.id), pst = prev?.state ? JSON.parse(prev.state) : null;
+    const gname = GAMES?.find(g => g.id === r.game)?.name || "Jogo", other = r.players.filter(p => p.uid !== user.uid).map(p => p.name).join(", ");
+    if (!prev) { if (r.host !== user.uid && ms(r) > prevR) notify("🏆 Torneio", `Tens um jogo de ${gname} contra ${other}`, "game_" + r.id); return; }
+    if (st.win == null && st.turn === idx && (!pst || pst.turn !== idx)) notify("🎮 É a tua vez", `${gname} · ${other}`, "game_" + r.id);
+  });
+}
+
+function notifBtn() {
+  syncPrefs();
+  const b = $("btnNotif");
+  if (!("Notification" in window)) { b.hidden = true; return; }
+  const p = Notification.permission;
+  b.textContent = p === "granted" ? "🔔 Notificações ativas" : p === "denied" ? "🔕 Bloqueadas no navegador" : "🔔 Ativar notificações";
+  b.disabled = p !== "default";
+}
+$("btnNotif").onclick = async () => { await Notification.requestPermission(); notifBtn(); pushSetup(); };
+
+async function pushSetup() {
+  if (!("Notification" in window) || Notification.permission !== "granted" || VAPID_KEY.startsWith("COLE") || !navigator.serviceWorker) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const token = await getToken(getMessaging(app), {vapidKey: VAPID_KEY, serviceWorkerRegistration: reg});
+    if (token) await setDoc(doc(db, "tokens", token), {uid: user.uid, email: myMail(), prefs: prefs(), updated: serverTimestamp()});
+  } catch (e) { console.error("push:", e); }
+}
+
+const avatar = (photo, name, cls = "") => photo && /^(data:image\/|https:\/\/)/.test(photo) ? `<img class="av ${cls}" src="${esc(photo)}" alt="">` : `<span class="av ${cls}">${esc((String(name || "?").trim()[0] || "?").toUpperCase())}</span>`;
+const nameOfEmail = (e, d) => people.find(x => x.email === e)?.name || d?.names?.[e] || e;
+const tlabel = t => { if (!t) return ""; const d = new Date(t); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString("pt-PT", {hour: "2-digit", minute: "2-digit"}) : d.toLocaleDateString("pt-PT", {day: "2-digit", month: "2-digit"}); };
+function renderRooms() {
+  const items = [];
+  if (!isGuest) { const lm = groupMsgs?.[groupMsgs.length - 1]; items.push({id: "geral", name: siteGroupName, photo: sitePhoto, emoji: "👨‍👩‍👧", prev: lm ? `${lm.name}: ${lm.text || "📷 Foto"}` : "Conversa de todos", t: lm ? ms(lm) : 0, n: unreadGroup() || 0}); }
+  Object.entries(dms).forEach(([id, d]) => {
+    const t = ms({createdAt: d.last}), n = unreadDm(id) ? "•" : 0;
+    if (d.isGroup) items.push({id, name: d.name, photo: d.photo, prev: (d.lastName ? d.lastName + ": " : "") + (d.lastText || ""), t, n});
+    else { const o = d.members.find(m => m !== myMail()), p = people.find(x => x.email === o); items.push({id, name: nameOfEmail(o, d) + (p?.guest ? " 🎫" : ""), photo: p?.photo, prev: (d.lastFrom === myMail() ? "Tu: " : "") + (d.lastText || ""), t, n}); }
+  });
+  items.sort((a, b) => b.t - a.t);
+  $("clist").innerHTML = items.length ? items.map(it => `<button class="citem" data-room="${esc(it.id)}">${it.emoji && !it.photo ? `<span class="av">${it.emoji}</span>` : avatar(it.photo, it.name)}<span class="cm"><b>${esc(it.name)}</b><small>${esc(it.prev)}</small></span><span class="ct">${tlabel(it.t)}${it.n ? `<span class="dot">${it.n}</span>` : ""}</span></button>`).join("") : '<p class="hint">Ainda não tens conversas. Usa «➕ Conversa» ou «👥 Grupo».</p>';
+  renderHeader();
+}
+function renderHeader() {
+  if (room === "none" || $("chView").hidden) return;
+  const d = dms[room]; let name, photo, hint;
+  if (room === "geral") { name = siteGroupName; photo = sitePhoto; hint = "Conversa de todos"; }
+  else if (d?.isGroup) { name = d.name; photo = d.photo; hint = d.members.map(m => m === myMail() ? "tu" : String(nameOfEmail(m, d)).split(" ")[0]).join(", "); }
+  else { const o = d ? d.members.find(m => m !== myMail()) : room.split("__").find(x => x !== myMail()); name = nameOfEmail(o, d); photo = people.find(x => x.email === o)?.photo; hint = "Conversa privada · só vocês dois a veem"; }
+  $("chName").textContent = name; $("chAv").innerHTML = avatar(photo, name); $("roomHint").textContent = hint;
+  const mu = prefs().mute.includes(room), mb = $("btnMute"); mb.hidden = false; mb.textContent = mu ? "🔔" : "🔕"; mb.title = mu ? "Ativar avisos" : "Silenciar";
+  $("btnGManage").hidden = !(d?.isGroup || (room === "geral" && isAdmin));
+}
+$("btnNewChat").onclick = () => {
+  $("gNew").hidden = true;
+  $("nPeople").innerHTML = people.map(p => `<button class="citem" data-with="${esc(p.email)}">${avatar(p.photo, p.name)}<span class="cm"><b>${esc(p.name || p.email)}${p.guest ? " 🎫" : ""}</b></span></button>`).join("") || '<p class="hint">Ainda ninguém entrou no site.</p>';
+  $("nChat").hidden = !$("nChat").hidden;
+};
+$("nPeople").onclick = e => { const b = e.target.closest("[data-with]"); if (b) { $("nChat").hidden = true; openRoom(dmId(b.dataset.with)); } };
+$("chBack").onclick = () => { dmSub?.(); dmSub = null; room = "none"; $("chView").hidden = true; $("chList").hidden = false; $("gManage").hidden = true; renderRooms(); updateBadges(); };
+
+// gerir grupo: admins do grupo (no «Todos», os admins do site)
+let gmPhoto, siteGroupName = "Todos";
+const isGAdmin = d => (d.admins || [d.createdBy]).includes(myMail());
+$("btnGManage").onclick = () => {
+  gmPhoto = undefined; $("gmSt").textContent = "";
+  if (room === "geral") {
+    $("gmTitle").textContent = "Gerir «Todos»"; $("gmNote").hidden = false; $("gmNote").textContent = "Os administradores deste chat são os administradores do site.";
+    $("gmName").value = siteGroupName; $("gmAdminBox").hidden = false; $("gmAdminBox2").hidden = true; $("gmFile").hidden = false; $("gManage").hidden = false; return;
+  }
+  const d = dms[room]; if (!d?.isGroup) return; const adm = isGAdmin(d);
+  $("gmTitle").textContent = "Gerir grupo"; $("gmNote").hidden = true;
+  $("gmName").value = d.name; $("gmPerm").checked = d.photoPerm === "all";
+  $("gmAdminBox").hidden = !adm; $("gmAdminBox2").hidden = !adm; $("gmFile").hidden = !(adm || d.photoPerm === "all");
+  const ever = [...new Set([...d.members, ...people.map(p => p.email)])];
+  $("gmMembers").innerHTML = ever.map(m => `<label class="chk"><input type="checkbox" value="${esc(m)}"${d.members.includes(m) ? " checked" : ""}${m === myMail() ? " disabled" : ""}> ${esc(nameOfEmail(m, d))}</label>`).join("");
+  $("gmAdmins").innerHTML = d.members.map(m => `<label class="chk"><input type="checkbox" value="${esc(m)}"${(d.admins || [d.createdBy]).includes(m) ? " checked" : ""}> ${esc(nameOfEmail(m, d))}</label>`).join("");
+  $("gManage").hidden = false;
+};
+$("gmFile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { gmPhoto = await shrink(f, 256, 40000); $("gmSt").textContent = "pronta (clica em Guardar)"; } catch (err) { toast("Imagem inválida."); } };
+$("gmClose").onclick = () => { $("gManage").hidden = true; };
+$("gmSave").onclick = () => {
+  if (room === "geral") { const u = {groupName: $("gmName").value.trim().slice(0, 30) || "Todos"}; if (gmPhoto !== undefined) u.groupPhoto = gmPhoto; $("gManage").hidden = true; return run(() => setDoc(doc(db, "config", "site"), u, {merge: true}), "«Todos» atualizado"); }
+  const d = dms[room]; if (!d?.isGroup) return; const upd = {};
+  if (gmPhoto !== undefined) upd.photo = gmPhoto;
+  if (isGAdmin(d)) {
+    const mem = [...new Set([myMail(), ...[...document.querySelectorAll("#gmMembers input:checked")].map(i => i.value)])].sort();
+    if (mem.length < 2) return toast("O grupo precisa de pelo menos 2 pessoas.");
+    upd.name = $("gmName").value.trim().slice(0, 40) || d.name; upd.photoPerm = $("gmPerm").checked ? "all" : "admins";
+    const ad = [...document.querySelectorAll("#gmAdmins input:checked")].map(i => i.value).filter(x => mem.includes(x)); upd.admins = ad.length ? ad : [myMail()];
+    if (mem.join() !== d.members.join()) { upd.members = mem; upd.last = serverTimestamp(); upd.lastFrom = myMail(); upd.lastName = myName(); upd.lastText = "atualizou os membros do grupo"; }
+  }
+  $("gManage").hidden = true; if (!Object.keys(upd).length) return;
+  run(() => updateDoc(doc(db, "dmRooms", room), upd), "Grupo atualizado");
+};
+
+$("btnNewGroup").onclick = () => {
+  $("gPeople").innerHTML = people.map(p => `<label class="chk"><input type="checkbox" value="${esc(p.email)}"> ${esc(p.name || p.email)}</label>`).join("") || '<p class="hint">Ainda ninguém além de ti entrou no site.</p>';
+  $("gName").value = ""; $("gNew").hidden = false;
+};
+$("btnGroupCancel").onclick = () => { $("gNew").hidden = true; };
+$("btnGroupCreate").onclick = async () => {
+  const name = $("gName").value.trim(), picked = [...$("gPeople").querySelectorAll("input:checked")].map(i => i.value);
+  if (!name || !picked.length) return toast("Dá um nome ao grupo e escolhe pelo menos uma pessoa.");
+  const id = "g_" + doc(collection(db, "dmRooms")).id;
+  try {
+    await setDoc(doc(db, "dmRooms", id), {isGroup: true, name, members: [myMail(), ...picked].sort(), createdBy: myMail(), last: serverTimestamp(), lastFrom: myMail(), lastName: myName(), lastText: "criou o grupo", admins: [myMail()], photoPerm: "admins", photo: ""});
+    $("gNew").hidden = true; openRoom(id);
+  } catch (e) { console.error(e); toast("Erro ao criar grupo: " + (e.code || "")); }
+};
+
 function renderChat() {
-  if (!data.msgs) return;
-  const box = $("chatBox"), first = !box.dataset.ready;
+  const msgs = room === "geral" ? groupMsgs : dmMsgs;
+  if (!msgs) return;
+  const box = $("chatBox"), changed = box.dataset.room !== room;
   const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-  box.innerHTML = data.msgs.length ? data.msgs.map(m => {
+  box.innerHTML = msgs.length ? msgs.map(m => {
     const mine = m.uid === user.uid;
     const t = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("pt-PT", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "";
-    const x = (mine || isAdmin) ? ` <button class="x" data-del="messages" data-id="${esc(m.id)}" aria-label="Apagar mensagem">×</button>` : "";
-    return `<div class="msg${mine?" me":""}"><small>${esc(m.name)} · ${t}${x}</small>${esc(m.text)}</div>`;
+    const del = (mine || (isAdmin && room === "geral")) ? ` <button class="x" data-del="${room === "geral" ? "messages" : "dm"}" data-id="${esc(m.id)}" aria-label="Apagar mensagem">×</button>` : "";
+    const vid = m.video && m.video.startsWith("https://firebasestorage.googleapis.com/") ? `<video src="${esc(m.video)}" controls preload="metadata" playsinline></video>` : "";
+    const img = m.image && m.image.startsWith("data:image/") ? `<img class="zm" loading="lazy" decoding="async" src="${m.image}" alt="Imagem enviada">` : "";
+    return `<div class="msg${mine ? " me" : ""}"><small>${avatar(mine ? prof.photo : people.find(x => x.uid === m.uid)?.photo, m.name, "s")} ${esc(m.name)} · ${t}${del}</small>${esc(m.text)}${img}${vid}</div>`;
   }).join("") : '<p class="hint">Ainda não há mensagens. Diz olá! 👋</p>';
-  if (near || first) { box.scrollTop = box.scrollHeight; box.dataset.ready = "1"; }
+  if (near || changed) box.scrollTop = box.scrollHeight;
+  box.dataset.room = room;
+  if (viewingRoom() && msgs.length) { lsSet("lr:" + myMail() + ":" + room, ms(msgs[msgs.length - 1])); renderRooms(); updateBadges(); }
 }
+
+function openRoom(id) {
+  if (isGuest && id === "geral") return;
+  dmSub?.(); dmSub = null; room = id; dmMsgs = null;
+  if (id !== "geral") dmSub = onSnapshot(query(collection(db, "dmRooms", id, "messages"), orderBy("createdAt", "desc"), limit(50)),
+    s => { dmMsgs = snap(s).reverse(); renderChat(); }, e => { console.error(e); toast("Erro: " + (e.code || "")); });
+  $("chatBox").innerHTML = ""; $("chList").hidden = true; $("chView").hidden = false; $("gManage").hidden = true; $("nChat").hidden = true; renderRooms(); renderChat();
+}
+$("clist").onclick = e => { const b = e.target.closest("[data-room]"); if (b) openRoom(b.dataset.room); };
+document.addEventListener("visibilitychange", () => { if (user && !document.hidden) renderChat(); });
+
+// imagens (guardadas no Firestore) e vídeos (Firebase Storage)
+let pendingVideo = null;
+function shrink(file, max = 1024, lim = 700000) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      let q = .7, d = cv.toDataURL("image/jpeg", q);
+      while (d.length > lim && q > .25) { q -= .1; d = cv.toDataURL("image/jpeg", q); }
+      d.length > lim ? bad() : ok(d);
+    };
+    img.onerror = bad; img.src = url;
+  });
+}
+const clearPrev = () => { pendingImg = null; pendingVideo = null; $("cPrev").hidden = true; };
+$("cFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  clearPrev();
+  try {
+    if (f.type.startsWith("video/")) {
+      if (f.size > 25 * 1024 * 1024) return toast("O vídeo tem de ter menos de 25 MB.");
+      pendingVideo = f; $("cPrevImg").hidden = true; $("cPrevTxt").textContent = "🎬 " + f.name;
+    } else { pendingImg = await shrink(f); $("cPrevImg").src = pendingImg; $("cPrevImg").hidden = false; $("cPrevTxt").textContent = ""; }
+    $("cPrev").hidden = false;
+  } catch { toast("Não consegui ler esse ficheiro."); }
+};
+$("cClear").onclick = clearPrev;
+
+async function send() {
+  const btn = $("btnChat"), text = $("cText").value.trim(), image = pendingImg, video = pendingVideo;
+  if (room === "none" || btn.disabled || (!text && !image && !video)) return;
+  btn.disabled = true;
+  try {
+    const msg = {uid: user.uid, name: myName(), text, createdAt: serverTimestamp()};
+    if (image) msg.image = image;
+    if (video) {
+      const r = sRef(storage, `chat/${user.uid}/${Date.now()}-${video.name.replace(/[^\w.-]/g, "_")}`);
+      const task = uploadBytesResumable(r, video, {contentType: video.type});
+      await new Promise((ok, bad) => task.on("state_changed", s => { btn.textContent = Math.round(100 * s.bytesTransferred / s.totalBytes) + "%"; }, bad, ok));
+      msg.video = await getDownloadURL(r);
+    }
+    if (room === "geral") await addDoc(collection(db, "messages"), msg);
+    else {
+      const info = {last: serverTimestamp(), lastFrom: myMail(), lastName: msg.name, lastText: text ? text.slice(0, 80) : video ? "🎬 Vídeo" : "📷 Imagem"};
+      if (!room.startsWith("g_")) { info.members = [myMail(), room.split("__").find(x => x !== myMail())].sort(); info.names = {[myMail()]: msg.name}; }
+      await setDoc(doc(db, "dmRooms", room), info, {merge: true});
+      await addDoc(collection(db, "dmRooms", room, "messages"), msg);
+    }
+    $("cText").value = ""; clearPrev();
+  } catch (e) {
+    console.error(e);
+    toast(video && /storage/.test(e.code || "") ? "Os vídeos precisam do Firebase Storage ativo (plano Blaze)." : "Erro ao enviar: " + (e.code || "ligação"));
+  }
+  btn.disabled = false; btn.textContent = "Enviar";
+}
+$("btnChat").onclick = send;
+$("cText").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } };
 
 function showAdmins(emails) {
   $("aList").innerHTML = emails.map(m => `<li><span>${esc(m)}</span>${m===user.email.toLowerCase()?"<small>tu</small>":`<button class="btn del" data-del="admins" data-id="${esc(m)}">Remover</button>`}</li>`).join("");
@@ -341,13 +962,708 @@ function showMembers(emails) {
   $("mList").innerHTML = emails.length ? emails.sort().map(m => `<li><span>${esc(m)}</span><button class="btn del" data-del="members" data-id="${esc(m)}">Remover</button></li>`).join("") : "<li>Ainda não autorizaste ninguém além dos administradores.</li>";
 }
 
+function showFakes(emails) {
+  $("fkList").innerHTML = emails.length ? emails.sort().map(m => `<li><span>${esc(m)}</span><button class="btn del" data-del="fakes" data-id="${esc(m)}">Remover</button></li>`).join("") : "<li>Nenhum convidado de brincadeira.</li>";
+}
+
+// ---------- Painel falso + Bubble Shooter ----------
+function startFake() {
+  const people = [["Pai Natal", "super-admin"], ["Rena Rudolfo", "admin"], ["Grinch", "bloqueado"], ["Tio que adormece à mesa", "utilizador"], ["Prima do bacalhau", "moderadora"]];
+  $("fList").innerHTML = people.map(p => `<li><span>${p[0]}<small>${p[1]}</small></span><span><button class="btn del" data-fake>Promover</button> <button class="btn del" data-fake>Banir</button></span></li>`).join("");
+  $("fList").onclick = e => { if (e.target.closest("[data-fake]")) toast("Pedido enviado… a aguardar aprovação do Pai Natal 🎅"); };
+  $("fScore").textContent = "0"; $("fDone").hidden = true; $("btnFakeOut").hidden = true;
+  $("btnFakeOut").onclick = () => signOut(auth);
+  game = startGame($("game"), s => {
+    $("fScore").textContent = s;
+    if (s >= 67) { $("fDone").hidden = false; $("btnFakeOut").hidden = false; game.stop(); }
+  });
+}
+
+function startGame(cv, onScore) {
+  const R = 16, W = 320, H = 460, COLS = 9, ROWS = 13, DY = R * 1.732, X0 = 24, SX = W / 2, SY = H - 36;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const COL = ["#e63946", "#f4a261", "#2a9d8f", "#4895ef", "#9b5de5"];
+  const pos = (r, c) => [X0 + c * 2 * R + (r % 2 ? R : 0), R + r * DY];
+  let grid, cur, nxt, shot = null, aim = -Math.PI / 2, score = 0, raf, alive = true;
+
+  const fresh = () => { grid = Array.from({length: ROWS}, (_, r) => Array.from({length: COLS}, () => r < 5 ? Math.floor(Math.random() * 5) : -1)); };
+  const rnd = () => { const used = [...new Set(grid.flat().filter(v => v >= 0))]; return used.length ? used[Math.floor(Math.random() * used.length)] : Math.floor(Math.random() * 5); };
+  const nb = (r, c) => (r % 2 ? [[r,c-1],[r,c+1],[r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]] : [[r,c-1],[r,c+1],[r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]]).filter(([a, b]) => a >= 0 && a < ROWS && b >= 0 && b < COLS);
+  const flood = (r, c, test) => { const seen = new Set([r + "," + c]), q = [[r, c]]; while (q.length) { const [a, b] = q.pop(); for (const [x, y] of nb(a, b)) { const k = x + "," + y; if (!seen.has(k) && test(x, y)) { seen.add(k); q.push([x, y]); } } } return [...seen].map(s => s.split(",").map(Number)); };
+  const drop = () => {
+    const seen = new Set(), q = [];
+    for (let c = 0; c < COLS; c++) if (grid[0][c] >= 0) { seen.add("0," + c); q.push([0, c]); }
+    while (q.length) { const [a, b] = q.pop(); for (const [x, y] of nb(a, b)) { const k = x + "," + y; if (!seen.has(k) && grid[x][y] >= 0) { seen.add(k); q.push([x, y]); } } }
+    let n = 0;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] >= 0 && !seen.has(r + "," + c)) { grid[r][c] = -1; n++; }
+    return n;
+  };
+  const place = () => {
+    let best = null, bd = 1e9;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] < 0) { const [x, y] = pos(r, c), d = (x - shot.x) ** 2 + (y - shot.y) ** 2; if (d < bd) { bd = d; best = [r, c]; } }
+    if (!best) { shot = null; return; }
+    const [r, c] = best; grid[r][c] = shot.col; shot = null;
+    const g = flood(r, c, (x, y) => grid[x][y] === grid[r][c]);
+    if (g.length >= 3) { const col = grid[r][c]; g.forEach(([a, b]) => grid[a][b] = -1); score += g.length + drop(); onScore(score); }
+    if (grid.flat().every(v => v < 0) || grid[ROWS - 2].some(v => v >= 0)) fresh();
+    cur = nxt; nxt = rnd();
+  };
+  const ball = (x, y, col, r = R) => {
+    ctx.beginPath(); ctx.arc(x, y, r - 1, 0, 7); ctx.fillStyle = COL[col]; ctx.fill();
+    ctx.beginPath(); ctx.arc(x - r / 3, y - r / 3, r / 4, 0, 7); ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.fill();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    grid.forEach((row, r) => row.forEach((v, c) => { if (v >= 0) { const [x, y] = pos(r, c); ball(x, y, v); } }));
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(SX, SY); ctx.lineTo(SX + Math.cos(aim) * 90, SY + Math.sin(aim) * 90); ctx.stroke(); ctx.setLineDash([]);
+    ball(SX, SY, shot ? shot.col : cur);
+    if (shot) ball(shot.x, shot.y, shot.col);
+    ball(30, H - 22, nxt, 11);
+  };
+  const step = () => {
+    if (!alive) return;
+    if (shot) for (let i = 0; i < 2 && shot; i++) {
+      shot.x += shot.vx; shot.y += shot.vy;
+      if (shot.x < R) { shot.x = R; shot.vx *= -1; } else if (shot.x > W - R) { shot.x = W - R; shot.vx *= -1; }
+      let hit = shot.y <= R;
+      for (let r = 0; r < ROWS && !hit; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] >= 0) { const [x, y] = pos(r, c); if ((x - shot.x) ** 2 + (y - shot.y) ** 2 < (1.8 * R) ** 2) { hit = true; break; } }
+      if (hit) place();
+    }
+    draw(); raf = requestAnimationFrame(step);
+  };
+  const setAim = e => {
+    const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, y = (e.clientY - b.top) * H / b.height;
+    aim = Math.max(-Math.PI + .2, Math.min(-.2, Math.atan2(y - SY, x - SX)));
+  };
+  cv.onpointermove = setAim; cv.onpointerdown = setAim;
+  cv.onpointerup = e => { setAim(e); if (!shot) shot = {x: SX, y: SY, vx: Math.cos(aim) * 5, vy: Math.sin(aim) * 5, col: cur}; };
+
+  fresh(); cur = rnd(); nxt = rnd(); raf = requestAnimationFrame(step);
+  return {stop() { alive = false; cancelAnimationFrame(raf); }};
+}
+
+function watchRooms(watch) {
+  watch(doc(db, "config", "site"), s => applySite(s.exists() ? s.data() : null));
+  watch(query(collection(db, "dmRooms"), where("members", "array-contains", myMail())), s => {
+    s.docs.forEach(d => dms[d.id] = d.data({serverTimestamps: "estimate"}));
+    if (primed.d) s.docChanges().forEach(c => {
+      const d = c.doc.data({serverTimestamps: "estimate"});
+      if (c.type !== "removed" && d.lastFrom !== myMail() && !c.doc.metadata.hasPendingWrites) notify(d.isGroup ? d.name : (d.lastName || "Mensagem privada"), (d.isGroup ? d.lastName + ": " : "") + (d.lastText || ""), c.doc.id);
+    });
+    primed.d = true; renderRooms(); updateBadges();
+  });
+}
+
+function listenGuest() {
+  const watch = (ref, fn) => unsubs.push(onSnapshot(ref, fn, e => console.error(e)));
+  notifBtn(); pushSetup();
+  loadProfile();
+  watchRooms(watch);
+}
+
+function showGuests(emails) {
+  $("guList").innerHTML = emails.length ? emails.sort().map(m => `<li><span>${esc(m)}</span><button class="btn del" data-del="guests" data-id="${esc(m)}">Remover</button></li>`).join("") : "<li>Nenhum convidado.</li>";
+}
+
+// ---------- Notícias ----------
+let newsPosts = [], worldAt = 0;
+const fmtDT = t => new Date(t).toLocaleString("pt-PT", {day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"});
+const FEEDS = [["RTP", "https://www.rtp.pt/noticias/rss"], ["Público", "https://feeds.feedburner.com/PublicoRSS"]];
+function renderNews() {
+  $("nFam").innerHTML = newsPosts.length ? newsPosts.map(n => `<article class="post"><span class="src">Família</span><small>${n.createdAt?.toDate ? fmtDT(n.createdAt.toMillis()) : ""} · ${esc(n.author || "")}${isAdmin ? ` <button class="btn del" data-del="news" data-id="${esc(n.id)}">Apagar</button>` : ""}</small><h3>${esc(n.title)}</h3>${n.image && n.image.startsWith("data:image/") ? `<img class="pimg zm" loading="lazy" decoding="async" src="${n.image}" alt="">` : ""}<p style="white-space:pre-wrap;margin:6px 0 0">${esc(n.text)}</p></article>`).join("") : '<p class="hint">Ainda não há novidades. Os administradores podem publicar aqui.</p>';
+}
+async function loadWorld() {
+  if (Date.now() - worldAt < 600000) return; worldAt = Date.now();
+  const out = [];
+  await Promise.all(FEEDS.map(async ([src, url]) => {
+    try {
+      const j = await (await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url))).json();
+      if (j.status === "ok") j.items.slice(0, 8).forEach(it => out.push({src, title: it.title, link: it.link, t: Date.parse(String(it.pubDate || "").replace(" ", "T") + "Z") || 0, img: it.thumbnail || it.enclosure?.link || ""}));
+    } catch (e) { console.error(e); }
+  }));
+  const list = out.filter(n => /^https?:\/\//.test(n.link)).sort((a, b) => b.t - a.t).slice(0, 12);
+  $("nWorld").innerHTML = list.length ? list.map(n => `<article class="post w"><span class="src">${esc(n.src)}</span><small>${n.t ? fmtDT(n.t) : "sem data"}</small>${/^https:\/\//.test(n.img) ? `<img class="pimg" src="${esc(n.img)}" alt="" loading="lazy">` : ""}<h3><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></h3></article>`).join("") : '<p class="hint">Não foi possível carregar as notícias agora. Tenta mais tarde.</p>';
+}
+
+// ---------- Jogos ----------
+let GAMES = null, MOD = null, gRoomsList = [], gSub = null, gRun = null, gCur = null, gRunInfo = null, saves = {}, saveT = null, pendingSave = null, scores = [], tours = [], recorded = new Set(), advancing = false;
+const BOLHAS = {id: "bolhas", name: "Bubble Shooter", emoji: "🫧", desc: "Rebenta bolhas da mesma cor.", min: 1, max: 1, run: el => {
+  el.innerHTML = '<p class="gs">Pontos: <b id="bScore">0</b></p><canvas id="bCv" style="display:block;margin:0 auto;width:100%;max-width:320px;aspect-ratio:320/460;background:#0f2a45;border-radius:12px;touch-action:none"></canvas>';
+  return startGame($("bCv"), s => { $("bScore").textContent = s; if (MOD && MOD.hooks.s) MOD.hooks.s(s); });
+}};
+function stopGame() {
+  flushSave();
+  if (gRunInfo && gRunInfo.best > 0 && user) addDoc(collection(db, "scores"), {game: gRunInfo.g.id, uid: user.uid, name: myName(), mode: "solo", v: gRunInfo.best, createdAt: serverTimestamp()}).catch(() => {});
+  gRunInfo = null; if (MOD) MOD.hooks.s = null;
+  gSub?.(); gSub = null; gRun?.stop?.(); gRun = null; gCur = null;
+}
+async function loadGames() {
+  if (GAMES) return GAMES;
+  try { MOD = await import("./jogos.js"); GAMES = [...MOD.GAMES, BOLHAS]; }
+  catch (e) { console.error(e); $("gCount").textContent = "Falta enviar o ficheiro jogos.js para o GitHub (na mesma pasta do index.html)."; }
+  return GAMES;
+}
+async function showLobby() {
+  stopGame(); setGT("lobby");
+  if (!(await loadGames())) return;
+  await loadSaves();
+  $("gCount").textContent = `${GAMES.length} jogos · ${GAMES.filter(g => g.max >= 2).length} para jogar online com a família`;
+  $("gCards").innerHTML = GAMES.map(g => `<div class="gcard"><b>${g.emoji} ${esc(g.name)}</b><small>${esc(g.desc)}</small><div>${g.min <= 1 ? (saves[g.id] ? `<button class="btn small" data-cont="${g.id}">▶ Continuar</button> <button class="btn ghost small" data-solo="${g.id}">Novo</button> ` : `<button class="btn small" data-solo="${g.id}">Jogar</button> `) : ""}${g.max >= 2 ? `<button class="btn small" data-new="${g.id}">Sala online</button>` : ""}</div></div>`).join("");
+  renderGRooms();
+}
+$("gCards").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const g = GAMES.find(x => x.id === (b.dataset.solo || b.dataset.new || b.dataset.cont)); if (!g) return;
+  if (b.dataset.cont) playLocal(g, true); else if (b.dataset.solo) playLocal(g); else createRoom(g);
+};
+$("gBack").onclick = () => showLobby();
+
+function playLocal(g, cont) {
+  stopGame(); showPlay(); $("gTitle").textContent = g.emoji + " " + g.name;
+  if (g.run) { gRunInfo = {g, best: 0}; MOD.hooks.s = v => { if (v > gRunInfo.best) gRunInfo.best = v; }; gRun = g.run($("gArea")); return; }
+  gCur = {g, mode: "local", i: 0, s: cont && saves[g.id] ? JSON.parse(saves[g.id].state) : g.init(1)}; drawLocal();
+}
+const drawLocal = () => { $("gArea").innerHTML = gCur.g.html(gCur.s, 0, ["Tu"]) + '<p style="text-align:center"><button class="btn small" data-again>↻ Recomeçar</button></p>'; };
+function gMove(m) {
+  const c = gCur; if (!c) return;
+  const n = c.g.move(c.s, m, c.i); if (!n) return;
+  if (c.mode === "local" && n.win != null && c.s.win == null) recordSolo(c.g, n);
+  c.s = n;
+  if (c.mode === "local") { if (n.win != null) clearSave(c.g); else saveSoon(c.g, n); drawLocal(); }
+  else updateDoc(doc(db, "gameRooms", c.id), {state: JSON.stringify(n)}).catch(e => toast("Erro: " + (e.code || "")));
+}
+$("gArea").onclick = e => {
+  const b = e.target.closest("button"); if (!b || !gCur) return;
+  const c = gCur;
+  if ("start" in b.dataset && c.mode === "online") return updateDoc(doc(db, "gameRooms", c.id), {status: "playing", state: JSON.stringify(c.g.init(c.r.players.length))});
+  if ("again" in b.dataset) {
+    if (c.mode === "local") { clearSave(c.g); c.s = c.g.init(1); drawLocal(); }
+    else updateDoc(doc(db, "gameRooms", c.id), {state: JSON.stringify(c.g.init(c.r.players.length)), round: increment(1)});
+    return;
+  }
+  if (b.dataset.m === undefined) return;
+  let m = b.dataset.m; if (b.dataset.inp) m += ":" + ($(b.dataset.inp)?.value || "");
+  gMove(/^-?\d+$/.test(m) ? +m : m);
+};
+document.addEventListener("keydown", e => {
+  const k = gCur?.g.keys?.[e.key];
+  if (k && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); gMove(k); }
+});
+
+async function createRoom(g) {
+  try {
+    const ref = await addDoc(collection(db, "gameRooms"), {game: g.id, host: user.uid, status: "waiting", players: [{uid: user.uid, name: myName()}], uids: [user.uid], state: null, createdAt: serverTimestamp()});
+    openRoomGame(ref.id);
+  } catch (e) { console.error(e); toast("Erro ao criar sala: " + (e.code || "")); }
+}
+function renderGRooms() {
+  if (!GAMES) return;
+  const list = gRoomsList.filter(r => Date.now() - ms(r) < 12 * 3600e3 && GAMES.some(g => g.id === r.game));
+  $("gRooms").innerHTML = list.length ? list.map(r => {
+    const g = GAMES.find(x => x.id === r.game), mine = r.uids.includes(user.uid), full = r.players.length >= g.max;
+    return `<li><span>${g.emoji} ${esc(g.name)}<small>${r.players.map(p => esc(p.name)).join(", ")} · ${r.status === "waiting" ? "à espera" : "a jogar"}</small></span><span>${mine ? `<button class="btn small" data-open="${r.id}">Abrir</button>` : r.status === "waiting" && !full ? `<button class="btn small" data-join="${r.id}">Entrar</button>` : ""}${r.host === user.uid || isAdmin ? ` <button class="btn del" data-delroom="${r.id}">🗑</button>` : ""}</span></li>`;
+  }).join("") : "<li>Nenhuma sala aberta. Cria uma em «Sala online» num dos jogos.</li>";
+}
+$("gRooms").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.open) return openRoomGame(b.dataset.open);
+  if (b.dataset.join) {
+    try { await updateDoc(doc(db, "gameRooms", b.dataset.join), {players: arrayUnion({uid: user.uid, name: myName()}), uids: arrayUnion(user.uid)}); openRoomGame(b.dataset.join); }
+    catch (err) { toast("Não foi possível entrar na sala."); }
+    return;
+  }
+  if (b.dataset.delroom) run(() => deleteDoc(doc(db, "gameRooms", b.dataset.delroom)), "Sala apagada");
+};
+function openRoomGame(id) {
+  stopGame(); showPlay();
+  gSub = onSnapshot(doc(db, "gameRooms", id), renderRoomGame, e => toast("Erro: " + (e.code || "")));
+}
+function renderRoomGame(s) {
+  if (!s.exists()) { toast("A sala foi apagada."); return showLobby(); }
+  const r = s.data(), g = GAMES.find(x => x.id === r.game), i = r.players.findIndex(p => p.uid === user.uid);
+  if (!g || i < 0) return showLobby();
+  const names = r.players.map(p => p.name);
+  gCur = {g, mode: "online", id: s.id, r, i, s: null};
+  $("gTitle").textContent = g.emoji + " " + g.name;
+  if (r.status === "waiting") {
+    if (r.host === user.uid && r.players.length >= g.max) updateDoc(doc(db, "gameRooms", s.id), {status: "playing", state: JSON.stringify(g.init(r.players.length))}).catch(console.error);
+    $("gArea").innerHTML = `<p class="gs">À espera de jogadores (${r.players.length}/${g.max})…</p><ul class="list">${names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` +
+      (r.host === user.uid && r.players.length >= g.min && r.players.length < g.max ? '<p style="text-align:center"><button class="btn" data-start>Começar já</button></p>' : "") +
+      '<p class="hint">Diz à família para abrir Jogos → «Salas online abertas» e entrar.</p>';
+    return;
+  }
+  gCur.s = JSON.parse(r.state);
+  if (gCur.s.win != null) { const key = s.id + "_" + (r.round || 0); if (!recorded.has(key)) { recorded.add(key); recordOnline(g, r, gCur.s, i, key); } }
+  $("gArea").innerHTML = g.html(gCur.s, i, names) + (gCur.s.win != null && r.host === user.uid ? '<p style="text-align:center"><button class="btn small" data-again>↻ Jogar de novo</button></p>' : "");
+}
+
+$("btnAddGuest").onclick = () => {
+  const list = [...new Set($("guMail").value.toLowerCase().split(/[\s,;]+/).filter(m => /^\S+@\S+\.\S+$/.test(m)))];
+  if (!list.length) return toast("Escreve pelo menos um email válido.");
+  run(async () => { await Promise.all(list.map(m => setDoc(doc(db, "guests", m), {addedBy: user.email, createdAt: serverTimestamp()}))); $("guMail").value = ""; }, "Convidado adicionado");
+};
+let nImg = "";
+pickImg("nImgFile", "nImgSt", 900, 320000, d => nImg = d);
+$("btnNews").onclick = () => {
+  const title = $("nTitle").value.trim(), text = $("nText").value.trim();
+  if (!title) return toast("Escreve um título.");
+  run(async () => { await addDoc(collection(db, "news"), {title, text, image: nImg, author: myName(), createdAt: serverTimestamp()}); $("nTitle").value = ""; $("nText").value = ""; nImg = ""; $("nImgSt").textContent = ""; }, "Notícia publicada");
+};
+
+// ---------- Aspeto do site ----------
+let siteName = "Em Família";
+function applySite(d) {
+  siteName = (d?.name || "Em Família").slice(0, 40);
+  const em = [...(d?.emoji || "👪")].slice(0, 2).join("");
+  $("siteTitle").textContent = em + " " + siteName; document.title = siteName;
+  $("sName").value = d?.name || ""; $("sEmoji").value = d?.emoji || "";
+  siteTheme = {color: d?.color, accent: d?.accent, bg: d?.bg}; sBg = d?.bg || ""; sGroupPhoto = d?.groupPhoto || ""; sitePhoto = d?.groupPhoto || ""; siteGroupName = d?.groupName || "Todos";
+  $("sColor").value = d?.color || "#1d3557"; $("sAccent").value = d?.accent || "#c8452d"; $("sBgSt").textContent = sBg ? "definido" : "nenhum"; $("sGpSt").textContent = sGroupPhoto ? "definida" : "nenhuma";
+  ordDraft = fullOrder(d?.order); renderOrd(); applyTabOrder(d?.order);
+  const f = d?.fest !== false; $("sFest").checked = f; siteFest = f;
+  autoFest = d?.auto !== false; decorOn = d?.decor !== false; manual = d?.manual || "none"; sched = d?.sched || {};
+  $("fAuto").checked = autoFest; $("fDecor").checked = decorOn; renderSchedAdmin(); setAppIcon(d?.appIcon || "");
+  applyTheme(); renderBanner(); if (user) { renderEvents(); renderRooms(); }
+  const ic = document.querySelector("link[rel=icon]");
+  if (ic) ic.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${esc(em)}</text></svg>`);
+}
+getDoc(doc(db, "config", "site")).then(s => applySite(s.exists() ? s.data() : null)).catch(() => {});
+$("btnSite").onclick = () => run(() => setDoc(doc(db, "config", "site"), {name: $("sName").value.trim().slice(0, 40), emoji: [...$("sEmoji").value.trim()].slice(0, 2).join(""), fest: $("sFest").checked, color: $("sColor").value, accent: $("sAccent").value, bg: sBg, groupPhoto: sGroupPhoto, order: ordDraft, appIcon: sIcon}, {merge: true}), "Aspeto guardado");
+
+// ---------- Resultados, rankings e torneios ----------
+function setGT(k) {
+  $("gTabs").hidden = false; $("gPlay").hidden = true;
+  $("gLobby").hidden = k !== "lobby"; $("gRank").hidden = k !== "rank"; $("gTour").hidden = k !== "tour";
+  document.querySelectorAll("#gTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.gt === k));
+}
+function showPlay() { ["gLobby", "gRank", "gTour", "gTabs"].forEach(id => { $(id).hidden = true; }); $("gPlay").hidden = false; }
+$("gTabs").onclick = async e => {
+  const b = e.target.closest("button[data-gt]"); if (!b) return; const k = b.dataset.gt;
+  if (k === "lobby") return showLobby();
+  stopGame(); setGT(k); if (!(await loadGames())) return;
+  if (k === "rank") { await loadScores(); renderRank(); } else renderTours();
+};
+function recordSolo(g, s) {
+  const m = MOD?.META[g.id]; if (!m || !user) return; const v = m.sc(s); if (v == null) return;
+  addDoc(collection(db, "scores"), {game: g.id, uid: user.uid, name: myName(), mode: "solo", v, createdAt: serverTimestamp()}).catch(() => {});
+}
+function recordOnline(g, r, s, i, key) {
+  setDoc(doc(db, "scores", key + "_" + user.uid), {game: g.id, uid: user.uid, name: myName(), mode: "online", res: s.win === -1 ? "d" : s.win === i ? "w" : "l", tid: r.tid || null, createdAt: serverTimestamp()}).catch(() => {});
+}
+async function loadScores() {
+  try { scores = (await getDocs(query(collection(db, "scores"), orderBy("createdAt", "desc"), limit(500)))).docs.map(d => d.data()); } catch (e) { console.error(e); }
+}
+$("rkGame").onchange = () => renderRank();
+function renderRank() {
+  const ids = [...new Set(scores.map(x => x.game))], keep = $("rkGame").value;
+  $("rkGame").innerHTML = '<option value="">🏅 Geral (vitórias online)</option>' + GAMES.filter(g => ids.includes(g.id)).map(g => `<option value="${g.id}">${g.emoji} ${esc(g.name)}</option>`).join("");
+  $("rkGame").value = ids.includes(keep) ? keep : "";
+  const sel = $("rkGame").value, g = GAMES.find(x => x.id === sel), nm = {};
+  scores.forEach(x => { if (!nm[x.uid]) nm[x.uid] = x.name; });
+  const bars = (rows, fmt) => { const mx = Math.max(...rows.map(r => r.p), 0.0001); return rows.length ? rows.map(r => `<div class="bar"><span class="bn">${esc(r.n)}</span><div class="bt"><i style="width:${Math.max(4, r.p / mx * 100)}%"></i></div><b>${fmt(r)}</b></div>`).join("") : '<p class="hint">Ainda sem resultados.</p>'; };
+  const wins = list => { const w = {}, t = {}; list.forEach(x => { t[x.uid] = (t[x.uid] || 0) + 1; if (x.res === "w") w[x.uid] = (w[x.uid] || 0) + 1; }); return Object.keys(t).map(u => ({n: nm[u], p: w[u] || 0, t: t[u]})).sort((a, b) => b.p - a.p); };
+  let html = "";
+  if (!g) html = "<h3>Vitórias online (todos os jogos)</h3>" + bars(wins(scores.filter(x => x.mode === "online")), r => `${r.p} / ${r.t}`);
+  else {
+    const on = scores.filter(x => x.game === sel && x.mode === "online"), so = scores.filter(x => x.game === sel && x.mode === "solo"), meta = MOD?.META[sel] || {};
+    if (on.length) html += "<h3>Vitórias online</h3>" + bars(wins(on), r => `${r.p} / ${r.t}`);
+    if (so.length) {
+      const best = {}; so.forEach(x => { const c = best[x.uid]; best[x.uid] = c == null ? x.v : meta.sum ? c + x.v : meta.low ? Math.min(c, x.v) : Math.max(c, x.v); });
+      const rows = Object.keys(best).map(u => ({n: nm[u], v: best[u], p: meta.low ? 1 / Math.max(best[u], 1) : best[u]})).sort((a, b) => b.p - a.p);
+      html += `<h3>${meta.sum ? "Vitórias" : meta.low ? "Melhores (menos é melhor)" : "Recordes"}</h3>` + bars(rows, r => r.v);
+    }
+  }
+  $("rkChart").innerHTML = html;
+  const mine = scores.filter(x => x.uid === user.uid), mw = mine.filter(x => x.res === "w").length;
+  $("rkMine").innerHTML = `<p class="hint">${mine.length} resultados guardados · ${mw} vitórias online</p><ul class="list">` + (mine.slice(0, 15).map(x => {
+    const gg = GAMES.find(y => y.id === x.game); return `<li><span>${gg ? gg.emoji + " " + esc(gg.name) : esc(x.game)}<small>${x.createdAt?.toDate ? x.createdAt.toDate().toLocaleDateString("pt-PT") : ""}</small></span><b>${x.mode === "online" ? {w: "🏅 Vitória", l: "Derrota", d: "Empate"}[x.res] : x.v}</b></li>`; }).join("") || "<li>Ainda não jogaste nada.</li>") + "</ul>";
+}
+
+// ----- torneios (eliminatórias; o anfitrião faz avançar as rondas) -----
+async function loadSaves() {
+  try { saves = {}; (await getDocs(query(collection(db, "saves"), where("uid", "==", user.uid)))).docs.forEach(d => { saves[d.data().game] = d.data(); }); } catch (e) { console.error(e); }
+}
+function saveSoon(g, s) { pendingSave = {g, s}; clearTimeout(saveT); saveT = setTimeout(flushSave, 1200); }
+function flushSave() {
+  clearTimeout(saveT); const p = pendingSave; pendingSave = null; if (!p || !user) return;
+  saves[p.g.id] = {game: p.g.id, state: JSON.stringify(p.s)};
+  setDoc(doc(db, "saves", user.uid + "_" + p.g.id), {uid: user.uid, game: p.g.id, state: JSON.stringify(p.s), updatedAt: serverTimestamp()}).catch(() => {});
+}
+function clearSave(g) {
+  pendingSave = null; clearTimeout(saveT);
+  if (saves[g.id] && user) { delete saves[g.id]; deleteDoc(doc(db, "saves", user.uid + "_" + g.id)).catch(() => {}); }
+}
+
+const nameOfP = p => esc(p?.name || "—");
+const TBADGE = {open: "🟢 Inscrições abertas", running: "🔴 A decorrer", done: "🏁 Terminado"};
+function matchHtml(m) {
+  const line = (p, won) => `<div class="p${won ? " w" : ""}"><span>${nameOfP(p)}</span><span>${won ? "🏅" : ""}</span></div>`;
+  const mine = m.a.uid === user.uid || m.b?.uid === user.uid;
+  return `<div class="match">${line(m.a, m.w === m.a.uid)}${line(m.b, !!m.b && m.w === m.b.uid)}${m.b ? "" : "<small>passa direto</small>"}${!m.w && m.room && mine ? `<button class="btn small" data-troom="${m.room}" style="margin-top:6px;width:100%">▶ Jogar</button>` : ""}</div>`;
+}
+function tourCard(t) {
+  const g = GAMES.find(x => x.id === t.game), me = t.uids.includes(user.uid), rds = t.rounds || [];
+  const bracket = rds.length ? `<div class="bracket">${rds.map((rd, k) => `<div class="round"><small>${rd.matches.length === 1 ? "🏆 Final" : "Ronda " + (k + 1)}</small>${rd.matches.map(matchHtml).join("")}</div>`).join("")}</div>` : "";
+  return `<div class="tcard"><div class="th"><b>🏆 ${esc(t.name)}</b><span class="tb">${TBADGE[t.status] || ""}</span></div>
+    <p class="hint" style="margin:2px 0 8px">${g ? g.emoji + " " + esc(g.name) : ""} · ${t.players.length}/8 jogadores · criado por ${esc(t.players[0]?.name || "")}</p>
+    <div>${t.players.map(p => `<span class="chip">${esc(p.name)}</span>`).join("")}</div>
+    ${t.champion ? `<div class="tbanner">🥇 Campeão: <b>${esc(t.champion.name)}</b></div>` : ""}${bracket}
+    <div class="tact">${t.status === "open" && !me && t.players.length < 8 ? `<button class="btn small" data-tjoin="${t.id}">Entrar</button>` : ""}${t.status === "open" && t.host === user.uid ? `<button class="btn small" data-tstart="${t.id}"${t.players.length < 2 ? " disabled" : ""}>Começar torneio</button>` : ""}${t.host === user.uid || isAdmin ? `<button class="btn del" data-tdel="${t.id}">🗑 Apagar</button>` : ""}</div></div>`;
+}
+function renderTours() {
+  if (!GAMES) return;
+  $("tGame").innerHTML = GAMES.filter(g => g.min === 2 && g.max === 2 && !g.run).map(g => `<option value="${g.id}">${g.emoji} ${esc(g.name)}</option>`).join("");
+  const mineList = [];
+  tours.filter(t => t.status === "running").forEach(t => { const rd = (t.rounds || [])[t.rounds.length - 1]; rd?.matches.forEach(m => { if (!m.w && m.room && (m.a.uid === user.uid || m.b?.uid === user.uid)) mineList.push({t, m}); }); });
+  $("tMine").innerHTML = mineList.map(({t, m}) => `<div class="tbanner"><span>⚔️ <b>${esc(t.name)}</b>: jogo contra ${esc(m.a.uid === user.uid ? m.b.name : m.a.name)}</span><button class="btn small" data-troom="${m.room}">▶ Jogar</button></div>`).join("");
+  const grp = (title, st) => { const l = tours.filter(t => t.status === st); return l.length ? `<h3>${title}</h3>` + l.map(tourCard).join("") : ""; };
+  $("tList").innerHTML = tours.length ? grp("🔴 A decorrer", "running") + grp("🟢 Inscrições abertas", "open") + grp("🏁 Terminados", "done") : '<p class="hint">Ainda não há torneios. Abre «Criar torneio» e convida a família!</p>';
+}
+$("btnTour").onclick = () => {
+  const name = $("tName").value.trim(), g = $("tGame").value; if (!name || !g) return toast("Dá um nome ao torneio e escolhe um jogo.");
+  run(async () => { await addDoc(collection(db, "tournaments"), {name, game: g, host: user.uid, status: "open", players: [{uid: user.uid, name: myName()}], uids: [user.uid], rounds: [], champion: null, createdAt: serverTimestamp()}); $("tName").value = ""; $("tNew").open = false; }, "Torneio criado");
+};
+$("tList").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.troom) return openRoomGame(b.dataset.troom);
+  if (b.dataset.tjoin) return run(() => updateDoc(doc(db, "tournaments", b.dataset.tjoin), {players: arrayUnion({uid: user.uid, name: myName()}), uids: arrayUnion(user.uid)}), "Inscrito!");
+  if (b.dataset.tstart) return run(() => startTour(tours.find(t => t.id === b.dataset.tstart)), "Torneio iniciado!");
+  if (b.dataset.tdel) run(() => deleteDoc(doc(db, "tournaments", b.dataset.tdel)), "Torneio apagado");
+};
+async function pairRound(t, players) {
+  const g = GAMES.find(x => x.id === t.game), ps = [...players].sort(() => Math.random() - .5), matches = [];
+  for (let k = 0; k < ps.length; k += 2) {
+    const a = ps[k], b = ps[k + 1] || null, m = {a, b, room: null, w: b ? null : a.uid};
+    if (b) m.room = (await addDoc(collection(db, "gameRooms"), {game: g.id, host: user.uid, status: "playing", players: [a, b], uids: [a.uid, b.uid], state: JSON.stringify(g.init(2)), tid: t.id, createdAt: serverTimestamp()})).id;
+    matches.push(m);
+  }
+  return matches;
+}
+async function startTour(t) { await updateDoc(doc(db, "tournaments", t.id), {status: "running", rounds: [{matches: await pairRound(t, t.players)}]}); }
+function runAdvance() { if (user && GAMES) tours.forEach(t => { if (t.host === user.uid && t.status === "running") advanceT(t); }); }
+async function advanceT(t) {
+  if (advancing) return; advancing = true;
+  try {
+    const g = GAMES.find(x => x.id === t.game), rounds = JSON.parse(JSON.stringify(t.rounds)), cur = rounds[rounds.length - 1]; let changed = false;
+    for (const m of cur.matches) {
+      if (m.w || !m.room) continue;
+      const r = gRoomsList.find(x => x.id === m.room); if (!r || !r.state) continue;
+      const s = JSON.parse(r.state); if (s.win == null) continue;
+      if (s.win === -1) { await updateDoc(doc(db, "gameRooms", m.room), {state: JSON.stringify(g.init(2)), round: increment(1)}); continue; }
+      m.w = r.players[s.win].uid; changed = true;
+    }
+    if (!changed) return;
+    if (cur.matches.every(m => m.w)) {
+      const ws = cur.matches.map(m => m.w === m.a.uid ? m.a : m.b);
+      if (ws.length === 1) { await updateDoc(doc(db, "tournaments", t.id), {rounds, status: "done", champion: ws[0]}); return; }
+      rounds.push({matches: await pairRound(t, ws)});
+    }
+    await updateDoc(doc(db, "tournaments", t.id), {rounds});
+  } catch (e) { console.error(e); } finally { advancing = false; }
+}
+
+// ---------- Fotos em ecrã inteiro (ver em grande, guardar, partilhar) ----------
+document.addEventListener("click", e => {
+  const im = e.target.closest("img.zm"); if (!im) return;
+  $("lbImg").src = im.src; $("lbImg").classList.remove("full"); $("lb").hidden = false; $("lbShare").hidden = !navigator.canShare;
+});
+$("lbImg").onclick = () => $("lbImg").classList.toggle("full");
+$("lbX").onclick = () => { $("lb").hidden = true; $("lbImg").removeAttribute("src"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("lb").hidden) $("lbX").click(); });
+$("lbSave").onclick = () => { const a = document.createElement("a"); a.href = $("lbImg").src; a.download = "foto-" + Date.now() + ".jpg"; document.body.appendChild(a); a.click(); a.remove(); };
+$("lbShare").onclick = async () => {
+  try { const b = await (await fetch($("lbImg").src)).blob(), f = new File([b], "foto.jpg", {type: b.type || "image/jpeg"}); if (navigator.canShare({files: [f]})) await navigator.share({files: [f]}); else toast("Partilha não suportada neste aparelho."); } catch (e) { /* cancelado */ }
+};
+
+// ---------- Perfil ("Eu") ----------
+async function loadProfile() {
+  const ref = doc(db, "profiles", myMail());
+  try {
+    const s = await getDoc(ref);
+    if (s.exists()) { prof = s.data(); await setDoc(ref, {uid: user.uid, guest: isGuest, seen: serverTimestamp()}, {merge: true}); }
+    else { prof = {name: user.displayName || user.email, photo: user.photoURL || ""}; await setDoc(ref, {email: myMail(), name: prof.name, photo: prof.photo, uid: user.uid, guest: isGuest, seen: serverTimestamp()}); }
+  } catch (e) { console.error(e); prof = {name: user.displayName || user.email, photo: ""}; }
+  renderMe(); renderRooms();
+}
+let mePhoto = null;
+function renderMe() {
+  $("meAv").innerHTML = avatar(mePhoto ?? prof.photo, prof.name, "l"); $("meEmail").textContent = myMail();
+  $("meRole").textContent = isAdmin ? "Administrador" : isGuest ? "Convidado" : "Membro da família";
+  if (document.activeElement !== $("meName")) $("meName").value = prof.name || "";
+  if (document.activeElement !== $("meBday")) $("meBday").value = prof.bday ? "2000-" + prof.bday : "";
+}
+$("mePhotoFile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { mePhoto = await shrink(f, 192, 40000); renderMe(); toast("Foto pronta: clica em Guardar."); } catch (err) { toast("Imagem inválida."); } };
+$("mePhotoClear").onclick = () => { mePhoto = ""; renderMe(); };
+$("btnMe").onclick = () => run(async () => {
+  const upd = {name: $("meName").value.trim().slice(0, 40) || prof.name}; if (mePhoto !== null) upd.photo = mePhoto; upd.bday = ($("meBday").value || "").slice(5);
+  await setDoc(doc(db, "profiles", myMail()), upd, {merge: true}); prof = {...prof, ...upd}; mePhoto = null; renderMe(); renderRooms();
+}, "Perfil guardado");
+$("btnMeOut").onclick = () => signOut(auth);
+
+// ---------- Presença (acompanhantes) e pratos (imagem) ----------
+function drawOthers(vals) {
+  const n = Math.max(1, Math.min(20, +$("rGuests").value || 1)) - 1, old = vals || [...document.querySelectorAll("#rOthers .ro")].map(i => i.value);
+  $("rOthers").innerHTML = Array.from({length: n}, (_, k) => `<input class="ro" maxlength="40" placeholder="Nome da pessoa ${k + 2}" value="${esc(old[k] || "")}" style="margin-top:6px">`).join("");
+}
+$("rGuests").oninput = () => drawOthers();
+let dImg = "";
+pickImg("dFile", "dImgSt", 800, 300000, d => { dImg = d; });
+
+// ---------- Ordem dos separadores, tema "Nenhuma", imagem do chat Todos ----------
+let siteTheme = {}, sBg = "", sGroupPhoto = "", ordDraft = [];
+const TABS = ["noticias", "chat", "jogos", "musica", "galeria", "calendario", "festas", "eu", "admin"];
+const TABL = {noticias: "🏠 Início", chat: "💬 Chat", jogos: "🎮 Jogos", musica: "🎵 Música", galeria: "🖼️ Galeria", calendario: "📅 Calendário", festas: "🎉 Festas", eu: "👤 Eu", admin: "⚙️ Admin"};
+const fullOrder = o => [...(o || []).filter(t => TABS.includes(t)), ...TABS.filter(t => !(o || []).includes(t))];
+function applyTabOrder(o) { fullOrder(o).forEach(t => $("tabs").appendChild(document.querySelector(`#tabs [data-tab=${t}]`))); }
+const homeTab = () => [...document.querySelectorAll("#tabs button")].find(b => !b.hidden)?.dataset.tab || "chat";
+function renderOrd() { $("ordList").innerHTML = ordDraft.map((t, i) => `<li><span>${TABL[t]}</span><span><button class="btn del" data-ord="${i},-1" type="button">▲</button> <button class="btn del" data-ord="${i},1" type="button">▼</button></span></li>`).join(""); }
+$("ordList").onclick = e => { const b = e.target.closest("[data-ord]"); if (!b) return; const [i, d] = b.dataset.ord.split(",").map(Number), j = i + d; if (j < 0 || j >= ordDraft.length) return; [ordDraft[i], ordDraft[j]] = [ordDraft[j], ordDraft[i]]; renderOrd(); };
+pickImg("sBgFile", "sBgSt", 1100, 420000, d => { sBg = d; });
+pickImg("sGroupFile", "sGpSt", 256, 40000, d => { sGroupPhoto = d; });
+$("sBgClear").onclick = () => { sBg = ""; $("sBgSt").textContent = "removido (clica em Guardar)"; };
+
+// ---------- Música e Galeria (listas partilhadas) ----------
+const LIB = {
+  musica: {coll: "playlists", icon: "🎵", title: "Música", fam: "🎶 Playlist da família", add: "➕ Nova playlist"},
+  galeria: {coll: "albums", icon: "🖼️", title: "Galeria", fam: "📸 Álbum da família", add: "➕ Novo álbum"}
+};
+const libS = {musica: {all: {}, open: null, items: [], unsub: null, form: false, play: ""}, galeria: {all: {}, open: null, items: [], unsub: null, form: false, play: ""}};
+function watchLib(k, watch) {
+  const S = libS[k], C = LIB[k].coll;
+  [query(collection(db, C), where("visibility", "==", "all")), query(collection(db, C), where("shared", "array-contains", myMail())), query(collection(db, C), where("owner", "==", user.uid))].forEach(q => watch(q, s => {
+    s.docChanges().forEach(c => { if (c.type === "removed") delete S.all[c.doc.id]; else S.all[c.doc.id] = {id: c.doc.id, ...c.doc.data({serverTimestamps: "estimate"})}; });
+    if (!S.open) renderLib(k);
+  }));
+}
+function renderLib(k) {
+  const S = libS[k], L = LIB[k], box = $("lib_" + k); if (!box) return;
+  if (S.open) return renderLibOpen(k);
+  const lists = Object.values(S.all).filter(x => x.id !== "all").sort((a, b) => ms(b) - ms(a));
+  const card = (id, ic, name, sub) => `<li><button class="citem" data-lib-open="${esc(id)}"><span class="av">${ic}</span><span class="cm"><b>${esc(name)}</b><small>${esc(sub)}</small></span></button></li>`;
+  box.innerHTML = `<div class="row" style="align-items:center"><h2 style="flex:1 1 auto;margin:0">${L.icon} ${L.title}</h2><button class="btn small" data-lib="new" style="flex:0 0 auto">${L.add}</button></div>` +
+    (S.form ? `<div class="pbox"><label for="lbName">Nome</label><input id="lbName" maxlength="40"><label class="chk"><input type="radio" name="lbVis" value="all" checked> Todos da família</label><label class="chk"><input type="radio" name="lbVis" value="some"> Só pessoas escolhidas</label><div id="lbPeople" hidden>${people.filter(p => !p.guest).map(p => `<label class="chk"><input type="checkbox" value="${esc(p.email)}"> ${esc(p.name || p.email)}</label>`).join("")}</div><p><button class="btn small" data-lib="create">Criar</button> <button class="btn del" data-lib="cancel">Cancelar</button></p></div>` : "") +
+    `<ul class="list" style="margin-top:8px">${card("all", "👨‍👩‍👧", L.fam, "Todos")}${lists.map(x => card(x.id, x.visibility === "all" ? "👥" : "🔒", x.name, (x.visibility === "all" ? "Todos" : "Partilhada com " + (x.shared || []).length + " pessoa(s)") + " · por " + (x.ownerName || ""))).join("")}</ul>`;
+}
+async function openLib(k, id) {
+  const S = libS[k], L = LIB[k];
+  if (id === "all" && !S.all.all) { try { await setDoc(doc(db, L.coll, "all"), {name: L.fam, owner: user.uid, ownerName: "Família", visibility: "all", shared: [], createdAt: serverTimestamp()}); } catch (e) { /* já existe */ } }
+  S.unsub?.(); S.open = id; S.items = []; S.play = ""; S.audio = "";
+  S.unsub = onSnapshot(query(collection(db, L.coll, id, "items"), orderBy("createdAt", "desc"), limit(100)), s => { S.items = snap(s); renderLibOpen(k); }, e => toast("Erro: " + (e.code || "")));
+  renderLibOpen(k);
+}
+const embedOf = u => { let m = u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/); if (m) return "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1"; m = u.match(/open\.spotify\.com\/(track|album|playlist|episode)\/(\w+)/); return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}` : ""; };
+function renderLibOpen(k) {
+  const S = libS[k], L = LIB[k], box = $("lib_" + k), d = S.all[S.open] || {name: L.fam, visibility: "all", owner: ""}, own = d.owner === user.uid || isAdmin;
+  const head = `<div class="chhead"><button class="btn ghost small" data-lib="back">←</button><div class="chti"><b>${esc(d.name)}</b><small>${d.visibility === "all" ? "👥 Todos" : "🔒 Partilhada"}${d.ownerName ? " · por " + esc(d.ownerName) : ""}</small></div>${own && S.open !== "all" ? '<button class="btn del" data-lib="delete">🗑</button>' : ""}</div>`;
+  let body;
+  if (k === "musica") body = (S.audio ? `<audio class="mplay" controls autoplay src="${S.audio}" style="height:48px"></audio>` : "") + (S.play ? `<iframe class="mplay" src="${esc(S.play)}" height="${S.play.includes("spotify") ? 152 : 220}" allow="autoplay; encrypted-media; fullscreen" loading="lazy"></iframe>` : "") +
+    `<div class="pbox"><input id="lbTitle" maxlength="80" placeholder="Título (ex.: All I Want for Christmas)"><input id="lbLink" type="url" placeholder="Link do YouTube, Spotify ou outro" style="margin-top:6px"><p><button class="btn small" data-lib="addm">Adicionar link</button> <label class="btn small" for="lbMp3">📁 Enviar MP3 (até 6 MB)</label><input id="lbMp3" type="file" accept="audio/mpeg,.mp3,audio/*" hidden></p></div>` +
+    `<ul class="list">${S.items.map(it => `<li><span><b>${esc(it.title)}</b><small>${esc(it.name || "")}</small></span><span>${it.file ? `<button class="btn small" data-pf="${it.id}">▶ Ouvir</button>` : `<button class="btn small" data-play="${esc(it.link)}">▶ Ouvir</button>`}${it.uid === user.uid || own ? ` <button class="btn del" data-idel="${it.id}">🗑</button>` : ""}</span></li>`).join("") || "<li>Ainda não há músicas.</li>"}</ul>`;
+  else body = `<p style="margin-top:10px"><label class="btn small" for="lbFile">📷 Adicionar fotos</label><input id="lbFile" type="file" accept="image/*" multiple hidden></p><div class="gal">${S.items.map(it => `<div class="gi"><img class="gth" loading="lazy" decoding="async" data-gid="${it.id}" src="${esc(it.thumb)}" alt="">${it.uid === user.uid || own ? `<button class="x" data-gdel="${it.id}" aria-label="Apagar">×</button>` : ""}</div>`).join("")}</div>` + (S.items.length ? "" : '<p class="hint">Ainda não há fotos.</p>');
+  box.innerHTML = head + body;
+}
+const mp3Cache = {};
+async function playFile(k, id) {
+  const S = libS[k], L = LIB[k], it = S.items.find(x => x.id === id); if (!it) return;
+  try {
+    if (!mp3Cache[id]) {
+      toast("A carregar a música…");
+      const cs = await getDocs(query(collection(db, L.coll, S.open, "items", id, "chunks"), orderBy("i")));
+      mp3Cache[id] = URL.createObjectURL(await (await fetch("data:" + (it.mime || "audio/mpeg") + ";base64," + cs.docs.map(d => d.data().d).join(""))).blob());
+    }
+    S.play = ""; S.audio = mp3Cache[id]; renderLibOpen(k);
+  } catch (e) { console.error(e); toast("Não foi possível abrir o ficheiro."); }
+}
+document.addEventListener("change", async e => {
+  if (e.target.id !== "lbMp3") return;
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const S = libS.musica, C = LIB.musica.coll;
+  if (f.size > 6 * 1024 * 1024) return toast("O MP3 tem de ter menos de 6 MB.");
+  try {
+    const buf = new Uint8Array(await f.arrayBuffer()); let bin = "";
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    const b64 = btoa(bin), CH = 699000, n = Math.ceil(b64.length / CH), iref = doc(collection(db, C, S.open, "items"));
+    for (let k = 0; k < n; k++) { toast(`A enviar música… ${k + 1}/${n}`); await setDoc(doc(db, C, S.open, "items", iref.id, "chunks", String(k)), {i: k, d: b64.slice(k * CH, (k + 1) * CH), uid: user.uid}); }
+    await setDoc(iref, {title: f.name.replace(/\.[^.]+$/, "").slice(0, 80), file: true, chunks: n, mime: f.type || "audio/mpeg", uid: user.uid, name: myName(), createdAt: serverTimestamp()});
+    toast("Música enviada 🎵");
+  } catch (err) { console.error(err); toast("Falhou o envio da música."); }
+});
+function showLightbox(src) { $("lbImg").src = src; $("lbImg").classList.remove("full"); $("lb").hidden = false; $("lbShare").hidden = !navigator.canShare; }
+document.addEventListener("click", async e => {
+  const sec = e.target.closest('[data-sec="musica"],[data-sec="galeria"]'); if (!sec) return;
+  const k = sec.dataset.sec, S = libS[k], L = LIB[k];
+  if (e.target.name === "lbVis") { $("lbPeople").hidden = e.target.value !== "some"; return; }
+  const t = e.target.closest("[data-lib],[data-lib-open],[data-play],[data-pf],[data-idel],[data-gid],[data-gdel]"); if (!t) return;
+  const D = t.dataset;
+  if (D.libOpen) return openLib(k, D.libOpen);
+  if (D.lib === "new") { S.form = true; return renderLib(k); }
+  if (D.lib === "cancel") { S.form = false; return renderLib(k); }
+  if (D.lib === "back") { S.unsub?.(); S.unsub = null; S.open = null; return renderLib(k); }
+  if (D.lib === "create") {
+    const name = $("lbName").value.trim(), vis = document.querySelector('input[name="lbVis"]:checked').value, shared = vis === "some" ? [...document.querySelectorAll("#lbPeople input:checked")].map(i => i.value) : [];
+    if (!name) return toast("Dá um nome.");
+    if (vis === "some" && !shared.length) return toast("Escolhe pelo menos uma pessoa.");
+    S.form = false; return run(() => addDoc(collection(db, L.coll), {name, owner: user.uid, ownerName: myName(), visibility: vis, shared, createdAt: serverTimestamp()}), "Criado");
+  }
+  if (D.lib === "delete") { if (confirm("Apagar isto para todos?")) run(async () => { const id = S.open; S.unsub?.(); S.unsub = null; S.open = null; await deleteDoc(doc(db, L.coll, id)); renderLib(k); }, "Apagado"); return; }
+  if (D.lib === "addm") {
+    const title = $("lbTitle").value.trim(), link = $("lbLink").value.trim();
+    if (!title || !/^https?:\/\//i.test(link)) return toast("Escreve o título e um link que comece por http.");
+    return run(() => addDoc(collection(db, L.coll, S.open, "items"), {title, link, uid: user.uid, name: myName(), createdAt: serverTimestamp()}), "Música adicionada");
+  }
+  if (D.pf) return playFile(k, D.pf);
+  if (D.play) { const em = embedOf(D.play); if (em) { S.play = em; S.audio = ""; renderLibOpen(k); } else window.open(D.play, "_blank", "noopener"); return; }
+  if (D.idel) {
+    const it = S.items.find(x => x.id === D.idel);
+    return run(async () => { if (it?.file) await Promise.all(Array.from({length: it.chunks}, (_, c) => deleteDoc(doc(db, L.coll, S.open, "items", D.idel, "chunks", String(c))))); await deleteDoc(doc(db, L.coll, S.open, "items", D.idel)); }, "Removido");
+  }
+  if (D.gdel) { if (confirm("Apagar esta foto?")) run(async () => { await deleteDoc(doc(db, L.coll, S.open, "items", D.gdel)); await deleteDoc(doc(db, L.coll, S.open, "full", D.gdel)).catch(() => {}); }, "Foto apagada"); return; }
+  if (D.gid) { try { const f = await getDoc(doc(db, L.coll, S.open, "full", D.gid)); if (f.exists()) showLightbox(f.data().img); } catch (err) { toast("Não foi possível abrir a foto."); } }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id !== "lbFile") return;
+  const k = "galeria", S = libS[k], C = LIB[k].coll, files = [...e.target.files].slice(0, 10); e.target.value = "";
+  let ok = 0;
+  for (const f of files) {
+    try {
+      toast(`A enviar foto ${ok + 1}/${files.length}…`);
+      const img = await shrink(f, 1024, 700000), thumb = await shrink(f, 220, 20000);
+      const ref = await addDoc(collection(db, C, S.open, "items"), {thumb, uid: user.uid, name: myName(), createdAt: serverTimestamp()});
+      await setDoc(doc(db, C, S.open, "full", ref.id), {img, uid: user.uid}); ok++;
+    } catch (err) { console.error(err); toast("Uma foto falhou."); }
+  }
+  if (ok) toast(ok + " foto(s) adicionada(s)");
+});
+
+// ---------- Enfeites e tema da festividade ----------
+const DECO = {snow: ["❄", "❅", "❆"], easter: ["🥚", "🐣", "🌷", "🐰"], newyear: ["✨", "🎊", "🎆", "🥂"]};
+let decoKind = "", lastSig = "";
+function setDeco(kind) {
+  if (kind === decoKind) return; decoKind = kind; const box = $("deco"); box.innerHTML = ""; if (!kind) return;
+  const sym = DECO[kind], n = innerWidth < 600 ? 16 : 28;
+  for (let i = 0; i < n; i++) {
+    const sp = document.createElement("span"); sp.textContent = sym[i % sym.length];
+    sp.style.cssText = `--x:${Math.random() * 100}vw;--s:${(kind === "snow" ? 12 : 18) + Math.random() * 14}px;--d:${9 + Math.random() * 10}s;--w:${-Math.random() * 14}s;--dx:${(Math.random() - .5) * 20}vw`;
+    box.appendChild(sp);
+  }
+}
+function applyTheme() {
+  const f = themeFest(), ev = evList.find(e => e.id === f), B = MAIN[f], s = document.body.style;
+  const color = (f ? (ev?.color || B.color) : siteTheme.color) || "#1d3557", accent = (f ? (ev?.accent || B.accent) : siteTheme.accent) || "#c8452d", bgi = f ? ev?.bg : siteTheme.bg;
+  s.setProperty("--pine", color); s.setProperty("--berry", accent);
+  s.setProperty("--g1", f ? B.g1 : "var(--gold)"); s.setProperty("--g2", f ? B.g2 : "var(--berry)");
+  s.backgroundImage = bgi ? `linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("${bgi}")` : "none";
+  s.backgroundSize = "cover"; s.backgroundPosition = "center"; s.backgroundAttachment = "fixed";
+  document.querySelector("meta[name=theme-color]").content = color;
+  $("loginFest").textContent = f ? B.greet : ""; document.querySelector(".garland").hidden = !f;
+  setDeco(f && decorOn ? B.deco : "");
+}
+function renderBanner() {
+  const f = themeFest(), B = MAIN[f], vis = visibleFests(), ev = vis.find(e => e.id === f) || vis[0]; let h2 = "";
+  if (ev?.date) { const d = Math.ceil((new Date(ev.date) - Date.now()) / 864e5); if (d >= 0) h2 = `${esc(ev.emoji || "🎉")} <b>${esc(ev.title || ev.name)}</b> · ${d === 0 ? "é hoje!" : d === 1 ? "falta 1 dia" : "faltam " + d + " dias"}`; }
+  $("homeBanner").innerHTML = (f ? `<div class="tbanner" style="background:color-mix(in srgb,var(--berry) 14%,#fff);color:var(--ink)"><span>${B.greet}</span></div>` : "") + (h2 ? `<div class="tbanner" style="background:#eef1ee;color:var(--ink)"><span>${h2}</span></div>` : "");
+}
+const festSig = () => visibleFests().map(e => e.id).join() + "|" + themeFest() + "|" + decorOn;
+function refreshFest() { if (!user) { applyTheme(); return; } if (festSig() !== lastSig) renderEvents(); else { applyTheme(); renderBanner(); } renderCal(); }
+setInterval(refreshFest, 3600e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshFest(); });
+
+// ---------- Calendário da família ----------
+let calEvs = [], calM = {y: new Date().getFullYear(), m: new Date().getMonth()}, calSel = ymd(new Date()), calForm = false;
+const FEST_COL = {natal: "#a8263c", pascoa: "#c13584", ano: "#6d3fd0"};
+const festIds = () => [...new Set(["natal", "pascoa", "ano", ...evList.map(e => e.id)])].filter(id => DEF_SCHED[id] || sched[id]);
+function renderCal() {
+  const box = $("calBox"); if (!box || !user) return;
+  const {y, m} = calM, first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate(), today = ymd(new Date());
+  const mk = {}, add = (ds, icon, text, ev) => (mk[ds] = mk[ds] || []).push({icon, text, ev});
+  calEvs.forEach(e => add(e.date, "•", (e.time ? e.time + " " : "") + e.title, e));
+  [...people.filter(p => !p.guest), {...prof, email: myMail()}].forEach(p => { if (p.bday) add(`${y}-${p.bday}`, "🎂", "Aniversário de " + String(p.name || "").split(" ")[0]); });
+  evList.forEach(e => { if (e.date) add(e.date.slice(0, 10), e.emoji || "🎉", (e.title || e.name) + (e.date.length > 10 ? " · " + e.date.slice(11, 16) : "")); });
+  add(`${y}-12-24`, "🎄", "Véspera de Natal"); add(`${y}-12-25`, "🎄", "Natal"); add(`${y}-12-31`, "🎆", "Passagem de ano"); add(`${y}-01-01`, "🎆", "Ano Novo"); add(ymd(easter(y)), "🐣", "Domingo de Páscoa");
+  const cells = [], ids = festIds();
+  for (let i = 0; i < lead; i++) cells.push('<div class="cd out"></div>');
+  for (let d = 1; d <= dim; d++) {
+    const dt = new Date(y, m, d), ds = ymd(dt), fid = ids.find(id => inWindow(id, dt)), list = mk[ds] || [];
+    cells.push(`<button class="cd${fid ? " cf" : ""}${ds === today ? " td" : ""}${ds === calSel ? " cs" : ""}" data-d="${ds}"${fid ? ` style="--fc:${FEST_COL[fid] || "#2a9d8f"}"` : ""}><b>${d}</b><span class="cdots">${list.slice(0, 3).map(x => x.icon).join("")}</span></button>`);
+  }
+  const up = [...calEvs.filter(e => e.date >= today).map(e => ({ds: e.date, t: (e.time ? e.time + " " : "") + e.title, i: "•"})), ...evList.filter(e => e.date && e.date.slice(0, 10) >= today).map(e => ({ds: e.date.slice(0, 10), t: e.title || e.name, i: e.emoji || "🎉"}))].sort((a, b) => a.ds.localeCompare(b.ds)).slice(0, 8);
+  const fmt = ds => ds.slice(8) + "/" + ds.slice(5, 7);
+  box.innerHTML = `<h2>📅 Calendário</h2>
+    <div class="chhead" style="margin-top:8px"><button class="btn ghost small" data-cm="-1">◀</button><div class="chti" style="text-align:center"><b style="text-transform:capitalize">${first.toLocaleDateString("pt-PT", {month: "long", year: "numeric"})}</b></div><button class="btn ghost small" data-cm="0">Hoje</button><button class="btn ghost small" data-cm="1">▶</button></div>
+    <div class="cal">${["S", "T", "Q", "Q", "S", "S", "D"].map(w => `<div class="wd">${w}</div>`).join("")}${cells.join("")}</div>
+    <p class="hint">🎂 aniversários · as cores mostram o período de cada festividade (🎄 Natal, 🐣 Páscoa, 🎆 Ano Novo…)</p>
+    <h3>${new Date(calSel + "T12:00").toLocaleDateString("pt-PT", {weekday: "long", day: "numeric", month: "long"})}</h3>
+    <ul class="list">${(mk[calSel] || []).map(x => `<li><span>${x.icon} ${esc(x.text)}${x.ev ? `<small>${esc(x.ev.name || "")}</small>` : ""}</span>${x.ev && (x.ev.uid === user.uid || isAdmin) ? `<button class="btn del" data-cdel="${x.ev.id}">🗑</button>` : ""}</li>`).join("") || "<li>Sem eventos neste dia.</li>"}</ul>
+    ${calForm ? `<div class="pbox"><input id="calTitle" maxlength="80" placeholder="Evento (ex.: Almoço em casa da avó)"><input id="calTime" type="time" style="margin-top:6px"><p><button class="btn small" data-cal="save">Guardar</button> <button class="btn del" data-cal="cancel">Cancelar</button></p></div>` : '<p><button class="btn small" data-cal="new">➕ Adicionar evento neste dia</button></p>'}
+    <h3>Próximos eventos</h3><ul class="list">${up.map(x => `<li><span>${x.i} ${esc(x.t)}</span><small>${fmt(x.ds)}</small></li>`).join("") || "<li>Nada marcado.</li>"}</ul>`;
+}
+$("calBox").onclick = e => {
+  const b = e.target.closest("[data-d],[data-cm],[data-cal],[data-cdel]"); if (!b) return; const D = b.dataset;
+  if (D.cm !== undefined) { const n = +D.cm; if (!n) { const t = new Date(); calM = {y: t.getFullYear(), m: t.getMonth()}; calSel = ymd(t); } else { const t = new Date(calM.y, calM.m + n, 1); calM = {y: t.getFullYear(), m: t.getMonth()}; } return renderCal(); }
+  if (D.d) { calSel = D.d; calForm = false; return renderCal(); }
+  if (D.cal === "new") { calForm = true; return renderCal(); }
+  if (D.cal === "cancel") { calForm = false; return renderCal(); }
+  if (D.cal === "save") { const title = $("calTitle").value.trim(); if (!title) return toast("Escreve o nome do evento."); calForm = false; return run(() => addDoc(collection(db, "calendar"), {title, date: calSel, time: $("calTime").value || "", uid: user.uid, name: myName(), createdAt: serverTimestamp()}), "Evento adicionado"); }
+  if (D.cdel) run(() => deleteDoc(doc(db, "calendar", D.cdel)), "Evento removido");
+};
+
+// ---------- Admin: calendário das festividades ----------
+function renderSchedAdmin() {
+  const ids = [...new Set(["natal", "pascoa", "ano", ...evList.map(e => e.id)])], yr = new Date().getFullYear();
+  const info = id => ({name: MAIN[id]?.name || evList.find(e => e.id === id)?.name || id, emoji: MAIN[id]?.emoji || evList.find(e => e.id === id)?.emoji || "🎉"});
+  $("schedList").innerHTML = ids.map(id => {
+    const S = schedOf(id), I = info(id), tag = MAIN[id] ? " · com tema e enfeites" : " · só separador";
+    if (id === "pascoa") return `<div class="pbox" data-sid="pascoa"><b>${I.emoji} ${I.name}</b><small>${tag}</small><div class="row"><div><label>Dias antes do Domingo de Páscoa</label><input class="sb" type="number" min="0" max="60" value="${S.b ?? 14}"></div><div><label>Dias depois</label><input class="sa" type="number" min="0" max="60" value="${S.a ?? 2}"></div></div><small>Páscoa de ${yr}: ${easter(yr).toLocaleDateString("pt-PT")}</small></div>`;
+    const full = v => !v ? "" : v.length === 5 ? `${yr}-${v}` : v;
+    return `<div class="pbox" data-sid="${esc(id)}"><b>${I.emoji} ${esc(I.name)}</b><small>${tag}</small><div class="row"><div><label>Início</label><input class="ss" type="date" value="${full(S.s)}"></div><div><label>Fim</label><input class="se" type="date" value="${full(S.e)}"></div></div><label class="chk"><input class="sy" type="checkbox"${S.y ? " checked" : ""}> Repetir todos os anos</label></div>`;
+  }).join("");
+  $("fManual").innerHTML = '<option value="none">🚫 Nenhuma</option><option value="all">📋 Todas (ignorar datas)</option>' + ids.map(id => `<option value="${esc(id)}">${esc(info(id).emoji + " " + info(id).name)}</option>`).join("");
+  $("fManual").value = manual; $("fManualBox").hidden = $("fAuto").checked;
+}
+$("fAuto").onchange = () => { $("fManualBox").hidden = $("fAuto").checked; };
+$("btnSched").onclick = () => {
+  const out = {};
+  document.querySelectorAll("#schedList [data-sid]").forEach(r => {
+    const id = r.dataset.sid;
+    if (id === "pascoa") { out[id] = {b: +r.querySelector(".sb").value || 0, a: +r.querySelector(".sa").value || 0}; return; }
+    const s = r.querySelector(".ss").value, e = r.querySelector(".se").value, y = r.querySelector(".sy").checked;
+    if (s && e) out[id] = y ? {s: s.slice(5), e: e.slice(5), y: true} : {s, e, y: false};
+  });
+  run(() => setDoc(doc(db, "config", "site"), {auto: $("fAuto").checked, decor: $("fDecor").checked, manual: $("fManual").value || "none", sched: out}, {merge: true}), "Calendário guardado");
+};
+
+// ---------- Ícone da app (alterável no painel de administração) ----------
+let sIcon = "";
+async function squareIcon(file, size, lim) {
+  const img = await new Promise((ok, bad) => { const i = new Image(), u = URL.createObjectURL(file); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = bad; i.src = u; });
+  for (const sz of [size, 384, 256]) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = sz; const mm = Math.min(img.width, img.height);
+    cv.getContext("2d").drawImage(img, (img.width - mm) / 2, (img.height - mm) / 2, mm, mm, 0, 0, sz, sz);
+    const d = cv.toDataURL("image/png"); if (d.length <= lim) return d;
+  }
+  throw new Error("grande");
+}
+$("sIconFile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { sIcon = await squareIcon(f, 512, 180000); $("sIconPrev").src = sIcon; $("sIconSt").textContent = "pronto (clica em Guardar aspeto)"; } catch (err) { toast("Imagem demasiado pesada. Usa uma imagem mais simples."); } };
+$("sIconClear").onclick = () => { sIcon = ""; $("sIconPrev").removeAttribute("src"); $("sIconSt").textContent = "será reposto (Guardar aspeto)"; };
+function setAppIcon(icon) {
+  sIcon = icon; if (icon) $("sIconPrev").src = icon; else $("sIconPrev").removeAttribute("src");
+  $("sIconSt").textContent = icon ? "personalizado" : "padrão";
+  const apple = document.querySelector("link[rel=apple-touch-icon]"); if (apple) apple.href = icon || "icon-192.png";
+  if (!icon) return;
+  const ic = document.querySelector("link[rel=icon]"); if (ic) ic.href = icon;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, ""), c = document.querySelector("meta[name=theme-color]").content;
+  const mf = {name: siteName, short_name: siteName.slice(0, 12), id: base, start_url: base, scope: base, display: "standalone", background_color: c, theme_color: c, lang: "pt-PT", icons: [{src: icon, sizes: "512x512", type: "image/png", purpose: "any"}, {src: icon, sizes: "192x192", type: "image/png", purpose: "any"}]};
+  document.querySelector("link[rel=manifest]").href = URL.createObjectURL(new Blob([JSON.stringify(mf)], {type: "application/manifest+json"}));
+}
+
 // ---------- Ações ----------
 const run = async (fn, ok) => { try { await fn(); toast(ok); } catch (e) { console.error(e); toast("Erro: " + (e.code || "ligação")); } };
-const myName = () => user.displayName || user.email;
+const myName = () => prof.name || user.displayName || user.email;
 
 $("btnRsvp").onclick = () => run(() => setDoc(doc(db, "rsvps", cur + "_" + user.uid), {
   uid: user.uid, event: cur, name: myName(), email: user.email, status: $("rStatus").value,
-  guests: Math.max(1, Math.min(20, +$("rGuests").value || 1)), notes: $("rNotes").value.trim(), updatedAt: serverTimestamp()
+  guests: Math.max(1, Math.min(20, +$("rGuests").value || 1)), notes: $("rNotes").value.trim(), others: [...document.querySelectorAll("#rOthers .ro")].map(i => i.value.trim()).filter(Boolean), updatedAt: serverTimestamp()
 }), "Resposta guardada 🎉");
 
 $("btnWish").onclick = () => run(() => setDoc(doc(db, "wishes", user.uid), {
@@ -356,21 +1672,23 @@ $("btnWish").onclick = () => run(() => setDoc(doc(db, "wishes", user.uid), {
 
 $("btnDish").onclick = () => {
   const text = $("dText").value.trim(); if (!text) return;
-  run(async () => { await addDoc(collection(db, "dishes"), {uid: user.uid, event: cur, name: myName(), text, createdAt: serverTimestamp()}); $("dText").value = ""; }, "Prato adicionado 🍽️");
+  const link = /^https?:\/\//i.test($("dLink").value.trim()) ? $("dLink").value.trim() : "";
+  run(async () => { await addDoc(collection(db, "dishes"), {uid: user.uid, event: cur, name: myName(), text, link, image: dImg, createdAt: serverTimestamp()}); $("dText").value = ""; $("dLink").value = ""; dImg = ""; $("dImgSt").textContent = ""; }, "Prato adicionado 🍽️");
 };
 
-const send = async () => {
-  const text = $("cText").value.trim(); if (!text) return;
-  $("cText").value = "";
-  try { await addDoc(collection(db, "messages"), {uid: user.uid, name: myName(), text, createdAt: serverTimestamp()}); }
-  catch (e) { console.error(e); $("cText").value = text; toast("Não foi possível enviar."); }
+$("btnEvent").onclick = () => {
+  const id = $("aEv").value; if (!id) return;
+  run(() => setDoc(doc(db, "events", id), {
+    name: $("aName").value.trim() || "Festividade", emoji: $("aEmoji").value.trim() || "🎉", title: $("aTitle").value.trim(),
+    date: $("aDate").value, place: $("aPlace").value.trim(), message: $("aMsg").value.trim(),
+    color: $("aColor").value, accent: $("aAccent").value, gifts: $("aGifts").checked, bg: aBg, cover: aCover,
+    order: evList.find(e => e.id === id)?.order || Date.now()
+  }), "Festividade guardada");
 };
-$("btnChat").onclick = send;
-$("cText").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } };
-
-$("btnEvent").onclick = () => run(() => setDoc(doc(db, "config", $("aEv").value), {
-  title: $("aTitle").value.trim(), date: $("aDate").value, place: $("aPlace").value.trim(), message: $("aMsg").value.trim()
-}), "Evento guardado");
+$("btnEvDel").onclick = () => {
+  const id = $("aEv").value;
+  if (id && confirm("Apagar esta festividade? As respostas e os pratos ficam guardados, mas deixam de aparecer.")) run(() => deleteDoc(doc(db, "events", id)), "Festividade apagada");
+};
 
 $("btnAddAdmin").onclick = () => {
   const m = $("aMail").value.trim().toLowerCase(); if (!m.includes("@")) return toast("Escreve um email válido.");
@@ -383,9 +1701,15 @@ $("btnAddMember").onclick = () => {
   run(async () => { await Promise.all(list.map(m => setDoc(doc(db, "members", m), {addedBy: user.email, createdAt: serverTimestamp()}))); $("mMail").value = ""; }, list.length + " email(s) autorizado(s)");
 };
 
+$("btnAddFake").onclick = () => {
+  const list = [...new Set($("fMail").value.toLowerCase().split(/[\s,;]+/).filter(m => /^\S+@\S+\.\S+$/.test(m)))];
+  if (!list.length) return toast("Escreve pelo menos um email válido.");
+  run(async () => { await Promise.all(list.map(m => setDoc(doc(db, "fakes", m), {addedBy: user.email, createdAt: serverTimestamp()}))); $("fMail").value = ""; }, "Convidado adicionado 🎭");
+};
+
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
-  if (b.dataset.del === "messages" || confirm("Remover este item?")) run(() => deleteDoc(doc(db, b.dataset.del, b.dataset.id)), "Removido");
+  if (["messages", "dm"].includes(b.dataset.del) || confirm("Remover este item?")) run(() => deleteDoc(b.dataset.del === "dm" ? doc(db, "dmRooms", room, "messages", b.dataset.id) : doc(db, b.dataset.del, b.dataset.id)), "Removido");
 });
 </script>
 </body>
