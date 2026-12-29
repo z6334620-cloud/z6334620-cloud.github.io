@@ -3,519 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>EcoCoach Diesel Pro — GPS + Câmara + 6 Vel.</title>
+  <title>EcoCoach Diesel Pro — 6 Vel. + BLE + Firebase</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #1e293b;
-      --card-2: #0f172a;
+      --bg: #070d19;
+      --card: #111b2e;
+      --card-2: #182640;
+      --border: #263859;
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #22c55e;
       --yellow: #eab308;
       --red: #ef4444;
       --blue: #3b82f6;
-      --accent: #38bdf8;
+      --cyan: #38bdf8;
     }
-
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body {
-      margin: 0;
-      padding: 12px;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    .app { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 10px; }
 
-    .app {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .pill { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+    .pill.ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
+    .pill.warn { background: rgba(234, 179, 8, 0.16); color: #facc15; border-color: rgba(234, 179, 8, 0.4); }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 2px;
-    }
+    .banner { border-radius: 20px; padding: 18px 16px; text-align: center; background: var(--green); color: #052e16; transition: background 0.2s ease, color 0.2s ease; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+    .gear { font-size: 3.6rem; font-weight: 900; line-height: 1; }
+    .advice { font-size: 1.2rem; font-weight: 800; margin-top: 6px; }
+    .sub { font-size: 0.88rem; opacity: 0.9; margin-top: 4px; }
 
-    .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
+    .nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .nav button { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 10px; padding: 9px 4px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .nav button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--muted);
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px; text-align: center; }
+    .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .val { font-size: 1.45rem; font-weight: 800; margin-top: 3px; }
 
-    .badge.live { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: none; flex-direction: column; gap: 10px; }
+    .panel.active { display: flex; }
 
-    /* Banner Principal do Coach */
-    .coach-banner {
-      border-radius: 20px;
-      padding: 20px 16px;
-      text-align: center;
-      background: var(--green);
-      color: #052e16;
-      transition: all 0.2s ease;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 120px; }
 
-    .coach-banner .gear-big {
-      font-size: 3.8rem;
-      font-weight: 900;
-      line-height: 1;
-    }
+    input, select, textarea { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 0.88rem; }
+    label { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 3px; }
+    input[type="range"] { padding: 0; accent-color: var(--cyan); }
 
-    .coach-banner .advice {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-top: 6px;
-    }
+    button.btn { border: none; border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 
-    .coach-banner .sub {
-      font-size: 0.9rem;
-      font-weight: 500;
-      opacity: 0.9;
-      margin-top: 4px;
-    }
+    .log { background: #050912; border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: #93c5fd; max-height: 130px; overflow-y: auto; white-space: pre-wrap; }
+    .hint { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
 
-    /* Botões de Modo */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
+    .gear-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .gear-table th, .gear-table td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: center; }
+    .gear-table input { padding: 5px; text-align: center; width: 70px; }
 
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .paywall { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px; padding: 16px; display: none; flex-direction: column; gap: 10px; }
+    .paywall.show { display: flex; }
+    .price-tag { font-size: 1.6rem; font-weight: 900; color: #4ade80; }
 
-    .tab-btn.active {
-      background: var(--blue);
-      color: white;
-      border-color: var(--blue);
-    }
-
-    /* Bloco da Câmara */
-    .cam-box {
-      display: none;
-      position: relative;
-      background: #000;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 180px;
-      border: 2px solid #334155;
-    }
-
-    .cam-box.visible { display: block; }
-
-    video#camFeed {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cam-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .roi-box {
-      width: 58%;
-      height: 46%;
-      border: 2px dashed var(--accent);
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.08);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 4px;
-      font-size: 0.68rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Grelha de Telemetria */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .value {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    /* Controlos */
-    .panel {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .slider-row { display: flex; flex-direction: column; gap: 4px; }
-    .slider-header { display: flex; justify-content: space-between; font-size: 0.86rem; }
-    input[type="range"] { width: 100%; accent-color: var(--blue); }
-
-    .btn-row { display: flex; gap: 8px; }
-    button.action {
-      flex: 1;
-      padding: 11px;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-primary { background: var(--blue); color: white; }
-    .btn-secondary { background: #334155; color: white; }
-    .btn-green { background: #16a34a; color: white; }
-    .btn-danger { background: #dc2626; color: white; }
-
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.35;
-    }
+    .cam-wrap { display: none; position: relative; height: 170px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+    .cam-wrap.show { display: block; }
+    .cam-wrap video { width: 100%; height: 100%; object-fit: cover; }
+    .roi { position: absolute; inset: 22% 18%; border: 2px dashed var(--cyan); border-radius: 8px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top-bar">
+    <div class="topbar">
       <div class="brand">EcoCoach Diesel 6 Vel.</div>
-      <div id="statusBadge" class="badge">Modo Simulador</div>
-    </div>
-
-    <div id="banner" class="coach-banner">
-      <div class="label" style="color: inherit; opacity: 0.8;">Mudança Estimada</div>
-      <div id="gearText" class="gear-big">6.ª</div>
-      <div id="adviceText" class="advice">RITMO ECONÓMICO</div>
-      <div id="subText" class="sub">Mantém o acelerador estável</div>
-    </div>
-
-    <div class="mode-tabs">
-      <button id="tabSim" class="tab-btn active">Simulador</button>
-      <button id="tabRoad" class="tab-btn">GPS + Câmara</button>
-      <button id="tabObd" class="tab-btn">Vgate BLE</button>
-    </div>
-
-    <!-- Vista da Câmara -->
-    <div id="camBox" class="cam-box">
-      <video id="camFeed" autoplay playsinline muted></video>
-      <div class="cam-overlay">
-        <div class="roi-box">APONTAR AO QUADRANTE</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span id="bleBadge" class="pill">OBD: Desligado</span>
+        <span id="subBadge" class="pill warn">A verificar</span>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="label">Consumo Instant.</div>
-        <div id="consText" class="value">4.5 L/100</div>
-      </div>
-      <div class="card">
-        <div class="label">Rácio RPM / km/h</div>
-        <div id="ratioText" class="value">18.2</div>
-      </div>
-      <div class="card">
-        <div class="label">Rotações (RPM)</div>
-        <div id="rpmVal" class="value">2000</div>
-      </div>
-      <div class="card">
-        <div class="label">Velocidade</div>
-        <div id="spdVal" class="value">110 km/h</div>
-      </div>
-    </div>
-
-    <!-- Painel do Simulador / Ajuste Manual -->
-    <div id="simPanel" class="panel">
-      <div class="slider-row">
-        <div class="slider-header"><span>RPM (010C)</span><strong id="sRpmLbl">2000</strong></div>
-        <input id="sRpm" type="range" min="750" max="4200" step="50" value="2000" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-header"><span>Velocidade (010D / GPS)</span><strong id="sSpdLbl">110 km/h</strong></div>
-        <input id="sSpd" type="range" min="0" max="150" step="1" value="110" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-header"><span>Carga do Motor (0104)</span><strong id="sLoadLbl">50%</strong></div>
-        <input id="sLoad" type="range" min="5" max="100" step="1" value="50" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-header"><span>MAF - Ar (0110)</span><strong id="sMafLbl">18.0 g/s</strong></div>
-        <input id="sMaf" type="range" min="2" max="60" step="0.5" value="18" />
-      </div>
-      <div class="btn-row">
-        <button id="btnAuto" class="action btn-primary">Simular Estrada</button>
-        <button id="btnReset" class="action btn-secondary">6.ª Ideal</button>
-      </div>
-    </div>
-
-    <!-- Painel GPS + Câmara -->
-    <div id="roadPanel" class="panel" style="display: none;">
-      <div class="btn-row">
-        <button id="btnGps" class="action btn-green">Ligar GPS</button>
-        <button id="btnCam" class="action btn-primary">Ligar Câmara</button>
+    <!-- Paywall / Acesso 10€/mês (bloqueio visual) -->
+    <div id="paywall" class="paywall">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <strong>Acesso Pro — EcoCoach Diesel</strong>
+        <span class="price-tag">10 € / mês</span>
       </div>
       <div class="hint">
-        O <strong>GPS</strong> lê a velocidade real em km/h. A <strong>câmara</strong> ajuda a enquadrar o quadrante (pronta para OCR futuro).<br>
-        Enquanto não tens o Vgate, podes usar os controlos de RPM e Carga no separador <strong>Simulador</strong>.
+        Para ativar a tua conta, contacta o administrador em <strong>z6334620@gmail.com</strong> e envia o comprovativo de pagamento (10 €/mês). Após ativação no painel Admin, a app desbloqueia automaticamente.
       </div>
-    </div>
-
-    <!-- Painel OBD Futuro -->
-    <div id="obdPanel" class="panel" style="display: none;">
-      <button id="btnBle" class="action btn-secondary" disabled>Aguardando Vgate iCar 2 BLE4.0</button>
-      <div class="hint">
-        Quando o adaptador chegar, ativamos aqui a ligação <strong>Web Bluetooth</strong> para ler em tempo real RPM (<code>010C</code>), Velocidade (<code>010D</code>), Carga (<code>0104</code>) e MAF (<code>0110</code>).
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const sRpm = document.getElementById('sRpm');
-    const sSpd = document.getElementById('sSpd');
-    const sLoad = document.getElementById('sLoad');
-    const sMaf = document.getElementById('sMaf');
-
-    const banner = document.getElementById('banner');
-    const gearText = document.getElementById('gearText');
-    const adviceText = document.getElementById('adviceText');
-    const subText = document.getElementById('subText');
-    const statusBadge = document.getElementById('statusBadge');
-
-    const consText = document.getElementById('consText');
-    const ratioText = document.getElementById('ratioText');
-    const rpmVal = document.getElementById('rpmVal');
-    const spdVal = document.getElementById('spdVal');
-
-    const sRpmLbl = document.getElementById('sRpmLbl');
-    const sSpdLbl = document.getElementById('sSpdLbl');
-    const sLoadLbl = document.getElementById('sLoadLbl');
-    const sMafLbl = document.getElementById('sMafLbl');
-
-    const camBox = document.getElementById('camBox');
-    const camFeed = document.getElementById('camFeed');
-
-    let autoTimer = null;
-    let gpsWatchId = null;
-    let camStream = null;
-
-    // Estimativa para caixa Diesel de 6 velocidades
-    function estimarMudanca(rpm, speed) {
-      if (speed < 5) return 'N';
-      const ratio = rpm / speed;
-      if (ratio > 78) return '1.ª';
-      if (ratio > 48) return '2.ª';
-      if (ratio > 33) return '3.ª';
-      if (ratio > 24.5) return '4.ª';
-      if (ratio > 20.2) return '5.ª';
-      return '6.ª';
-    }
-
-    function calcularConsumoDiesel(maf, speed) {
-      if (speed < 3) return 0;
-      const fuelGramsPerSec = maf / 14.5;
-      const fuelLitersPerHour = (fuelGramsPerSec / 832) * 3600;
-      return (fuelLitersPerHour / speed) * 100;
-    }
-
-    function setEstado(bg, color, advice, sub) {
-      banner.style.background = bg;
-      banner.style.color = color;
-      adviceText.textContent = advice;
-      subText.textContent = sub;
-    }
-
-    function atualizarPainel() {
-      const rpm = Number(sRpm.value);
-      const speed = Number(sSpd.value);
-      const load = Number(sLoad.value);
-      const maf = Number(sMaf.value);
-
-      sRpmLbl.textContent = rpm;
-      sSpdLbl.textContent = `${speed} km/h`;
-      sLoadLbl.textContent = `${load}%`;
-      sMafLbl.textContent = `${maf.toFixed(1)} g/s`;
-
-      rpmVal.textContent = rpm;
-      spdVal.textContent = `${speed} km/h`;
-
-      const gear = estimarMudanca(rpm, speed);
-      gearText.textContent = gear;
-      ratioText.textContent = speed > 0 ? (rpm / speed).toFixed(1) : '—';
-
-      const consumo = calcularConsumoDiesel(maf, speed);
-      consText.textContent = speed >= 3 ? `${consumo.toFixed(1)} L/100` : 'Parado';
-
-      // Lógica afinada para 6 velocidades
-      if (speed < 5) {
-        setEstado('var(--blue)', '#eff6ff', 'Parado / Ponto Morto', 'Arranca suavemente em 1.ª');
-      } else if (rpm < 1450 && load > 70) {
-        setEstado('var(--red)', '#fef2f2', 'REDUZ UMA MUDANÇA', 'Motor em esforço a baixas rotações');
-      } else if (gear === '6.ª') {
-        if (load >= 80 || consumo > 6.8) {
-          setEstado('var(--red)', '#fef2f2', 'ALIVIA O ACELERADOR', 'Consumo elevado — reduz ligeiramente o pé');
-        } else if (rpm >= 1550 && rpm <= 2200 && load <= 70) {
-          setEstado('var(--green)', '#052e16', 'RITMO ECONÓMICO (6.ª)', 'Mantém o acelerador estável');
-        } else {
-          setEstado('var(--yellow)', '#422006', 'AJUSTA O ACELERADOR', 'Tenta estabilizar entre 1.600 e 2.200 RPM');
-        }
-      } else if (rpm > 2350 && load < 65) {
-        setEstado('var(--yellow)', '#422006', 'SOBE UMA MUDANÇA', 'Podes poupar passando para mudança acima');
-      } else if (load >= 85 || rpm >= 2900) {
-        setEstado('var(--red)', '#fef2f2', 'ACELERAÇÃO FORTE', 'Alivia o pedal para baixar o consumo');
-      } else {
-        setEstado('var(--green)', '#052e16', 'ZONA ECONÓMICA', 'Ritmo ideal para este motor');
-      }
-    }
-
-    [sRpm, sSpd, sLoad, sMaf].forEach(el => el.addEventListener('input', atualizarPainel));
-
-    // Alternar Separadores
-    const tabs = [
-      { btn: document.getElementById('tabSim'), panel: document.getElementById('simPanel') },
-      { btn: document.getElementById('tabRoad'), panel: document.getElementById('roadPanel') },
-      { btn: document.getElementById('tabObd'), panel: document.getElementById('obdPanel') }
-    ];
-
-    tabs.forEach(t => {
-      t.btn.addEventListener('click', () => {
-        tabs.forEach(x => { x.btn.classList.remove('active'); x.panel.style.display = 'none'; });
-        t.btn.classList.add('active');
-        t.panel.style.display = 'flex';
-      });
-    });
-
-    // GPS Real
-    document.getElementById('btnGps').addEventListener('click', (e) => {
-      if (gpsWatchId !== null) {
-        navigator.geolocation.clearWatch(gpsWatchId);
-        gpsWatchId = null;
-        e.target.textContent = 'Ligar GPS';
-        e.target.className = 'action btn-green';
-        statusBadge.textContent = 'Modo Simulador';
-        statusBadge.classList.remove('live');
-        return;
-      }
-      if (!navigator.geolocation) {
-        alert('O teu browser não suporta GPS.');
-        return;
-      }
-      gpsWatchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const speedKmh = pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 0;
-          sSpd.value = speedKmh;
-          atualizarPainel();
-        },
-        (err) => alert('Erro no GPS: ' + err.message),
-        { enableHighAccuracy: true, maximumAge: 500 }
-      );
-      e.target.textContent = 'Parar GPS';
-      e.target.className = 'action btn-danger';
-      statusBadge.textContent = 'GPS ATIVO';
-      statusBadge.classList.add('live');
-    });
-
-    // Câmara Traseira
-    document.getElementById('btnCam').addEventListener('click', async (e) => {
-      if (camStream) {
-        camStream.getTracks().forEach(t => t.stop());
-        camStream = null;
-        camBox.classList.remove('visible');
-        e.target.textContent = 'Ligar Câmara';
-        e.target.className = 'action btn-primary';
-        return;
-      }
-      try {
-        camStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-          audio: false
-        });
-        camFeed.srcObject = camStream;
-        camBox.classList.add('visible');
-        e.target.textContent = 'Desligar Câmara';
-        e.target.className = 'action btn-danger';
-      } catch (err) {
-        alert('Não foi possível abrir a câmara (usa HTTPS/localhost): ' + err.message);
-      }
-    });
-
-    // Reset e Simulação Automática
-    document.getElementById('btnReset').addEventListener('click', () => {
-      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('btnAuto').textContent = 'Simular Estrada'; }
-      sRpm.value = 2000; sSpd.value = 110; sLoad.value = 50; sMaf.value = 18;
-      atualizarPainel();
-    });
-
-    document.getElementById('btnAuto').addEventListener('click', (e) => {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-        e.target.textContent = 'Simular Estrada';
-        return;
-      }
-      e.target.textContent = 'Parar Simulação';
-      let step = 0;
-      const cenarios = [
-        { rpm: 2000, spd: 110, load: 50, maf: 18.0 }, // 6.ª verde
-        { rpm: 2550, spd: 68, load: 40, maf: 16.0 },  // Amarelo: sobe mudança
-        { rpm: 1300, spd: 65, load: 82, maf: 22.0 },  // Vermelho: reduz mudança
-        { rpm: 2150, spd: 120, load: 86, maf: 31.0 }, // 6.ª vermelho: alivia acelerador
-        { rpm: 1850, spd: 100, load: 44, maf: 15.0 }  // 6.ª verde
-      ];
-      autoTimer = setInterval(() => {
-        const c = cenarios[step % cenarios.length];
-        sRpm.value = c.rpm; sSpd.value = c.spd; sLoad.value = c.load; sMaf.value = c.maf;
-        atualizarPainel();
-        step++;
-      }, 2400);
-    });
-
-    atualizarPainel();
-  </script>
-</body>
-</html>
+      <div class="row">
+        <button id="btnCopyEmail" class="btn btn-dark">Copiar z6334620@gmail.com</button>
+        <a id="btnMailto" class="btn btn-blue" style="text-align:center;text-decoration:none;" href="mailto:z6334620@gmail.com?subject=Ativa%C3%A7%C3%A3o%20EcoCoach%20Diesel%20(10%E2%82%AC%2Fm%C3%AAs)">Enviar E-
