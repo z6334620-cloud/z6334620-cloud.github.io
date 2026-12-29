@@ -22,7 +22,7 @@ nav button.on{color:var(--t);border-color:var(--a)}
 #banner{border-radius:14px;padding:12px;text-align:center;background:#2f6fb0}
 #gear{font-size:7rem;line-height:1}#advice{font-size:1.8rem}
 dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}dt{color:var(--m);font-size:.8rem}dd{margin:0;font-size:1.7rem}
-#gears{display:grid;gap:8px}#view{position:relative}video{width:100%;display:block}#box{position:absolute;left:15%;top:38%;width:70%;height:24%;border:3px solid var(--a)}
+#gears{display:grid;gap:8px}#view{position:relative}video{width:100%;display:block}#box{position:absolute;left:10%;top:15%;width:80%;height:70%;border:3px solid var(--a)}
 small,.m{color:var(--m)}
 pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72rem;white-space:pre-wrap;margin:0}
 </style>
@@ -63,8 +63,7 @@ pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72r
   <div id="sliders" hidden></div>
   <div id="camera" hidden>
    <div id="view"><video id="video" autoplay playsinline muted></video><div id="box"></div></div>
-   <p class="m">Só para painéis digitais. Enche o retângulo apenas com os algarismos.</p>
-   <label>Ler<select id="what"><option value="rpm">RPM</option><option value="spd">Velocidade (km/h)</option></select></label>
+   <p class="m">Só para painéis digitais. Põe o painel dentro do retângulo; a app procura as RPM e a velocidade.</p>
    <p id="read">A procurar números…</p>
   </div>
  </section>
@@ -226,7 +225,7 @@ setInterval(()=>{
 },1000);
 
 // Simulador, GPS, ecrã
-let simOn=false,gpsId=null,lock=null,stream=null,rpmAt=0,last=null;
+let simOn=false,gpsId=null,lock=null,stream=null,rpmAt=0,spdAt=0,last=null;
 for(const [k,n,min,max,step] of [["rpm","RPM",750,4200,50],["spd","km/h",0,160,1],["load","Carga %",5,100,1],["maf","MAF g/s",2,65,.5]]){
   const l=document.createElement("label");l.textContent=n;
   const i=Object.assign(document.createElement("input"),{type:"range",min,max,step,value:S[k]});
@@ -243,26 +242,47 @@ on("simBtn",()=>{if(polling)return say("Para a leitura OBD primeiro.");if(!simOn
 on("defaults",()=>{ratios=[...DEF];factor=1;drawGears();say("Valores padrão repostos. Falta guardar.")});
 
 // Câmara: leitor de dígitos de sete segmentos
-function readDigits(g,w,h){
-  let max=0,sum=0;for(const v of g){if(v>max)max=v;sum+=v}
-  const inv=sum/g.length>127;if(inv){max=0;for(const v of g)if(255-v>max)max=255-v}
-  const lit=(x,y)=>(inv?255-g[y*w+x]:g[y*w+x])>max*.6;
-  const runs=[];let start=-1;
-  for(let x=0;x<=w;x++){let n=0;if(x<w)for(let y=0;y<h;y++)n+=lit(x,y);
-    if(n>h*.03){if(start<0)start=x}else if(start>=0){runs.push([start,x]);start=-1}}
-  const boxes=runs.map(([a,b])=>{let t=h,u=0;for(let y=0;y<h;y++)for(let x=a;x<b;x++)if(lit(x,y)){t=Math.min(t,y);u=y+1;break}return{a,b,t,u}});
-  const H=Math.max(0,...boxes.map(o=>o.u-o.t));
-  const Z=[[.35,.65,0,.14],[.7,1,.2,.35],[.7,1,.65,.8],[.35,.65,.86,1],[0,.3,.65,.8],[0,.3,.2,.35],[.35,.65,.43,.57]];
-  const map={"1111110":0,"0110000":1,"1101101":2,"1111001":3,"0110011":4,"1011011":5,"1011111":6,"1110000":7,"1111111":8,"1111011":9};
-  let out="";
-  for(const {a,b,t,u} of boxes){
-    const bw=b-a,bh=u-t;if(bh<H*.7||H<12)continue;
-    if(bw<bh*.3){out+=1;continue}
-    const key=Z.map(([x0,x1,y0,y1])=>{let n=0,c=0;for(let y=t+Math.floor(y0*bh);y<t+Math.ceil(y1*bh);y++)for(let x=a+Math.floor(x0*bw);x<a+Math.ceil(x1*bw);x++){n+=lit(x,y);c++}return n/c>.3?1:0}).join("");
-    if(!(key in map))return null;
-    out+=map[key];
+function findNumbers(g,w,h,f,r){
+  const hist=new Array(256).fill(0);for(const v of g)hist[v]++;
+  const q=p=>{let s=0,i=0;while(i<255&&(s+=hist[i])<g.length*p)i++;return i};
+  const inv=q(.5)>150,med=inv?255-q(.5):q(.5),top=inv?255-q(.01):q(.99),T=med+(top-med)*f;
+  const lit=g.map(v=>(inv?255-v:v)>T?1:0),fat=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++)if(lit[i])for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const j=i+y*w+x;if(j>=0&&j<w*h)fat[j]=1}
+  const at=(x,y)=>lit[y*w+x],boxes=[];
+  for(let i=0;i<w*h;i++){
+    if(!fat[i])continue;
+    let a=w,b=0,t=h,u=0;const st=[i];fat[i]=0;
+    while(st.length){const p=st.pop(),x=p%w,y=p/w|0;
+      if(lit[p]){a=Math.min(a,x);b=Math.max(b,x+1);t=Math.min(t,y);u=Math.max(u,y+1)}
+      for(const j of [p-1,p+1,p-w,p+w,p-w-1,p-w+1,p+w-1,p+w+1])if(fat[j]){fat[j]=0;st.push(j)}}
+    if(u-t>=14&&b-a<=(u-t)&&u-t<h*.9)boxes.push({a,b,t,u});
   }
-  return out?Number(out):null;
+  const Z=[[.35,.65,0,.16],[.7,1,.2,.35],[.7,1,.65,.8],[.35,.65,.84,1],[0,.3,.65,.8],[0,.3,.2,.35],[.35,.65,.42,.58]];
+  const map={"1111110":0,"0110000":1,"1101101":2,"1111001":3,"0110011":4,"1011011":5,"1011111":6,"1110000":7,"1111111":8,"1111011":9};
+  const digit=({a,b,t,u})=>{
+    const bw=b-a,bh=u-t,frac=(x0,x1,y0,y1)=>{let n=0,c=0;for(let y=t+Math.floor(y0*bh);y<t+Math.ceil(y1*bh);y++)for(let x=a+Math.floor(x0*bw);x<a+Math.ceil(x1*bw);x++){n+=at(x,y);c++}return n/c};
+    if(bw<bh*.33)return frac(0,1,0,1)>.45?1:null;
+    const d=map[Z.map(z=>frac(...z)>.35?1:0).join("")];return d===undefined?null:d;
+  };
+  const groups=[];
+  for(const o of boxes.sort((x,y)=>x.a-y.a)){
+    const H=o.u-o.t,gr=groups.find(k=>Math.abs(k.H-H)<k.H*.22&&Math.abs(k.t-o.t)<k.H*.25&&o.a-k.b<k.H*.7&&o.a>=k.b-k.H*.15);
+    const d=digit(o);
+    if(gr){gr.s+=d===null?"?":d;gr.b=o.b;gr.t=o.t}else groups.push({s:d===null?"?":""+d,H,t:o.t,b:o.b});
+  }
+  return groups.filter(k=>/^\d{1,4}$/.test(k.s)).map(k=>({n:+k.s,len:k.s.length,H:k.H}));
+}
+function readPanel(g,w,h){
+  const out={};
+  for(const f of [.6,.5,.72,.4])for(const r of [1,2]){
+    const all=findNumbers(g,w,h,f,r).sort((x,y)=>y.H-x.H);
+    const rpm=all.find(k=>k.len>=3&&k.n>=500&&k.n<=6000);
+    const spd=all.find(k=>k!==rpm&&k.len>=2&&k.n<=250&&k.H>=(rpm?rpm.H*.85:all[0].H));
+    if(rpm&&out.rpm===undefined)out.rpm=rpm.n;
+    if(spd&&out.spd===undefined)out.spd=spd.n;
+    if(out.rpm!==undefined&&out.spd!==undefined)return out;
+  }
+  return out;
 }
 const canvas=document.createElement("canvas");
 function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;$("camera").hidden=true;$("camBtn").textContent="Ligar câmara"}
@@ -274,24 +294,28 @@ on("camBtn",async()=>{
 });
 setInterval(()=>{
   const v=$("video");if(!stream||!v.videoWidth||document.hidden||$("coach").hidden)return;
-  const w=320,h=Math.round(w*v.videoHeight*.24/(v.videoWidth*.7));canvas.width=w;canvas.height=h;
+  const w=640,h=Math.round(w*v.videoHeight*.7/(v.videoWidth*.8));canvas.width=w;canvas.height=h;
   const c=canvas.getContext("2d",{willReadFrequently:true});
-  c.drawImage(v,v.videoWidth*.15,v.videoHeight*.38,v.videoWidth*.7,v.videoHeight*.24,0,0,w,h);
+  c.drawImage(v,v.videoWidth*.1,v.videoHeight*.15,v.videoWidth*.8,v.videoHeight*.7,0,0,w,h);
   const d=c.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);
   for(let i=0;i<g.length;i++)g[i]=(d[i*4]*3+d[i*4+1]*6+d[i*4+2])/10;
-  const k=$("what").value,n=readDigits(g,w,h);
-  const ok=n!==null&&(k==="rpm"?n>=500&&n<=6000:n<=250);
-  // só aceita duas leituras seguidas parecidas
-  const same=ok&&last&&last.k===k&&Math.abs(n-last.n)<=Math.max(3,n*.08);
-  last=ok?{k,n}:null;
-  txt("read",same?"Lido: "+n:"A procurar números…");
-  if(same&&!polling){S[k]=n;if(k==="rpm")rpmAt=Date.now();paint()}
-},500);
+  const now=readPanel(g,w,h),out=[];
+  // só aceita um valor visto em duas leituras seguidas
+  for(const [k,unit] of [["rpm","RPM"],["spd","km/h"]]){
+    const n=now[k],old=last?.[k];
+    if(n===undefined||old===undefined||Math.abs(n-old)>Math.max(3,n*.08))continue;
+    out.push(n+" "+unit);
+    if(!polling){S[k]=n;if(k==="rpm")rpmAt=Date.now();else spdAt=Date.now()}
+  }
+  last=now;
+  txt("read",out.length?"Lido: "+out.join(", "):"A procurar números…");
+  if(out.length)paint();
+},700);
 
 function stopGps(){if(gpsId!==null)navigator.geolocation.clearWatch(gpsId);gpsId=null;$("gps").textContent="Ligar GPS"}
 on("gps",()=>{if(gpsId!==null)return stopGps();
   if(simOn)setSim(false);
-  gpsId=navigator.geolocation.watchPosition(p=>{if(!polling&&p.coords.speed!=null){S.spd=p.coords.speed*3.6;paint()}},e=>{stopGps();say("GPS: "+e.message)},{enableHighAccuracy:true});
+  gpsId=navigator.geolocation.watchPosition(p=>{if(!polling&&p.coords.speed!=null&&Date.now()-spdAt>3000){S.spd=p.coords.speed*3.6;paint()}},e=>{stopGps();say("GPS: "+e.message)},{enableHighAccuracy:true});
   $("gps").textContent="Parar GPS"});
 async function keep(){lock=await navigator.wakeLock.request("screen")}
 on("wake",async()=>{if(lock){await lock.release();lock=null;$("wake").textContent="Manter ecrã ligado";return}await keep();$("wake").textContent="Ecrã ativo"});
