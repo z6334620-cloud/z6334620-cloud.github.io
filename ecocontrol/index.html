@@ -1,100 +1,320 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>EcoCoach Diesel Pro — 6 Vel. + BLE + Firebase</title>
-  <style>
-    :root {
-      --bg: #070d19;
-      --card: #111b2e;
-      --card-2: #182640;
-      --border: #263859;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --yellow: #eab308;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --cyan: #38bdf8;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-    .app { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 10px; }
-
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-weight: 900; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .pill { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
-    .pill.ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
-    .pill.warn { background: rgba(234, 179, 8, 0.16); color: #facc15; border-color: rgba(234, 179, 8, 0.4); }
-
-    .banner { border-radius: 20px; padding: 18px 16px; text-align: center; background: var(--green); color: #052e16; transition: background 0.2s ease, color 0.2s ease; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-    .gear { font-size: 3.6rem; font-weight: 900; line-height: 1; }
-    .advice { font-size: 1.2rem; font-weight: 800; margin-top: 6px; }
-    .sub { font-size: 0.88rem; opacity: 0.9; margin-top: 4px; }
-
-    .nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-    .nav button { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 10px; padding: 9px 4px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-    .nav button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px; text-align: center; }
-    .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .val { font-size: 1.45rem; font-weight: 800; margin-top: 3px; }
-
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: none; flex-direction: column; gap: 10px; }
-    .panel.active { display: flex; }
-
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .row > * { flex: 1; min-width: 120px; }
-
-    input, select, textarea { width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 0.88rem; }
-    label { font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 3px; }
-    input[type="range"] { padding: 0; accent-color: var(--cyan); }
-
-    button.btn { border: none; border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; }
-    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-
-    .log { background: #050912; border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: #93c5fd; max-height: 130px; overflow-y: auto; white-space: pre-wrap; }
-    .hint { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
-
-    .gear-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    .gear-table th, .gear-table td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: center; }
-    .gear-table input { padding: 5px; text-align: center; width: 70px; }
-
-    .paywall { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px; padding: 16px; display: none; flex-direction: column; gap: 10px; }
-    .paywall.show { display: flex; }
-    .price-tag { font-size: 1.6rem; font-weight: 900; color: #4ade80; }
-
-    .cam-wrap { display: none; position: relative; height: 170px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
-    .cam-wrap.show { display: block; }
-    .cam-wrap video { width: 100%; height: 100%; object-fit: cover; }
-    .roi { position: absolute; inset: 22% 18%; border: 2px dashed var(--cyan); border-radius: 8px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoCoach Diesel 6 Vel.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10171c;--s:#1b262e;--l:#32444f;--t:#eef4f2;--m:#9db0b8;--a:#54c6d6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:14px;max-width:480px;background:var(--bg);color:var(--t);font:400 16px/1.4 Barlow,system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,.n{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:0}
+section{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+input,button{font:inherit;width:100%;padding:11px;border-radius:8px;border:1px solid var(--l);background:var(--s);color:var(--t)}
+button{font-weight:600;cursor:pointer}button.p{background:var(--a);border-color:var(--a);color:#06252b}
+button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--a)}
+.r{display:flex;gap:8px;align-items:center}
+nav{display:flex;margin-top:12px;border-bottom:1px solid var(--l)}
+nav button{border:0;background:none;color:var(--m);border-radius:0;border-bottom:3px solid transparent}
+nav button.on{color:var(--t);border-color:var(--a)}
+#banner{border-radius:14px;padding:12px;text-align:center;background:#2f6fb0}
+#gear{font-size:7rem;line-height:1}#advice{font-size:1.8rem}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}dt{color:var(--m);font-size:.8rem}dd{margin:0;font-size:1.7rem}
+small,.m{color:var(--m)}
+pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72rem;white-space:pre-wrap;margin:0}
+</style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">EcoCoach Diesel 6 Vel.</div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <span id="bleBadge" class="pill">OBD: Desligado</span>
-        <span id="subBadge" class="pill warn">A verificar</span>
-      </div>
-    </div>
+<header class="r" style="justify-content:space-between"><h1>EcoCoach 6 Vel.</h1><small id="who"></small></header>
+<p id="msg" role="status" class="m">A carregar…</p>
 
-    <!-- Paywall / Acesso 10€/mês (bloqueio visual) -->
-    <div id="paywall" class="paywall">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;">
-        <strong>Acesso Pro — EcoCoach Diesel</strong>
-        <span class="price-tag">10 € / mês</span>
-      </div>
-      <div class="hint">
-        Para ativar a tua conta, contacta o administrador em <strong>z6334620@gmail.com</strong> e envia o comprovativo de pagamento (10 €/mês). Após ativação no painel Admin, a app desbloqueia automaticamente.
-      </div>
-      <div class="row">
-        <button id="btnCopyEmail" class="btn btn-dark">Copiar z6334620@gmail.com</button>
-        <a id="btnMailto" class="btn btn-blue" style="text-align:center;text-decoration:none;" href="mailto:z6334620@gmail.com?subject=Ativa%C3%A7%C3%A3o%20EcoCoach%20Diesel%20(10%E2%82%AC%2Fm%C3%AAs)">Enviar E-
+<section id="vLogin" hidden>
+ <input id="email" type="email" placeholder="E-mail" autocomplete="email">
+ <input id="pass" type="password" placeholder="Palavra-passe" autocomplete="current-password">
+ <button class="p" id="login">Entrar</button><button id="register">Criar conta</button><button id="reset">Recuperar palavra-passe</button>
+</section>
+
+<section id="vVerify" hidden>
+ <p>Abre a ligação que enviámos para o teu e-mail. Vê também o spam.</p>
+ <button class="p" id="checked">Já confirmei</button><button id="resend">Reenviar e-mail</button><button class="out">Sair</button>
+</section>
+
+<section id="vPay" hidden>
+ <h1>Acesso: 10 € por mês</h1>
+ <p>Envia o comprovativo para <a style="color:var(--a)" href="mailto:z6334620@gmail.com">z6334620@gmail.com</a> e pede a ativação. A app abre sozinha quando for aprovada.</p>
+ <input id="vehicle" placeholder="Viatura" maxlength="80"><input id="note" placeholder="Referência do pagamento" maxlength="200">
+ <button class="p" id="ask">Pedir ativação</button><button class="out">Sair</button>
+</section>
+
+<div id="vApp" hidden>
+ <nav><button data-t="coach">Coach</button><button data-t="obd">OBD</button><button data-t="cal">Mudanças</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
+
+ <section id="coach">
+  <div id="banner"><div class="n" id="gear">N</div><div class="n" id="advice">Parado</div><div id="sub"></div></div>
+  <dl class="n">
+   <div><dt>L/100 km (est.)</dt><dd id="cons"></dd></div><div><dt>Média</dt><dd id="avg"></dd></div><div><dt>Zona verde</dt><dd id="green"></dd></div>
+   <div><dt>RPM</dt><dd id="oRpm"></dd></div><div><dt>km/h</dt><dd id="oSpd"></dd></div><div><dt>Carga</dt><dd id="oLoad"></dd></div>
+  </dl>
+  <div class="r"><button id="gps">Ligar GPS</button><button id="wake">Manter ecrã ligado</button></div>
+  <details id="sim"><summary>Simulador</summary><div id="sliders"></div></details>
+ </section>
+
+ <section id="obd">
+  <button class="p" id="connect">Ligar ao Vgate</button>
+  <div class="r"><button id="poll" disabled>Iniciar leitura</button><button id="disc" disabled>Desligar</button></div>
+  <pre id="log">Usa o Chrome no Android, com HTTPS.</pre>
+ </section>
+
+ <section id="cal">
+  <p class="m">Mantém a mudança a velocidade estável e toca em Medir durante 6 segundos. Não mexas no telemóvel a conduzir: pede a um passageiro.</p>
+  <div id="gears"></div>
+  <button class="p" id="save">Guardar rácios</button>
+  <label>Fator de consumo<input id="factor" type="number" step="0.01" min="0.2" max="2"></label>
+ </section>
+
+ <section id="acc"><p id="until"></p><button class="out">Sair</button></section>
+
+ <section id="adm">
+  <input id="target" type="email" placeholder="E-mail do utilizador">
+  <div class="r"><input id="days" type="number" value="30" min="1" max="365"><button class="p" id="grant">Ativar</button><button id="revoke">Revogar</button></div>
+  <button id="promote">Promover a admin</button>
+  <h1>Admins</h1><div id="admins"></div>
+  <h1>Pedidos</h1><div id="reqs"></div>
+ </section>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyB0wICkjWjqdTAkpIhXNPleFPcZy0xkkfg",authDomain:"auto-eco-control.firebaseapp.com",projectId:"auto-eco-control",storageBucket:"auto-eco-control.firebasestorage.app",messagingSenderId:"658063046172",appId:"1:658063046172:web:747f1a7bab08df601451d9"});
+const auth=getAuth(app),db=getFirestore(app),OWNER="z6334620@gmail.com";
+const $=id=>document.getElementById(id),say=t=>$("msg").textContent=t;
+const mail=()=>auth.currentUser.email.toLowerCase();
+const safe=f=>async(...a)=>{try{await f(...a)}catch(e){say("Erro: "+(e.code||e.message))}};
+const on=(id,f)=>$(id).onclick=safe(f);
+const DEF=[88,52,36,27,21.5,17.8];
+let ratios=[...DEF],factor=1,isAdmin=false,sub=null,unsubs=[],view="";
+const S={rpm:800,spd:0,load:20,maf:8,fuel:null};
+let trip,ema=0,stamp=0;
+const newTrip=()=>trip={l:0,km:0,t:0,green:0,move:0,last:0};
+
+function show(v){
+  view=v;
+  for(const x of ["vLogin","vVerify","vPay","vApp"])$(x).hidden=x!==v;
+}
+function tab(t){
+  for(const b of document.querySelectorAll("nav button"))b.classList.toggle("on",b.dataset.t===t);
+  for(const s of document.querySelectorAll("#vApp>section"))s.hidden=s.id!==t;
+  if(t==="adm")safe(loadAdmin)();
+}
+document.querySelector("nav").onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+
+// Acesso
+function route(){
+  const active=sub?.active&&sub.expiresAt>Date.now();
+  $("admTab").hidden=!isAdmin;
+  if(!isAdmin&&!$("adm").hidden&&view==="vApp")tab("coach");
+  $("until").textContent=isAdmin?"Conta de administrador.":active?"Ativo até "+new Date(sub.expiresAt).toLocaleDateString("pt-PT"):"";
+  if(isAdmin||active){if(view!=="vApp"){show("vApp");tab("coach");say("")}}
+  else{if(view==="vApp")stopAll();show("vPay")}
+}
+onAuthStateChanged(auth,safe(async u=>{
+  unsubs.forEach(f=>f());unsubs=[];stopAll();
+  isAdmin=false;sub=null;$("who").textContent=u?.email||"";say("");
+  $("admins").replaceChildren();$("reqs").replaceChildren();
+  if(!u){show("vLogin");return}
+  if(!u.emailVerified){show("vVerify");return}
+  ratios=[...DEF];factor=1;
+  const c=(await getDoc(doc(db,"user_configs",u.uid))).data();
+  if(c?.ratios)ratios=DEF.map((d,i)=>Number(c.ratios[i+1])||d);
+  if(c?.factor)factor=c.factor;
+  drawGears();newTrip();paint();
+  const got={};
+  const fail=e=>say("Erro de acesso: "+e.code+". Publicaste as regras?");
+  const watch=(col,fn)=>unsubs.push(onSnapshot(doc(db,col,mail()),s=>{fn(s);got[col]=1;if(Object.keys(got).length===2)route()},fail));
+  watch("admins",s=>isAdmin=mail()===OWNER||s.exists());
+  watch("subscriptions_by_email",s=>sub=s.data());
+}));
+setInterval(()=>auth.currentUser?.emailVerified&&["vApp","vPay"].includes(view)&&route(),60000);
+on("login",()=>signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value));
+on("register",async()=>{const c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);await sendEmailVerification(c.user)});
+on("reset",async()=>{await sendPasswordResetEmail(auth,$("email").value.trim());say("Se a conta existir, recebes um e-mail.")});
+on("resend",async()=>{await sendEmailVerification(auth.currentUser);say("E-mail enviado.")});
+on("checked",async()=>{await auth.currentUser.reload();if(!auth.currentUser.emailVerified)return say("Ainda não está confirmado.");await auth.currentUser.getIdToken(true);location.reload()});
+document.querySelectorAll(".out").forEach(b=>b.onclick=()=>signOut(auth));
+on("ask",async()=>{await setDoc(doc(db,"access_requests",auth.currentUser.uid),{email:auth.currentUser.email,vehicle:$("vehicle").value,note:$("note").value,status:"pending",createdAt:serverTimestamp()});say("Pedido enviado.")});
+
+// Admin
+const target=()=>{const e=$("target").value.trim().toLowerCase();if(!e.includes("@")||e.includes("/"))throw new Error("e-mail inválido");return e};
+async function setSub(active){
+  const e=target(),ref=doc(db,"subscriptions_by_email",e),old=(await getDoc(ref)).data();
+  const base=old?.active?Math.max(Date.now(),old.expiresAt):Date.now();
+  const expiresAt=active?base+Math.max(1,Number($("days").value)||30)*864e5:Date.now();
+  await setDoc(ref,{active,expiresAt,updatedBy:mail(),updatedAt:serverTimestamp()});
+  say((active?"Ativado: ":"Revogado: ")+e);
+}
+on("grant",()=>setSub(true));on("revoke",()=>setSub(false));
+on("promote",async()=>{const e=target();if(!confirm("Dar poderes de admin a "+e+"?"))return;
+  if(!(await getDoc(doc(db,"admins",e))).exists())await setDoc(doc(db,"admins",e),{by:mail(),at:serverTimestamp()});
+  say(e+" é admin.");await loadAdmin()});
+function row(text,label,fn){
+  const d=document.createElement("div"),s=document.createElement("span");d.className="r";s.style.flex=1;s.textContent=text;d.append(s);
+  if(label){const b=document.createElement("button");b.style.width="auto";b.textContent=label;b.onclick=safe(fn);d.append(b)}
+  return d;
+}
+async function loadAdmin(){
+  const a=await getDocs(collection(db,"admins"));
+  $("admins").replaceChildren(row(OWNER+" (dono)"),...a.docs.filter(d=>d.id!==OWNER).map(d=>row(d.id,mail()===OWNER&&"Remover",async()=>{if(confirm("Remover "+d.id+"?")){await deleteDoc(d.ref);await loadAdmin()}})));
+  const r=await getDocs(query(collection(db,"access_requests"),orderBy("createdAt","desc"),limit(20)));
+  $("reqs").replaceChildren(...r.docs.map(d=>{const x=d.data();return row([x.email,x.vehicle,x.note].filter(Boolean).join(", "),"Escolher",()=>{$("target").value=x.email;scrollTo(0,0)})}));
+}
+
+// Coach
+function gearOf(){
+  if(S.spd<5)return 0;
+  const k=S.rpm/S.spd;
+  if(k<ratios[5]*.85)return 0;
+  const i=[0,1,2,3,4].findIndex(i=>k>=(ratios[i]+ratios[i+1])/2);
+  return i<0?6:i+1;
+}
+function coach(g){
+  const {rpm,spd,load}=S,B="#2f6fb0",R="#b3362f",Y="#8a6400",V="#1d7a47";
+  if(spd<5)return[B,"Parado","Arranca suavemente"];
+  if(!g)return[B,"Embraiagem ou ponto morto",""];
+  if(rpm<1450&&load>70)return[R,"Reduz uma mudança","Motor em esforço"];
+  if(load>=85||rpm>=2900||(g===6&&load>=80))return[R,"Alivia o acelerador","Esforço elevado"];
+  if(g<6&&rpm>2350&&load<65)return[Y,"Sobe uma mudança",""];
+  if(g===6&&(rpm<1550||rpm>2200||load>70))return[Y,"Ajusta o acelerador","Em 6.ª, aponta para 1600 a 2200 RPM"];
+  return[V,"Mantém o ritmo","Zona económica"];
+}
+function paint(){
+  const g=gearOf(),[bg,a,s]=coach(g);
+  $("banner").style.background=bg;$("advice").textContent=a;$("sub").textContent=s;
+  $("gear").textContent=g?g+".ª":"N";
+  $("oRpm").textContent=Math.round(S.rpm);$("oSpd").textContent=Math.round(S.spd);$("oLoad").textContent=Math.round(S.load)+"%";
+  $("cons").textContent=S.spd>=3?ema.toFixed(1):"–";
+  $("avg").textContent=trip.km>.05?(trip.l/trip.km*100).toFixed(1):"–";
+  $("green").textContent=trip.move?Math.round(trip.green/trip.move*100)+"%":"–";
+  return bg==="#1d7a47";
+}
+// Uma vez por segundo: integra a viagem
+setInterval(()=>{
+  if(view!=="vApp")return;
+  const now=Date.now(),dt=trip.last?Math.min((now-trip.last)/1000,3):0;trip.last=now;
+  const live=polling||simTimer||gpsId!==null||$("sim").open;
+  if(!live)return;
+  const lh=S.fuel??S.maf/14.5/832*3600*factor;
+  if(S.spd>=3)ema=ema?ema*.7+lh/S.spd*30:lh/S.spd*100;
+  trip.l+=lh*dt/3600;trip.km+=S.spd*dt/3600;
+  const green=paint();
+  if(S.spd>=5){trip.move+=dt;if(green)trip.green+=dt}
+},1000);
+
+// Simulador, GPS, ecrã
+let simTimer=null,gpsId=null,lock=null;
+for(const [k,n,min,max,step] of [["rpm","RPM",750,4200,50],["spd","km/h",0,160,1],["load","Carga %",5,100,1],["maf","MAF g/s",2,65,.5]]){
+  const l=document.createElement("label");l.textContent=n;
+  const i=Object.assign(document.createElement("input"),{type:"range",min,max,step,value:S[k]});
+  i.oninput=()=>{if(!polling){S[k]=+i.value;paint()}};
+  l.append(i);$("sliders").append(l);
+}
+function stopGps(){if(gpsId!==null)navigator.geolocation.clearWatch(gpsId);gpsId=null;$("gps").textContent="Ligar GPS"}
+on("gps",()=>{if(gpsId!==null)return stopGps();
+  gpsId=navigator.geolocation.watchPosition(p=>{if(!polling&&p.coords.speed!=null){S.spd=p.coords.speed*3.6;paint()}},e=>{stopGps();say("GPS: "+e.message)},{enableHighAccuracy:true});
+  $("gps").textContent="Parar GPS"});
+async function keep(){lock=await navigator.wakeLock.request("screen")}
+on("wake",async()=>{await keep();$("wake").textContent="Ecrã ativo"});
+document.addEventListener("visibilitychange",safe(async()=>{if(lock&&!document.hidden)await keep()}));
+
+// Calibração
+function drawGears(){
+  $("factor").value=factor;
+  $("gears").replaceChildren(...ratios.map((v,i)=>{
+    const d=row((i+1)+".ª","Medir",()=>measure(i));
+    const n=Object.assign(document.createElement("input"),{type:"number",step:.1,value:v,id:"g"+i});n.style.width="90px";d.insertBefore(n,d.lastChild);return d}));
+}
+let measuring=false;
+async function measure(i){
+  if(measuring)return;
+  if(device?.gatt.connected&&!polling)return say("Inicia primeiro a leitura OBD.");
+  if(!polling&&gpsId!==null)return say("Desliga o GPS ou liga o OBD.");
+  measuring=true;say("A medir a "+(i+1)+".ª…");
+  const a=[];let seen=-1;
+  for(let n=0;n<24;n++){await new Promise(r=>setTimeout(r,250));
+    if((!polling||seen!==stamp)&&S.spd>=10){a.push(S.rpm/S.spd);seen=stamp}}
+  measuring=false;
+  a.sort((x,y)=>x-y);const m=a[a.length>>1];
+  if(a.length<3||(a.at(-1)-a[0])/m>.08)return say("Leitura instável ou abaixo de 10 km/h. Repete.");
+  $("g"+i).value=m.toFixed(1);say("Medido. Falta guardar.");
+}
+on("save",async()=>{
+  const v=DEF.map((_,i)=>+$("g"+i).value);
+  if(v.some((x,i)=>!(x>0)||(i&&x>=v[i-1])))return say("Os rácios têm de descer da 1.ª à 6.ª.");
+  ratios=v;factor=+$("factor").value||1;
+  await setDoc(doc(db,"user_configs",auth.currentUser.uid),{ratios:Object.fromEntries(v.map((x,i)=>[i+1,x])),factor});
+  say("Guardado.")});
+
+// OBD: um comando de cada vez, à espera do ">"
+let device=null,tx=null,buf="",done=null,polling=false,queue=Promise.resolve();
+const log=m=>{$("log").textContent=($("log").textContent+"\n"+m).slice(-5000);$("log").scrollTop=1e9};
+function send(cmd,ms=1500){
+  return queue=queue.then(async()=>{
+    if(!tx)return;
+    const wait=new Promise(r=>{done=r;setTimeout(r,ms)}),data=new TextEncoder().encode(cmd+"\r");
+    buf="";log("=> "+cmd);
+    await(tx.properties.write?tx.writeValueWithResponse(data):tx.writeValueWithoutResponse(data));
+    await wait;
+  }).catch(e=>log("[ERRO] "+e.message));
+}
+function receive(e){
+  buf+=new TextDecoder().decode(e.target.value);
+  if(!buf.includes(">"))return;
+  log("<= "+buf.trim());
+  for(const line of buf.split(/[\r\n>]/)){
+    const h=line.replace(/\s/g,"").toUpperCase(),m=h.match(/41(0C|0D|04|10|5E)([0-9A-F]{2,4})/);
+    if(!m)continue;
+    const a=parseInt(m[2].slice(0,2),16),ab=parseInt(m[2],16),two=m[2].length===4;
+    if(m[1]==="0D")S.spd=a;
+    else if(m[1]==="04")S.load=a*100/255;
+    else if(two){if(m[1]==="0C")S.rpm=ab/4;if(m[1]==="10")S.maf=ab/100;if(m[1]==="5E")S.fuel=ab/20}
+  }
+  done?.();
+}
+function off(){
+  polling=false;tx=null;S.fuel=null;
+  $("poll").disabled=$("disc").disabled=true;$("poll").textContent="Iniciar leitura";
+}
+function stopAll(){stopGps();device?.gatt.disconnect();off();lock?.release();lock=null;$("wake").textContent="Manter ecrã ligado";$("sim").open=false}
+on("connect",async()=>{
+  const ids=["0000fff0","0000ffe0","000018f0"].map(x=>x+"-0000-1000-8000-00805f9b34fb").concat("e7810a71-73ae-499d-8c15-faa9aef0c3f2","6e400001-b5a3-f393-e0a9-e50e24dcca9e");
+  device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:ids});
+  device.ongattserverdisconnected=()=>{off();log("[BLE] Desligado.")};
+  const server=await device.gatt.connect();
+  for(const s of await server.getPrimaryServices()){
+    const c=await s.getCharacteristics();log("[SRV] "+s.uuid);
+    const rx=c.find(x=>x.properties.notify||x.properties.indicate),w=c.find(x=>x.properties.write||x.properties.writeWithoutResponse);
+    if(rx&&w){rx.addEventListener("characteristicvaluechanged",receive);await rx.startNotifications();tx=w;break}
+  }
+  if(!tx)throw new Error("serviço OBD não encontrado");
+  await send("ATZ",3000);for(const c of ["ATE0","ATL0","ATSP0"])await send(c);await send("0100",8000);
+  $("poll").disabled=$("disc").disabled=false;say("Vgate ligado.");
+});
+on("poll",async()=>{
+  if(polling){polling=false;$("poll").textContent="Iniciar leitura";return}
+  polling=true;$("poll").textContent="Parar leitura";$("sim").open=false;newTrip();ema=0;
+  await send("015E");
+  while(polling&&tx){
+    for(const p of ["010C","010D","0104",S.fuel!=null?"015E":"0110"])if(polling)await send(p);
+    stamp++;if(polling)paint();
+    await new Promise(r=>setTimeout(r,100));
+  }
+});
+on("disc",()=>{device?.gatt.disconnect();off()});
+newTrip();
+</script>
+</body>
+</html>
