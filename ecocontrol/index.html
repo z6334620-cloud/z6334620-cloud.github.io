@@ -4,34 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EcoCoach Diesel 6 Vel.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1418">
+<link rel="icon" href="icon-192.png">
+<script>
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.installEvent=e;document.querySelectorAll(".install").forEach(b=>b.hidden=false)});
+addEventListener("appinstalled",()=>document.querySelectorAll(".install").forEach(b=>b.hidden=true));
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10171c;--s:#1b262e;--l:#32444f;--t:#eef4f2;--m:#9db0b8;--a:#54c6d6;color-scheme:dark}
+:root{--bg:#0e1418;--s:#19232a;--l:#2c3b45;--t:#f1f6f5;--m:#97aab3;--a:#5fd0df;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0 auto;padding:14px;max-width:480px;background:var(--bg);color:var(--t);font:400 16px/1.4 Barlow,system-ui,sans-serif}
+body{margin:0 auto;padding:12px 14px calc(84px + env(safe-area-inset-bottom));max-width:480px;background:var(--bg);color:var(--t);font:400 16px/1.4 Barlow,system-ui,sans-serif}
 [hidden]{display:none!important}
-h1,.n{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:0}
-section{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-input,button,select{font:inherit;width:100%;padding:11px;border-radius:8px;border:1px solid var(--l);background:var(--s);color:var(--t)}
-button{font-weight:600;cursor:pointer}button.p{background:var(--a);border-color:var(--a);color:#06252b}
+h1,h2,.n{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:0;font-variant-numeric:tabular-nums}
+h1{font-size:1.6rem}h2{font-size:1.3rem;margin-top:10px}a{color:var(--a)}
+header,.r{display:flex;gap:8px;align-items:center}header{justify-content:space-between}
+#who{display:block;color:var(--m);font-size:.8rem}
+#src{padding:4px 12px;border-radius:99px;border:1px solid var(--l);font-size:.85rem;white-space:nowrap}
+#msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--a);background:var(--s)}#msg:empty{display:none}
+section,.col{display:flex;flex-direction:column;gap:10px}section{margin-top:12px}
+#vLogin,#vVerify,#vPay{margin-top:40px}
+input,button,select{font:inherit;width:100%;min-height:50px;padding:10px 12px;border-radius:12px;border:1px solid var(--l);background:var(--s);color:var(--t)}
+input[type=range]{min-height:34px;padding:0;border:0;background:none;accent-color:var(--a)}
+button{font-weight:600;cursor:pointer}button.p{background:var(--a);border-color:var(--a);color:#05252b}
+button.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);color:var(--a)}
 button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--a)}
-.r{display:flex;gap:8px;align-items:center}
-nav{display:flex;margin-top:12px;border-bottom:1px solid var(--l)}
-nav button{border:0;background:none;color:var(--m);border-radius:0;border-bottom:3px solid transparent}
-nav button.on{color:var(--t);border-color:var(--a)}
-#banner{border-radius:14px;padding:12px;text-align:center;background:#2f6fb0}
-#gear{font-size:7rem;line-height:1}#advice{font-size:1.8rem}
-dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}dt{color:var(--m);font-size:.8rem}dd{margin:0;font-size:1.7rem}
-#gears{display:grid;gap:8px}#view{position:relative}video{width:100%;display:block}#box{position:absolute;left:10%;top:15%;width:80%;height:70%;border:3px solid var(--a)}
-small,.m{color:var(--m)}
-pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72rem;white-space:pre-wrap;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;display:flex;background:var(--s);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{border:0;border-radius:0;border-top:3px solid transparent;background:none;color:var(--m);min-height:60px;padding:4px;font-size:.9rem}
+nav button.on{box-shadow:none;border-top-color:var(--a)}
+#banner{border-radius:20px;padding:14px 18px 16px;background:#2f6fb0;transition:background .2s}
+#top{display:flex;justify-content:space-between;align-items:center}
+#gear{font-size:8.5rem;line-height:.95}#advice{font-size:2.1rem;line-height:1.05;margin-top:6px}
+#hgate{width:150px;stroke:#ffffff80;stroke-width:3;fill:none}
+#hgate circle{fill:#00000055;stroke:none}#hgate text{fill:#fff;stroke:none;font:600 17px Barlow,sans-serif;text-anchor:middle}
+#hgate .on circle{fill:#fff}#hgate .on text{fill:#000}
+#rev{position:relative;height:14px;border-radius:99px;background:var(--s);overflow:hidden}
+#rev i,#rev b{position:absolute;top:0;bottom:0}#rev b{left:35.5%;width:13.4%;background:#2fbf71}
+#revfill{left:0;width:0;background:#ffffffb0;mix-blend-mode:difference;transition:width .2s}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin:0;background:var(--l);border-radius:14px;overflow:hidden}
+dl div{background:var(--s);padding:8px 10px}dt{color:var(--m);font-size:.8rem}dd{margin:0;font-size:2.1rem;line-height:1.1}
+.m{color:var(--m);margin:0}
+#gears{display:grid;gap:8px}#gears .r span{font:800 1.6rem "Barlow Condensed",sans-serif}#gears input{text-align:center}#gears button{min-width:90px}
+#admins,#reqs{display:grid;gap:8px}
+#view{position:relative;border-radius:14px;overflow:hidden}video{width:100%;display:block}#box{position:absolute;left:10%;top:15%;width:80%;height:70%;border:3px solid var(--a);border-radius:10px}
+#read{margin:0;font:800 1.5rem "Barlow Condensed",sans-serif}
+pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding:10px;font-size:.72rem;white-space:pre-wrap;margin:0}
+@media(orientation:landscape) and (min-width:700px){body,nav{max-width:920px}#coach{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
 </style>
 </head>
 <body>
-<header class="r" style="justify-content:space-between"><h1>EcoCoach 6 Vel.</h1><small id="who"></small></header>
-<p id="msg" role="status" class="m">A carregar…</p>
+<header><div><h1>EcoCoach 6 Vel.</h1><small id="who"></small></div><span id="src" hidden></span></header>
+<p id="msg" role="status" >A carregar…</p>
 
 <section id="vLogin" hidden>
+ <button class="install" hidden>Instalar app</button>
+ <button id="google">Entrar com Google</button>
+ <p class="m" style="text-align:center">ou com e-mail</p>
  <input id="email" type="email" placeholder="E-mail" autocomplete="email">
  <input id="pass" type="password" placeholder="Palavra-passe" autocomplete="current-password">
  <button class="p" id="login">Entrar</button><button id="register">Criar conta</button><button id="reset">Recuperar palavra-passe</button>
@@ -53,19 +84,22 @@ pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72r
  <nav><button data-t="coach">Coach</button><button data-t="obd">OBD</button><button data-t="cal">Mudanças</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
 
  <section id="coach">
-  <div id="banner"><div class="n" id="gear">N</div><div class="n" id="advice">Parado</div><div id="sub"></div></div>
+  <div class="col">
+  <div id="banner"><div id="top"><div class="n" id="gear">N</div><svg id="hgate" viewBox="0 0 150 110" aria-hidden="true"><path d="M25 22V88M75 22V88M125 22V88M25 55H125"/><g><circle cx="25" cy="20" r="16"/><text x="25" y="26">1</text></g><g><circle cx="25" cy="90" r="16"/><text x="25" y="96">2</text></g><g><circle cx="75" cy="20" r="16"/><text x="75" y="26">3</text></g><g><circle cx="75" cy="90" r="16"/><text x="75" y="96">4</text></g><g><circle cx="125" cy="20" r="16"/><text x="125" y="26">5</text></g><g><circle cx="125" cy="90" r="16"/><text x="125" y="96">6</text></g></svg></div><div class="n" id="advice">Parado</div><div id="sub"></div></div>
+  <div id="rev" title="RPM, zona verde 1600 a 2200"><b></b><i id="revfill"></i></div>
   <dl class="n">
    <div><dt>L/100 km (est.)</dt><dd id="cons"></dd></div><div><dt>Média</dt><dd id="avg"></dd></div><div><dt>Zona verde</dt><dd id="green"></dd></div>
    <div><dt>RPM</dt><dd id="oRpm"></dd></div><div><dt>km/h</dt><dd id="oSpd"></dd></div><div><dt>Carga</dt><dd id="oLoad"></dd></div>
   </dl>
-  <div class="r"><button id="gps">Ligar GPS</button><button id="wake">Manter ecrã ligado</button></div>
-  <div class="r"><button id="simBtn">Ligar simulador</button><button id="camBtn">Ligar câmara</button></div>
+  </div><div class="col">
+  <div class="two"><button id="gps">Ligar GPS</button><button id="wake">Manter ecrã ligado</button><button id="simBtn">Ligar simulador</button><button id="camBtn">Ligar câmara</button></div>
   <div id="sliders" hidden></div>
   <div id="camera" hidden>
    <div id="view"><video id="video" autoplay playsinline muted></video><div id="box"></div></div>
    <p class="m">Só para painéis digitais. Põe o painel dentro do retângulo; a app procura as RPM e a velocidade.</p>
    <p id="read">A procurar números…</p>
   </div>
+ </div>
  </section>
 
  <section id="obd">
@@ -81,20 +115,20 @@ pre{max-height:180px;overflow:auto;background:#080c0f;padding:8px;font-size:.72r
   <label>Fator de consumo<input id="factor" type="number" step="0.01" min="0.2" max="2"></label>
  </section>
 
- <section id="acc"><p id="until"></p><button class="out">Sair</button></section>
+ <section id="acc"><p id="until"></p><button class="install" hidden>Instalar app</button><button class="out">Sair</button></section>
 
  <section id="adm">
   <input id="target" type="email" placeholder="E-mail do utilizador">
   <div class="r"><input id="days" type="number" value="30" min="1" max="365"><button class="p" id="grant">Ativar</button><button id="revoke">Revogar</button></div>
   <button id="promote">Promover a admin</button>
-  <h1>Admins</h1><div id="admins"></div>
-  <h1>Pedidos</h1><div id="reqs"></div>
+  <h2>Admins</h2><div id="admins"></div>
+  <h2>Pedidos</h2><div id="reqs"></div>
  </section>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyB0wICkjWjqdTAkpIhXNPleFPcZy0xkkfg",authDomain:"auto-eco-control.firebaseapp.com",projectId:"auto-eco-control",storageBucket:"auto-eco-control.firebasestorage.app",messagingSenderId:"658063046172",appId:"1:658063046172:web:747f1a7bab08df601451d9"});
@@ -114,6 +148,7 @@ function show(v){
   for(const x of ["vLogin","vVerify","vPay","vApp"])$(x).hidden=x!==v;
 }
 function tab(t){
+  scrollTo(0,0);
   say("");
   for(const b of document.querySelectorAll("nav button"))b.classList.toggle("on",b.dataset.t===t);
   for(const s of document.querySelectorAll("#vApp>section"))s.hidden=s.id!==t;
@@ -148,6 +183,18 @@ onAuthStateChanged(auth,safe(async u=>{
   watch("subscriptions_by_email",s=>sub=s.data());
 }));
 setInterval(()=>auth.currentUser?.emailVerified&&["vApp","vPay"].includes(view)&&route(),60000);
+auth.languageCode="pt";
+on("google",async()=>{
+  const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});
+  try{await signInWithPopup(auth,g);say("")}
+  catch(e){
+    const m={"auth/popup-closed-by-user":"Fechaste a janela do Google antes de entrar.",
+      "auth/popup-blocked":"O browser bloqueou a janela. Permite pop-ups e tenta outra vez.",
+      "auth/unauthorized-domain":"Falta autorizar este domínio no Firebase.",
+      "auth/operation-not-allowed":"Falta ativar o Google no Firebase."}[e.code];
+    if(!m)throw e;say(m);
+  }
+});
 on("login",()=>signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value));
 on("register",async()=>{const c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);await sendEmailVerification(c.user)});
 on("reset",async()=>{await sendPasswordResetEmail(auth,$("email").value.trim());say("Se a conta existir, recebes um e-mail.")});
@@ -205,6 +252,8 @@ function paint(){
   const g=known?gearOf():0,[bg,a,s]=known?coach(g):["#2f6fb0","Sem RPM","Liga o OBD, o simulador ou a câmara"];
   $("banner").style.background=bg;txt("advice",a);txt("sub",s);
   txt("gear",g?g+".ª":known?"N":"–");
+  document.querySelectorAll("#hgate g").forEach((e,i)=>e.classList.toggle("on",i+1===g));
+  $("revfill").style.width=(known?Math.min(S.rpm/45,100):0)+"%";
   txt("oRpm",known?Math.round(S.rpm):"–");txt("oSpd",Math.round(S.spd));txt("oLoad",real?Math.round(S.load)+"%":"–");
   txt("cons",real&&S.spd>=3?ema.toFixed(1):"–");
   txt("avg",trip.km>.05?(trip.l/trip.km*100).toFixed(1):"–");
@@ -405,6 +454,16 @@ on("poll",async()=>{
 });
 on("disc",()=>{device?.gatt.disconnect();off()});
 newTrip();
+document.querySelectorAll(".install").forEach(b=>{b.hidden=!window.installEvent;b.onclick=safe(async()=>{
+  const e=window.installEvent;if(!e)return;
+  window.installEvent=null;document.querySelectorAll(".install").forEach(x=>x.hidden=true);await e.prompt();
+})});
+// Fonte dos dados e botões ativos
+setInterval(()=>{
+  $("src").hidden=view!=="vApp";
+  txt("src",polling?"OBD":simOn?"Simulador":stream?(gpsId!==null?"Câmara e GPS":"Câmara"):gpsId!==null?"GPS":"Sem dados");
+  for(const id of ["gps","wake","simBtn","camBtn"])$(id).classList.toggle("on",/^(Parar|Desligar|Ecrã)/.test($(id).textContent));
+},300);
 </script>
 </body>
 </html>
