@@ -33,7 +33,7 @@ button.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);color:var(--
 button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--a)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 nav{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;display:flex;background:var(--s);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:2}
-nav button{border:0;border-radius:0;border-top:3px solid transparent;background:none;color:var(--m);min-height:60px;padding:4px;font-size:.9rem}
+nav button{border:0;border-radius:0;border-top:3px solid transparent;background:none;color:var(--m);min-height:60px;padding:4px;font-size:.85rem}
 nav button.on{box-shadow:none;border-top-color:var(--a)}
 #banner{border-radius:20px;padding:14px 18px 16px;background:#2f6fb0;transition:background .2s}
 #top{display:flex;justify-content:space-between;align-items:center}
@@ -42,8 +42,8 @@ nav button.on{box-shadow:none;border-top-color:var(--a)}
 #hgate circle{fill:#00000055;stroke:none}#hgate text{fill:#fff;stroke:none;font:600 17px Barlow,sans-serif;text-anchor:middle}
 #hgate .on circle{fill:#fff}#hgate .on text{fill:#000}
 #rev{position:relative;height:14px;border-radius:99px;background:var(--s);overflow:hidden}
-#rev i,#rev b{position:absolute;top:0;bottom:0}#rev b{left:35.5%;width:13.4%;background:#2fbf71}
-#revfill{left:0;width:0;background:#ffffffb0;mix-blend-mode:difference;transition:width .2s}
+#rev i,#rev b{z-index:1;opacity:.75;position:absolute;top:0;bottom:0}#rev b{left:35.5%;width:13.4%;background:#2fbf71}
+#revfill{left:0;width:0;background:#ffffffb0;transition:width .2s}
 dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin:0;background:var(--l);border-radius:14px;overflow:hidden}
 dl div{background:var(--s);padding:8px 10px}dt{color:var(--m);font-size:.8rem}dd{margin:0;font-size:2.1rem;line-height:1.1}
 .m{color:var(--m);margin:0}
@@ -81,10 +81,12 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
 </section>
 
 <div id="vApp" hidden>
- <nav><button data-t="coach">Coach</button><button data-t="obd">OBD</button><button data-t="cal">Mudanças</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
+ <nav><button data-t="coach">Coach</button><button data-t="rota">Rota</button><button data-t="obd">OBD</button><button data-t="cal">Carro</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
 
  <section id="coach">
   <div class="col">
+  <small id="carName" class="m"></small>
+  <div id="next" hidden><h2 id="nTitle"></h2><div id="nDetail" class="m"></div></div>
   <div id="banner"><div id="top"><div class="n" id="gear">N</div><svg id="hgate" viewBox="0 0 150 110" aria-hidden="true"><path d="M25 22V88M75 22V88M125 22V88M25 55H125"/><g><circle cx="25" cy="20" r="16"/><text x="25" y="26">1</text></g><g><circle cx="25" cy="90" r="16"/><text x="25" y="96">2</text></g><g><circle cx="75" cy="20" r="16"/><text x="75" y="26">3</text></g><g><circle cx="75" cy="90" r="16"/><text x="75" y="96">4</text></g><g><circle cx="125" cy="20" r="16"/><text x="125" y="26">5</text></g><g><circle cx="125" cy="90" r="16"/><text x="125" y="96">6</text></g></svg></div><div class="n" id="advice">Parado</div><div id="sub"></div></div>
   <div id="rev" title="RPM, zona verde 1600 a 2200"><b></b><i id="revfill"></i></div>
   <dl class="n">
@@ -97,9 +99,18 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
   <div id="camera" hidden>
    <div id="view"><video id="video" autoplay playsinline muted></video><div id="box"></div></div>
    <p class="m">Só para painéis digitais. Põe o painel dentro do retângulo; a app procura as RPM e a velocidade.</p>
+   <button id="needle">Ler ponteiro das RPM</button>
    <p id="read">A procurar números…</p>
   </div>
  </div>
+ </section>
+
+ <section id="rota">
+  <input id="from" placeholder="Partida (vazio = onde estou)"><input id="to" placeholder="Destino (ex.: Rossio, Lisboa)">
+  <button class="p" id="calc">Calcular percurso</button>
+  <p id="summary" class="m"></p>
+  <div class="two"><button id="try">Ensaiar percurso</button><button id="end">Terminar percurso</button></div>
+  <small class="m">© openrouteservice by HeiGIT | Data from OpenStreetMap</small>
  </section>
 
  <section id="obd">
@@ -109,6 +120,8 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
  </section>
 
  <section id="cal">
+  <label>Veículo<select id="car"></select></label>
+  <div class="two"><button id="addCar">Novo veículo</button><button id="delCar">Apagar veículo</button></div>
   <p class="m">Mantém a mudança a velocidade estável e toca em Medir. A medição dura 6 segundos e precisa do OBD. Não mexas no telemóvel a conduzir: pede a um passageiro.</p>
   <div id="gears"></div>
   <button class="p" id="save">Guardar rácios</button><button id="defaults">Repor valores padrão</button>
@@ -121,6 +134,7 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
   <input id="target" type="email" placeholder="E-mail do utilizador">
   <div class="r"><input id="days" type="number" value="30" min="1" max="365"><button class="p" id="grant">Ativar</button><button id="revoke">Revogar</button></div>
   <button id="promote">Promover a admin</button>
+  <h2>Chave dos mapas</h2><input id="orsKey" placeholder="Chave do openrouteservice" autocomplete="off"><button id="saveKey">Guardar chave</button>
   <h2>Admins</h2><div id="admins"></div>
   <h2>Pedidos</h2><div id="reqs"></div>
  </section>
@@ -138,7 +152,7 @@ const mail=()=>auth.currentUser.email.toLowerCase();
 const safe=f=>async(...a)=>{try{await f(...a)}catch(e){say("Erro: "+(e.code||e.message))}};
 const on=(id,f)=>$(id).onclick=safe(f);
 const DEF=[88,52,36,27,21.5,17.8];
-let ratios=[...DEF],factor=1,isAdmin=false,sub=null,unsubs=[],view="";
+let cars=[],cur=0,rota=null,nav=null,rehearse=null,here=null,ratios=[...DEF],factor=1,isAdmin=false,sub=null,unsubs=[],view="";
 const S={rpm:800,spd:0,load:20,maf:8,fuel:null};
 let trip,ema=0,stamp=0;
 const newTrip=()=>trip={l:0,km:0,t:0,green:0,move:0,last:0};
@@ -173,9 +187,9 @@ onAuthStateChanged(auth,safe(async u=>{
   if(!u.emailVerified){show("vVerify");return}
   ratios=[...DEF];factor=1;
   const c=(await getDoc(doc(db,"user_configs",u.uid))).data();
-  if(c?.ratios)ratios=DEF.map((d,i)=>Number(c.ratios[i+1])||d);
-  if(c?.factor)factor=c.factor;
-  drawGears();newTrip();paint();
+  if(c?.vehicles?.length){cars=c.vehicles;cur=Math.max(0,cars.findIndex(x=>x.id===c.active))}
+  else{cars=[{id:"v1",name:"O meu carro",ratios:DEF.map((d,i)=>Number(c?.ratios?.[i+1])||d),factor:c?.factor||1}];cur=0}
+  useCar();paint();
   const got={};
   const fail=e=>say("Erro de acesso: "+e.code+". Publicaste as regras?");
   const watch=(col,fn)=>unsubs.push(onSnapshot(doc(db,col,mail()),s=>{fn(s);got[col]=1;if(Object.keys(got).length===2)route()},fail));
@@ -240,9 +254,12 @@ function coach(g){
   const {rpm,spd,load}=S,B="#2f6fb0",R="#b3362f",Y="#8a6400",V="#1d7a47";
   if(spd<5)return[B,"Parado","Arranca suavemente"];
   if(!g)return[B,"Embraiagem ou ponto morto",""];
+  if(rpm<1450&&load>70&&g===1)return[Y,"Mais suave no acelerador","Já estás na 1.ª"];
   if(rpm<1450&&load>70)return[R,"Reduz uma mudança","Motor em esforço"];
+  if(nav?.coast)return[Y,"Tira o pé",nav.title];
+  if(nav?.climb&&g>=5&&rpm<1700)return[Y,"Prepara a "+(g-1)+".ª",nav.title];
   if(load>=85||rpm>=2900||(g===6&&load>=80))return[R,"Alivia o acelerador","Esforço elevado"];
-  if(g<6&&rpm>2350&&load<65)return[Y,"Sobe uma mudança",""];
+  if(g<6&&rpm>2350&&load<65&&!nav?.climb)return[Y,"Sobe uma mudança",""];
   if(g===6&&(rpm<1550||rpm>2200||load>70))return[Y,"Ajusta o acelerador","Em 6.ª, aponta para 1600 a 2200 RPM"];
   return[V,"Mantém o ritmo","Zona económica"];
 }
@@ -276,11 +293,26 @@ setInterval(()=>{
 // Simulador, GPS, ecrã
 let simOn=false,gpsId=null,lock=null,stream=null,rpmAt=0,spdAt=0,last=null;
 for(const [k,n,min,max,step] of [["rpm","RPM",750,4200,50],["spd","km/h",0,160,1],["load","Carga %",5,100,1],["maf","MAF g/s",2,65,.5]]){
-  const l=document.createElement("label");l.textContent=n;
+  const l=document.createElement("label"),t=document.createElement("span");
   const i=Object.assign(document.createElement("input"),{type:"range",min,max,step,value:S[k]});
-  i.oninput=()=>{if(simOn){S[k]=+i.value;paint()}};
-  l.append(i);$("sliders").append(l);
+  t.textContent=n+": "+S[k];i.dataset.n=n;
+  i.oninput=()=>{t.textContent=n+": "+i.value;if(simOn){S[k]=+i.value;paint()}};
+  l.append(t,i);$("sliders").append(l);
 }
+function shift(step){
+  const g=gearOf(),n=g+step;
+  if(S.spd<5)return say("Aumenta primeiro a velocidade.");
+  if(!g)return say("Ajusta as RPM até aparecer uma mudança.");
+  if(n<1||n>6)return say("Já estás na "+g+".ª, não há mais.");
+  const rpm=Math.round(S.spd*ratios[n-1]);
+  if(rpm<750||rpm>4500)return say("A esta velocidade não dá para meter a "+n+".ª.");
+  S.rpm=rpm;const i=$("sliders").querySelector("input");i.value=rpm;i.previousSibling.textContent="RPM: "+rpm;say("");paint();
+}
+const shifts=document.createElement("div");shifts.className="two";
+for(const [name,step] of [["Reduzir mudança",-1],["Subir mudança",1]]){
+  const b=document.createElement("button");b.textContent=name;b.onclick=()=>shift(step);shifts.append(b);
+}
+$("sliders").prepend(shifts);
 function setSim(v){
   simOn=v;$("sliders").hidden=!v;$("simBtn").textContent=v?"Desligar simulador":"Ligar simulador";
   Object.assign(S,{rpm:800,spd:0,load:20,maf:8,fuel:null});
@@ -333,8 +365,32 @@ function readPanel(g,w,h){
   }
   return out;
 }
+// Lê o ponteiro: c = centro, a = marca 0, b = marca 6 (conta-rotações sobe no sentido dos ponteiros)
+function readNeedle(g,w,h,c,a,b){
+  const ang=p=>Math.atan2(p.y-c.y,p.x-c.x),R=Math.hypot(a.x-c.x,a.y-c.y),a0=ang(a),sweep=(ang(b)-a0+2*Math.PI)%(2*Math.PI);
+  let best=0,at=0,sum=0,n=0;
+  for(let d=-.08;d<=sweep*7/6;d+=.008){
+    const v=[];for(let r=.25;r<=.7;r+=.015){const x=Math.round(c.x+Math.cos(a0+d)*R*r),y=Math.round(c.y+Math.sin(a0+d)*R*r);v.push(x>=0&&y>=0&&x<w&&y<h?g[y*w+x]:0)}
+    v.sort((p,q)=>p-q);const s=v[v.length>>2];sum+=s;n++;
+    if(s>best){best=s;at=d}
+  }
+  return best-sum/n>40?Math.max(0,Math.round(at/sweep*600)*10):null;
+}
 const canvas=document.createElement("canvas");
-function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;$("camera").hidden=true;$("camBtn").textContent="Ligar câmara"}
+let pts=null;
+function resetNeedle(){pts=null;$("box").hidden=false;$("needle").textContent="Ler ponteiro das RPM"}
+on("needle",()=>{
+  if(pts)return resetNeedle();
+  pts=[];$("box").hidden=true;$("needle").textContent="Voltar a ler números";
+  txt("read","Fixa o telemóvel e toca no CENTRO do conta-rotações.");
+});
+$("video").onclick=e=>{
+  if(!pts||pts.length>2)return;
+  const r=$("video").getBoundingClientRect();pts.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});
+  txt("read",["Agora toca na marca 0.","Agora toca na marca 6.","A ler o ponteiro…"][pts.length-1]);
+};
+
+function stopCam(){resetNeedle();stream?.getTracks().forEach(t=>t.stop());stream=null;$("camera").hidden=true;$("camBtn").textContent="Ligar câmara"}
 on("camBtn",async()=>{
   if(stream)return stopCam();
   if(simOn)setSim(false);
@@ -343,6 +399,17 @@ on("camBtn",async()=>{
 });
 setInterval(()=>{
   const v=$("video");if(!stream||!v.videoWidth||document.hidden||$("coach").hidden)return;
+  if(pts){
+    if(pts.length<3)return;
+    const W=640,H=Math.round(W*v.videoHeight/v.videoWidth);canvas.width=W;canvas.height=H;
+    const x=canvas.getContext("2d",{willReadFrequently:true});x.drawImage(v,0,0,W,H);
+    const px=x.getImageData(0,0,W,H).data,m=new Uint8Array(W*H);
+    for(let i=0;i<m.length;i++)m[i]=Math.max(px[i*4],px[i*4+1],px[i*4+2]);
+    const n=readNeedle(m,W,H,...pts.map(q=>({x:q.x*W,y:q.y*H})));
+    txt("read",n===null?"Não vejo o ponteiro.":"Lido pelo ponteiro: "+n+" RPM");
+    if(n!==null&&!polling){S.rpm=n;rpmAt=Date.now();paint()}
+    return;
+  }
   const w=640,h=Math.round(w*v.videoHeight*.7/(v.videoWidth*.8));canvas.width=w;canvas.height=h;
   const c=canvas.getContext("2d",{willReadFrequently:true});
   c.drawImage(v,v.videoWidth*.1,v.videoHeight*.15,v.videoWidth*.8,v.videoHeight*.7,0,0,w,h);
@@ -364,7 +431,9 @@ setInterval(()=>{
 function stopGps(){if(gpsId!==null)navigator.geolocation.clearWatch(gpsId);gpsId=null;$("gps").textContent="Ligar GPS"}
 on("gps",()=>{if(gpsId!==null)return stopGps();
   if(simOn)setSim(false);
-  gpsId=navigator.geolocation.watchPosition(p=>{if(!polling&&p.coords.speed!=null&&Date.now()-spdAt>3000){S.spd=p.coords.speed*3.6;paint()}},e=>{stopGps();say("GPS: "+e.message)},{enableHighAccuracy:true});
+  gpsId=navigator.geolocation.watchPosition(p=>{if(p.coords.accuracy<60&&!rehearse)follow(p.coords.latitude,p.coords.longitude);
+    here=p.coords;
+    if(!polling&&p.coords.speed!=null&&Date.now()-spdAt>3000){S.spd=p.coords.speed*3.6;paint()}},e=>{stopGps();say("GPS: "+e.message)},{enableHighAccuracy:true});
   $("gps").textContent="Parar GPS"});
 async function keep(){lock=await navigator.wakeLock.request("screen")}
 on("wake",async()=>{if(lock){await lock.release();lock=null;$("wake").textContent="Manter ecrã ligado";return}await keep();$("wake").textContent="Ecrã ativo"});
@@ -393,8 +462,8 @@ async function measure(i){
 on("save",async()=>{
   const v=DEF.map((_,i)=>+$("g"+i).value);
   if(v.some((x,i)=>!(x>0)||(i&&x>=v[i-1])))return say("Os rácios têm de descer da 1.ª à 6.ª.");
-  ratios=v;factor=+$("factor").value||1;
-  await setDoc(doc(db,"user_configs",auth.currentUser.uid),{ratios:Object.fromEntries(v.map((x,i)=>[i+1,x])),factor});
+  ratios=v;factor=+$("factor").value||1;Object.assign(cars[cur],{ratios:v,factor});
+  await saveCars();
   say("Guardado.")});
 
 // OBD: um comando de cada vez, à espera do ">"
@@ -427,7 +496,7 @@ function off(){
   polling=false;tx=null;S.fuel=null;
   $("poll").disabled=$("disc").disabled=true;$("poll").textContent="Iniciar leitura";
 }
-function stopAll(){stopGps();stopCam();device?.gatt.disconnect();off();lock?.release();lock=null;$("wake").textContent="Manter ecrã ligado";setSim(false)}
+function stopAll(){endRoute();stopGps();stopCam();device?.gatt.disconnect();off();lock?.release();lock=null;$("wake").textContent="Manter ecrã ligado";setSim(false)}
 on("connect",async()=>{
   const ids=["0000fff0","0000ffe0","000018f0"].map(x=>x+"-0000-1000-8000-00805f9b34fb").concat("e7810a71-73ae-499d-8c15-faa9aef0c3f2","6e400001-b5a3-f393-e0a9-e50e24dcca9e");
   device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:ids});
@@ -453,6 +522,107 @@ on("poll",async()=>{
   }
 });
 on("disc",()=>{device?.gatt.disconnect();off()});
+// Veículos
+function useCar(){
+  ({ratios,factor}=cars[cur]);ratios=[...ratios];ema=0;newTrip();
+  $("car").replaceChildren(...cars.map((x,i)=>new Option(x.name,i,false,i===cur)));
+  $("carName").textContent=cars[cur].name;drawGears();
+}
+const saveCars=()=>setDoc(doc(db,"user_configs",auth.currentUser.uid),{vehicles:cars,active:cars[cur].id});
+$("car").onchange=safe(async()=>{if(measuring){$("car").value=cur;return}cur=+$("car").value;useCar();await saveCars()});
+on("addCar",async()=>{const name=prompt("Nome do veículo")?.trim();if(!name||measuring)return;
+  cars.push({id:"v"+Date.now(),name,ratios:[...DEF],factor:1});cur=cars.length-1;useCar();await saveCars();say("Veículo criado. Falta medir as mudanças.")});
+on("delCar",async()=>{if(cars.length<2)return say("Tem de ficar pelo menos um veículo.");
+  if(measuring||!confirm("Apagar "+cars[cur].name+"?"))return;cars.splice(cur,1);cur=0;useCar();await saveCars()});
+
+// Percurso: funções puras
+function buildRoute(f){
+  const pts=f.geometry.coordinates.map(([lon,lat,ele])=>({lat,lon,ele:ele||0})),d=[0];
+  for(let i=1;i<pts.length;i++)d[i]=d[i-1]+Math.hypot((pts[i].lat-pts[i-1].lat)*111320,(pts[i].lon-pts[i-1].lon)*111320*Math.cos(pts[i].lat*Math.PI/180));
+  const T={0:[25,"Viragem"],1:[25,"Viragem"],2:[15,"Curva apertada"],3:[15,"Curva apertada"],7:[30,"Rotunda"],9:[10,"Inversão de marcha"],10:[0,"Destino"]};
+  const man=f.properties.segments.flatMap(s=>s.steps).filter(s=>T[s.type]).map(s=>({s:d[s.way_points[0]],v:T[s.type][0],name:T[s.type][1]}));
+  return{pts,d,man,total:d.at(-1)};
+}
+function eleAt(r,s){
+  if(s<=0)return r.pts[0].ele;
+  if(s>=r.total)return r.pts.at(-1).ele;
+  let a=0,b=r.d.length-1;while(b-a>1){const m=(a+b)>>1;r.d[m]<=s?a=m:b=m}
+  return r.pts[a].ele+(r.pts[b].ele-r.pts[a].ele)*(s-r.d[a])/(r.d[b]-r.d[a]||1);
+}
+const grade=(r,a,b)=>{b=Math.min(b,r.total);return b-a<30?0:(eleAt(r,b)-eleAt(r,a))/(b-a)};
+function locate(r,lat,lon){
+  const k=111320*Math.cos(lat*Math.PI/180);let best={off:1e12,s:0};
+  for(let i=1;i<r.pts.length;i++){
+    const ax=(r.pts[i-1].lon-lon)*k,ay=(r.pts[i-1].lat-lat)*111320,dx=(r.pts[i].lon-lon)*k-ax,dy=(r.pts[i].lat-lat)*111320-ay;
+    const t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1))),off=Math.hypot(ax+t*dx,ay+t*dy);
+    if(off<best.off)best={off,s:r.d[i-1]+t*(r.d[i]-r.d[i-1])};
+  }
+  return best;
+}
+function advise(r,s,kmh){
+  const m=v=>Math.max(0,Math.round(v/10)*10)+" m",pc=g=>Math.round(Math.abs(g)*100)+"%";
+  if(r.total-s<30)return{title:"Chegaste",detail:""};
+  const g0=grade(r,s,s+150);
+  const next=r.man.find(x=>x.s>s+5&&x.v<kmh-10);
+  if(next){
+    const dist=next.s-s,a=Math.max(.25,.6+9.81*grade(r,s,next.s)),v=kmh/3.6,vt=next.v/3.6;
+    if(dist<=(v*v-vt*vt)/(2*a)+v*3)return{title:next.name+" a "+m(dist),detail:"Tira o pé e deixa o carro abrandar engatado",coast:true};
+  }
+  const ahead=test=>{for(let x=50;x<=600;x+=50)if(test(grade(r,s+x,s+x+200)))return x};
+  if(g0>.03){
+    const top=ahead(g=>g<.01);
+    if(top<=250)return{title:"Topo a "+m(top),detail:"Não aceleres mais até ao cimo"};
+    return{title:"Em subida de "+pc(g0),detail:"Pedal firme e deixa a velocidade cair um pouco",climb:true};
+  }
+  if(g0<-.03)return{title:"Descida de "+pc(g0),detail:"Pé fora do acelerador, sempre engatado",coast:true};
+  const up=ahead(g=>g>.03),down=ahead(g=>g<-.03);
+  if(up)return{title:"Subida a "+m(up),detail:"Ganha balanço suave, sem passar o limite",climb:up<=300};
+  if(down<=300)return{title:"Descida a "+m(down),detail:"Começa a aliviar o acelerador",coast:down<=100};
+  const e=r.man.find(x=>x.s>s+5);
+  return{title:"Estrada estável",detail:e?e.name+" a "+(e.s-s>950?((e.s-s)/1000).toFixed(1)+" km":m(e.s-s)):""};
+}
+
+// Percurso no ecrã
+const ORS="https://api.heigit.org/";
+function show_(){$("next").hidden=!nav;if(nav){txt("nTitle",nav.title);txt("nDetail",nav.detail)}}
+function follow(lat,lon){
+  if(!rota)return;
+  const p=locate(rota,lat,lon);
+  nav=p.off>80?{title:"Fora do percurso",detail:"Calcula o percurso de novo"}:advise(rota,p.s,S.spd);
+  show_();paint();
+}
+function endRoute(){clearInterval(rehearse);rehearse=null;rota=nav=null;show_();$("summary").textContent=""}
+async function api(url,opt){const r=await fetch(url,opt);if(!r.ok)throw new Error(r.status===401||r.status===403?"chave dos mapas recusada":r.status===429?"limite diário dos mapas atingido":"serviço de mapas "+r.status);return r.json()}
+async function place(text,key){
+  const q=new URLSearchParams({api_key:key,text,size:1});
+  if(here){q.set("focus.point.lat",here.latitude);q.set("focus.point.lon",here.longitude)}
+  const f=(await api(ORS+"pelias/v1/search?"+q)).features[0];
+  if(!f)throw new Error("local não encontrado: "+text);
+  return{xy:f.geometry.coordinates,label:f.properties.label};
+}
+on("saveKey",async()=>{await setDoc(doc(db,"config","ors"),{key:$("orsKey").value.trim()});$("orsKey").value="";say("Chave guardada.")});
+on("calc",async()=>{
+  const to=$("to").value.trim(),from=$("from").value.trim();if(!to)return say("Escreve o destino.");
+  const key=(await getDoc(doc(db,"config","ors"))).data()?.key;
+  if(!key)return say("Falta a chave dos mapas. O admin guarda-a no separador Admin.");
+  say("A calcular…");
+  if(!from)here=(await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:15000}))).coords;
+  const a=from?await place(from,key):{xy:[here.longitude,here.latitude],label:"a tua posição"},b=await place(to,key);
+  const j=await api(ORS+"openrouteservice/v2/directions/driving-car/geojson",{method:"POST",headers:{Authorization:key,"Content-Type":"application/json"},body:JSON.stringify({coordinates:[a.xy,b.xy],elevation:true})});
+  endRoute();rota=buildRoute(j.features[0]);
+  $("summary").textContent="De "+a.label+" para "+b.label+": "+(rota.total/1000).toFixed(1)+" km.";
+  if(gpsId===null)$("gps").click();
+  nav=advise(rota,0,S.spd);show_();say("Percurso pronto. Confirma o destino antes de arrancar.");
+});
+on("try",()=>{
+  if(!rota)return say("Calcula primeiro um percurso.");
+  if(polling)return say("Para a leitura OBD primeiro.");
+  stopGps();stopCam();setSim(true);clearInterval(rehearse);let at=0;tab("coach");
+  rehearse=setInterval(()=>{Object.assign(S,{spd:70,rpm:1550,load:40});at+=60;nav=advise(rota,at,70);show_();paint();
+    if(at>=rota.total){clearInterval(rehearse);rehearse=null;setSim(false)}},1000);
+});
+on("end",()=>{if(rehearse)setSim(false);endRoute();say("Percurso terminado.")});
+
 newTrip();
 document.querySelectorAll(".install").forEach(b=>{b.hidden=!window.installEvent;b.onclick=safe(async()=>{
   const e=window.installEvent;if(!e)return;
