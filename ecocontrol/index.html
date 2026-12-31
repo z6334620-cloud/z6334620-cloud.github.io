@@ -33,7 +33,9 @@ button.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);color:var(--
 button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--a)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 nav{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;display:flex;background:var(--s);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:2}
-nav button{border:0;border-radius:0;border-top:3px solid transparent;background:none;color:var(--m);min-height:60px;padding:4px;font-size:.85rem}
+nav button{border:0;border-radius:0;border-top:3px solid transparent;background:none;color:var(--m);min-height:60px;padding:4px;font-size:.75rem}
+#rules{margin:0;padding-left:22px}#rules li{padding:4px 6px;border-radius:6px}#rules li.on{background:var(--a);color:#05252b}
+code{display:block;background:var(--s);padding:10px;border-radius:10px;font-size:.8rem;white-space:pre-wrap}
 nav button.on{box-shadow:none;border-top-color:var(--a)}
 #banner{border-radius:20px;padding:14px 18px 16px;background:#2f6fb0;transition:background .2s}
 #top{display:flex;justify-content:space-between;align-items:center}
@@ -81,7 +83,7 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
 </section>
 
 <div id="vApp" hidden>
- <nav><button data-t="coach">Coach</button><button data-t="rota">Rota</button><button data-t="obd">OBD</button><button data-t="cal">Carro</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
+ <nav><button data-t="coach">Coach</button><button data-t="rota">Rota</button><button data-t="obd">OBD</button><button data-t="cal">Carro</button><button data-t="cfg">Ajustes</button><button data-t="acc">Conta</button><button data-t="adm" id="admTab">Admin</button></nav>
 
  <section id="coach">
   <div class="col">
@@ -126,6 +128,27 @@ pre{max-height:220px;overflow:auto;background:#070b0d;border-radius:12px;padding
   <div id="gears"></div>
   <button class="p" id="save">Guardar rácios</button><button id="defaults">Repor valores padrão</button>
   <label>Fator de consumo<input id="factor" type="number" step="0.01" min="0.2" max="2"></label>
+ </section>
+
+ <section id="cfg">
+  <h2>Como o coach decide</h2>
+  <p class="m">São regras por ordem, não uma otimização matemática: vale a primeira que se aplicar. A regra ativa fica realçada.</p>
+  <ol id="rules" start="1"></ol>
+  <h2>Fórmulas</h2>
+  <code>Rácio = RPM ÷ km/h
+Mudança: limites a meio entre os rácios do veículo
+L/h = MAF ÷ relação ar/comb. ÷ densidade × 3600 × fator
+(se o carro der o PID 015E, usa esse valor)
+L/100 km = L/h ÷ km/h × 100
+Instantâneo = anterior × (1 − peso) + novo × peso
+Média = litros ÷ km × 100
+Abrandar a = (v² − v_curva²) ÷ (2a) + v × reação metros
+a = abrandamento + 9,81 × inclinação (mín. 0,25)
+Antes da subida: v_alvo = √(v² + 2 × 9,81 × desnível),
+limitada pelo ganho e pela velocidade máxima
+(v em m/s)</code>
+  <div id="fields" class="col"></div>
+  <button class="p" id="saveP">Guardar ajustes</button><button id="defP">Repor predefinições</button>
  </section>
 
  <section id="acc"><p id="until"></p><button class="install" hidden>Instalar app</button><button class="out">Sair</button></section>
@@ -246,28 +269,76 @@ async function loadAdmin(){
 function gearOf(){
   if(S.spd<5)return 0;
   const k=S.rpm/S.spd;
-  if(k<ratios[5]*.85)return 0;
+  if(k<ratios[5]*P.neutral)return 0;
   const i=[0,1,2,3,4].findIndex(i=>k>=(ratios[i]+ratios[i+1])/2);
   return i<0?6:i+1;
 }
+// Parâmetros do algoritmo: [chave, etiqueta, predefinido, mínimo, máximo, passo]
+const FIELDS={
+  "Mudanças":[["strainRpm","Esforço: RPM abaixo de",1450,900,2000,50],["strainLoad","Esforço: carga acima de (%)",70,30,100,1],["upRpm","Subir mudança: RPM acima de",2350,1500,4000,50],["upLoad","Subir mudança: carga abaixo de (%)",65,20,100,1],["prepRpm","Antes de subida: reduzir abaixo de (RPM)",1700,1000,2500,50],["neutral","Ponto morto: fração do rácio da 6.ª",.85,.5,.95,.01]],
+  "Acelerador e zona verde":[["highRpm","RPM demasiado altas",2900,2000,5000,50],["highLoad","Carga demasiado alta (%)",85,50,100,1],["load6","Carga alta em 6.ª (%)",80,40,100,1],["ecoMin","6.ª: RPM mínimas",1550,1000,2500,50],["ecoMax","6.ª: RPM máximas",2200,1500,3500,50],["ecoLoad","6.ª: carga máxima na zona verde (%)",70,30,100,1]],
+  "Consumo":[["afr","Relação ar/combustível",14.5,10,60,.5],["density","Densidade do gasóleo (g/L)",832,800,880,1],["alpha","Suavização: peso da leitura nova",.3,.05,1,.05]],
+  "Percurso":[["decel","Abrandamento sem travar (m/s²)",.6,.3,1.5,.05],["react","Tempo de reação (s)",3,1,8,.5],["climb","Subida a partir de (%)",3,1,10,.5],["descent","Descida a partir de (%)",3,1,10,.5],["boost","Ganho máximo antes da subida (km/h)",10,0,20,1],["boostFrom","Propor a partir de (m antes)",400,150,800,50],["boostMin","Só propor acima de (km/h)",60,30,100,5],["vMax","Nunca propor acima de (km/h)",120,50,130,5],["turnV","Velocidade numa viragem (km/h)",25,10,50,5],["sharpV","Curva apertada (km/h)",15,5,40,5],["roundV","Rotunda (km/h)",30,10,50,5],["uturnV","Inversão de marcha (km/h)",10,5,30,5]]
+};
+const DEFP=Object.fromEntries(Object.values(FIELDS).flat().map(f=>[f[0],f[2]]));
+let P={...DEFP};
+// Regras por ordem: vale a primeira que se aplicar
+const rules=()=>[
+  "Velocidade abaixo de 5 km/h: parado.",
+  `RPM/velocidade abaixo de ${P.neutral} × rácio da 6.ª: embraiagem ou ponto morto.`,
+  `RPM < ${P.strainRpm} e carga > ${P.strainLoad}%: reduzir (em 1.ª, suavizar o pedal).`,
+  "Percurso: viragem, rotunda, destino ou descida próximos: tirar o pé.",
+  `Percurso: subida a menos de ${P.boostFrom} m e acima de ${P.boostMin} km/h: ganhar até ${P.boost} km/h antes, sem passar ${P.vMax}.`,
+  `Percurso: subida próxima, em 5.ª ou 6.ª e RPM < ${P.prepRpm}: reduzir uma.`,
+  `Carga ≥ ${P.highLoad}%, RPM ≥ ${P.highRpm}, ou em 6.ª carga ≥ ${P.load6}%: aliviar.`,
+  `Abaixo da 6.ª, RPM > ${P.upRpm}, carga < ${P.upLoad}% e sem subida próxima: subir uma.`,
+  `Em 6.ª, fora de ${P.ecoMin} a ${P.ecoMax} RPM ou carga > ${P.ecoLoad}%: ajustar o pedal.`,
+  "Nenhuma das anteriores: zona verde, manter."
+];
 function coach(g){
   const {rpm,spd,load}=S,B="#2f6fb0",R="#b3362f",Y="#8a6400",V="#1d7a47";
-  if(spd<5)return[B,"Parado","Arranca suavemente"];
-  if(!g)return[B,"Embraiagem ou ponto morto",""];
-  if(rpm<1450&&load>70&&g===1)return[Y,"Mais suave no acelerador","Já estás na 1.ª"];
-  if(rpm<1450&&load>70)return[R,"Reduz uma mudança","Motor em esforço"];
-  if(nav?.coast)return[Y,"Tira o pé",nav.title];
-  if(nav?.climb&&g>=5&&rpm<1700)return[Y,"Prepara a "+(g-1)+".ª",nav.title];
-  if(load>=85||rpm>=2900||(g===6&&load>=80))return[R,"Alivia o acelerador","Esforço elevado"];
-  if(g<6&&rpm>2350&&load<65&&!nav?.climb)return[Y,"Sobe uma mudança",""];
-  if(g===6&&(rpm<1550||rpm>2200||load>70))return[Y,"Ajusta o acelerador","Em 6.ª, aponta para 1600 a 2200 RPM"];
-  return[V,"Mantém o ritmo","Zona económica"];
+  if(spd<5)return[B,"Parado","Arranca suavemente",0];
+  if(!g)return[B,"Embraiagem ou ponto morto","",1];
+  if(rpm<P.strainRpm&&load>P.strainLoad)return g===1?[Y,"Mais suave no acelerador","Já estás na 1.ª",2]:[R,"Reduz uma mudança","Motor em esforço",2];
+  if(nav?.coast)return[Y,"Tira o pé",nav.title,3];
+  if(nav?.boost&&load<P.highLoad&&rpm<P.highRpm)return[V,"Acelera até "+nav.boost+" km/h","Suave, antes da subida e só se o limite permitir",4];
+  if(nav?.climb&&g>=5&&rpm<P.prepRpm)return[Y,"Prepara a "+(g-1)+".ª",nav.title,5];
+  if(load>=P.highLoad||rpm>=P.highRpm||(g===6&&load>=P.load6))return[R,"Alivia o acelerador","Esforço elevado",6];
+  if(g<6&&rpm>P.upRpm&&load<P.upLoad&&!nav?.climb)return[Y,"Sobe uma mudança","",7];
+  if(g===6&&(rpm<P.ecoMin||rpm>P.ecoMax||load>P.ecoLoad))return[Y,"Ajusta o acelerador","Em 6.ª, aponta para "+P.ecoMin+" a "+P.ecoMax+" RPM",8];
+  return[V,"Mantém o ritmo","Zona económica",9];
 }
+// Ecrã de ajustes
+function drawCfg(){
+  $("fields").replaceChildren(...Object.entries(FIELDS).flatMap(([group,list])=>[
+    Object.assign(document.createElement("h2"),{textContent:group}),
+    ...list.map(([k,label,,min,max,step])=>{
+      const l=document.createElement("label");
+      l.append(label,Object.assign(document.createElement("input"),{type:"number",id:"p_"+k,value:P[k],min,max,step}));return l})]));
+  applyP();
+}
+function applyP(){
+  $("rules").replaceChildren(...rules().map(t=>Object.assign(document.createElement("li"),{textContent:t})));
+  const z=$("rev").querySelector("b");z.style.left=P.ecoMin/45+"%";z.style.width=(P.ecoMax-P.ecoMin)/45+"%";
+}
+on("saveP",async()=>{
+  const next={};
+  for(const [k,label,,min,max] of Object.values(FIELDS).flat()){
+    const v=Number($("p_"+k).value);
+    if($("p_"+k).value===""||!(v>=min&&v<=max))return say(label+": entre "+min+" e "+max+".");
+    next[k]=v;
+  }
+  if(next.ecoMin>=next.ecoMax||next.strainRpm>=next.upRpm)return say("As RPM mínimas têm de ser menores que as máximas.");
+  P=next;cars[cur].params=next;applyP();paint();await saveCars();say("Ajustes guardados para "+cars[cur].name+".");
+});
+on("defP",()=>{P={...DEFP};drawCfg();say("Predefinições carregadas. Falta guardar.")});
+
 const txt=(id,v)=>{const e=$(id);v=String(v);if(e.textContent!==v)e.textContent=v};
 function paint(){
   const real=polling||simOn,known=real||Date.now()-rpmAt<5000;
-  const g=known?gearOf():0,[bg,a,s]=known?coach(g):["#2f6fb0","Sem RPM","Liga o OBD, o simulador ou a câmara"];
+  const g=known?gearOf():0,[bg,a,s,rule]=known?coach(g):["#2f6fb0","Sem RPM","Liga o OBD, o simulador ou a câmara"];
   $("banner").style.background=bg;txt("advice",a);txt("sub",s);
+  document.querySelectorAll("#rules li").forEach((e,i)=>e.classList.toggle("on",known&&i===rule));
   txt("gear",g?g+".ª":known?"N":"–");
   document.querySelectorAll("#hgate g").forEach((e,i)=>e.classList.toggle("on",i+1===g));
   $("revfill").style.width=(known?Math.min(S.rpm/45,100):0)+"%";
@@ -283,8 +354,8 @@ setInterval(()=>{
   const now=Date.now(),dt=trip.last?Math.min((now-trip.last)/1000,3):0;trip.last=now;
   const real=polling||simOn;
   if(!real&&gpsId===null&&!stream)return;
-  const lh=S.fuel??S.maf/14.5/832*3600*factor;
-  if(S.spd>=3)ema=ema?ema*.7+lh/S.spd*30:lh/S.spd*100;
+  const lh=S.fuel??S.maf/P.afr/P.density*3600*factor;
+  if(S.spd>=3)ema=ema?ema*(1-P.alpha)+lh/S.spd*100*P.alpha:lh/S.spd*100;
   if(real){trip.l+=lh*dt/3600;trip.km+=S.spd*dt/3600}
   const green=paint();
   if(S.spd>=5){trip.move+=dt;if(green)trip.green+=dt}
@@ -524,7 +595,7 @@ on("poll",async()=>{
 on("disc",()=>{device?.gatt.disconnect();off()});
 // Veículos
 function useCar(){
-  ({ratios,factor}=cars[cur]);ratios=[...ratios];ema=0;newTrip();
+  ({ratios,factor}=cars[cur]);ratios=[...ratios];P={...DEFP,...cars[cur].params};drawCfg();ema=0;newTrip();
   $("car").replaceChildren(...cars.map((x,i)=>new Option(x.name,i,false,i===cur)));
   $("carName").textContent=cars[cur].name;drawGears();
 }
@@ -539,8 +610,8 @@ on("delCar",async()=>{if(cars.length<2)return say("Tem de ficar pelo menos um ve
 function buildRoute(f){
   const pts=f.geometry.coordinates.map(([lon,lat,ele])=>({lat,lon,ele:ele||0})),d=[0];
   for(let i=1;i<pts.length;i++)d[i]=d[i-1]+Math.hypot((pts[i].lat-pts[i-1].lat)*111320,(pts[i].lon-pts[i-1].lon)*111320*Math.cos(pts[i].lat*Math.PI/180));
-  const T={0:[25,"Viragem"],1:[25,"Viragem"],2:[15,"Curva apertada"],3:[15,"Curva apertada"],7:[30,"Rotunda"],9:[10,"Inversão de marcha"],10:[0,"Destino"]};
-  const man=f.properties.segments.flatMap(s=>s.steps).filter(s=>T[s.type]).map(s=>({s:d[s.way_points[0]],v:T[s.type][0],name:T[s.type][1]}));
+  const T={0:["turnV","Viragem"],1:["turnV","Viragem"],2:["sharpV","Curva apertada"],3:["sharpV","Curva apertada"],7:["roundV","Rotunda"],9:["uturnV","Inversão de marcha"],10:["","Destino"]};
+  const man=f.properties.segments.flatMap(s=>s.steps).filter(s=>T[s.type]).map(s=>({s:d[s.way_points[0]],key:T[s.type][0],name:T[s.type][1]}));
   return{pts,d,man,total:d.at(-1)};
 }
 function eleAt(r,s){
@@ -562,21 +633,32 @@ function locate(r,lat,lon){
 function advise(r,s,kmh){
   const m=v=>Math.max(0,Math.round(v/10)*10)+" m",pc=g=>Math.round(Math.abs(g)*100)+"%";
   if(r.total-s<30)return{title:"Chegaste",detail:""};
-  const g0=grade(r,s,s+150);
-  const next=r.man.find(x=>x.s>s+5&&x.v<kmh-10);
+  const g0=grade(r,s,s+150),up_=P.climb/100,down_=-P.descent/100;
+  const V=x=>P[x.key]||0,next=r.man.find(x=>x.s>s+5&&V(x)<kmh-10);
   if(next){
-    const dist=next.s-s,a=Math.max(.25,.6+9.81*grade(r,s,next.s)),v=kmh/3.6,vt=next.v/3.6;
-    if(dist<=(v*v-vt*vt)/(2*a)+v*3)return{title:next.name+" a "+m(dist),detail:"Tira o pé e deixa o carro abrandar engatado",coast:true};
+    const dist=next.s-s,a=Math.max(.25,P.decel+9.81*grade(r,s,next.s)),v=kmh/3.6,vt=V(next)/3.6;
+    if(dist<=(v*v-vt*vt)/(2*a)+v*P.react)return{title:next.name+" a "+m(dist),detail:"Tira o pé e deixa o carro abrandar engatado",coast:true};
   }
   const ahead=test=>{for(let x=50;x<=600;x+=50)if(test(grade(r,s+x,s+x+200)))return x};
-  if(g0>.03){
+  if(g0>up_){
     const top=ahead(g=>g<.01);
     if(top<=250)return{title:"Topo a "+m(top),detail:"Não aceleres mais até ao cimo"};
     return{title:"Em subida de "+pc(g0),detail:"Pedal firme e deixa a velocidade cair um pouco",climb:true};
   }
-  if(g0<-.03)return{title:"Descida de "+pc(g0),detail:"Pé fora do acelerador, sempre engatado",coast:true};
-  const up=ahead(g=>g>.03),down=ahead(g=>g<-.03);
-  if(up)return{title:"Subida a "+m(up),detail:"Ganha balanço suave, sem passar o limite",climb:up<=300};
+  if(g0<down_)return{title:"Descida de "+pc(g0),detail:"Pé fora do acelerador, sempre engatado",coast:true};
+  let start;for(let x=25;x<=Math.max(600,P.boostFrom);x+=25)if(grade(r,s+x,s+x+100)>up_){start=s+x;break}
+  const down=ahead(g=>g<down_);
+  if(start!==undefined){
+    const up=start-s,title="Subida a "+m(up);
+    // o alvo fixa-se uma vez por subida, para não subir à medida que aceleras
+    if(up<=P.boostFrom&&kmh>=P.boostMin&&(!r.boost||Math.abs(r.boost.at-start)>150)){
+      const h=Math.max(0,eleAt(r,start+300)-eleAt(r,start)),v=kmh/3.6;
+      r.boost={at:start,v:Math.floor(Math.min(Math.sqrt(v*v+2*9.81*h)*3.6,kmh+P.boost,P.vMax))};
+    }
+    const b=r.boost&&Math.abs(r.boost.at-start)<=150?r.boost.v:0,turn=r.man.some(x=>x.s>s&&x.s<start+100);
+    if(up<=P.boostFrom&&up>=50&&kmh>=P.boostMin&&kmh<b-1&&!turn)return{title,detail:"Acelera suave até "+b+" km/h, se o limite permitir",boost:b,climb:true};
+    return{title,detail:"Mantém a velocidade até à subida",climb:up<=300};
+  }
   if(down<=300)return{title:"Descida a "+m(down),detail:"Começa a aliviar o acelerador",coast:down<=100};
   const e=r.man.find(x=>x.s>s+5);
   return{title:"Estrada estável",detail:e?e.name+" a "+(e.s-s>950?((e.s-s)/1000).toFixed(1)+" km":m(e.s-s)):""};
@@ -618,7 +700,8 @@ on("try",()=>{
   if(!rota)return say("Calcula primeiro um percurso.");
   if(polling)return say("Para a leitura OBD primeiro.");
   stopGps();stopCam();setSim(true);clearInterval(rehearse);let at=0;tab("coach");
-  rehearse=setInterval(()=>{Object.assign(S,{spd:70,rpm:1550,load:40});at+=60;nav=advise(rota,at,70);show_();paint();
+  rehearse=setInterval(()=>{const want=nav?.boost||(grade(rota,at,at+100)>P.climb/100?60:70),v=S.spd<5?70:S.spd+Math.max(-2,Math.min(2,want-S.spd));
+    Object.assign(S,{spd:v,rpm:Math.round(v*ratios[4]),load:40});at+=60;nav=advise(rota,at,v);show_();paint();
     if(at>=rota.total){clearInterval(rehearse);rehearse=null;setSim(false)}},1000);
 });
 on("end",()=>{if(rehearse)setSim(false);endRoute();say("Percurso terminado.")});
